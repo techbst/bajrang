@@ -33,7 +33,7 @@ export default async function BrandPage({
             : apiBrand.vehicleType === "two_w"
               ? "two-wheeler"
               : "hvc-wheeler",
-        logo: apiBrand.imageUrl ?? getCatalogueBrand(slug)?.logo,
+        logo: apiBrand.imageUrl ?? getCatalogueBrand(slug)?.logo ?? "/img/common/logo.png",
         slug
       }
     : getCatalogueBrand(slug);
