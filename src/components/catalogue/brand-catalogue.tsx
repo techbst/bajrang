@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight, Bike, Boxes, CarFront, Search, ShieldCheck, Tractor, Truck } from "lucide-react";
@@ -79,7 +78,7 @@ export function BrandCatalogue({
             <div>
               <SectionEyebrow>Parts catalogue</SectionEyebrow>
               <div className="mt-3 flex items-center gap-4">
-                {logo ? <div className="relative h-12 w-20 shrink-0"><Image src={logo} alt={`${brand} logo`} fill className="object-contain object-left" /></div> : null}
+                {logo ? <div className="h-12 w-20 shrink-0"><img src={logo} alt={`${brand} logo`} className="size-full object-contain object-left" /></div> : null}
                 <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">{brand} Parts</h1>
               </div>
               <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base">
@@ -140,13 +139,10 @@ export function BrandCatalogue({
                       <div className="flex items-center gap-3">
                         {model.image ? (
                           <div className="relative aspect-[3/2] w-24 shrink-0 overflow-hidden rounded-lg bg-secondary">
-                            <Image
+                            <img
                               src={model.image.src}
                               alt={model.image.alt}
-                              fill
-                              sizes="96px"
-                              unoptimized={model.image.src.startsWith("https://")}
-                              className="object-contain"
+                              className="size-full object-contain"
                             />
                           </div>
                         ) : <VehicleTypeIcon type={model.type} />}

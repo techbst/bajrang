@@ -1,4 +1,5 @@
 import { CatalogueLanding } from "@/components/catalogue/catalogue-landing";
+import { getCatalogueBrands } from "@/lib/api/catalogue";
 
 export const metadata = {
   title: "Automotive Parts Catalogue | Bajrang Auto Part",
@@ -7,5 +8,6 @@ export const metadata = {
 
 export default async function CataloguePage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category = "motorcycle" } = await searchParams;
-  return <CatalogueLanding category={category} />;
+  const brands = await getCatalogueBrands(category);
+  return <CatalogueLanding category={category} apiBrands={brands} />;
 }
