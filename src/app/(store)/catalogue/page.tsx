@@ -3,10 +3,15 @@ import { getCatalogueBrands } from "@/lib/api/catalogue";
 
 export const metadata = {
   title: "Automotive Parts Catalogue | Bajrang Auto Part",
-  description: "Find car, motorcycle, truck, and HCV parts by brand, vehicle, part number, or name.",
+  description:
+    "Find car, motorcycle, truck, and HCV parts by brand, vehicle, part number, or name."
 };
 
-export default async function CataloguePage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
+export default async function CataloguePage({
+  searchParams
+}: {
+  searchParams: Promise<{ category?: string }>;
+}) {
   const { category = "motorcycle" } = await searchParams;
   const brands = await getCatalogueBrands(category);
   return <CatalogueLanding category={category} apiBrands={brands} />;

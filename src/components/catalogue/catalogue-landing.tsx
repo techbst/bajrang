@@ -200,7 +200,7 @@ export function CatalogueLanding({
                   >
                     <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-slate-50 p-2">
                       <img
-                        src={brand.short}
+                        src={`${process.env.NEXT_PUBLIC_BACKEND_URL}/${brand.short}`}
                         alt={`${brand.name} logo`}
                         className="size-full object-contain"
                       />

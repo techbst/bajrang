@@ -25,15 +25,20 @@ export function catalogueBrandType(category: string) {
 }
 
 export async function getCatalogueBrands(category: string) {
-  const query = category === "all" ? undefined : { type: catalogueBrandType(category) };
-  const response = await serverApiClient.get<ApiResponse<{ items: ApiVehicleBrand[] }>>("/api/v1/brands", {
+  const query =
+    category === "all" ? undefined : { type: catalogueBrandType(category) };
+  const response = await serverApiClient.get<
+    ApiResponse<{ items: ApiVehicleBrand[] }>
+  >("/api/v1/brands", {
     query
   });
   return response.data.items;
 }
 
 export async function getCatalogueModels(brandId: string) {
-  const response = await serverApiClient.get<ApiResponse<{ items: ApiVehicleModel[] }>>("/api/v1/models", {
+  const response = await serverApiClient.get<
+    ApiResponse<{ items: ApiVehicleModel[] }>
+  >("/api/v1/models", {
     query: { brandId }
   });
   return response.data.items;
