@@ -39,6 +39,7 @@ export function PartDetail({
   const [added, setAdded] = useState(false);
   const [showAllVehicles, setShowAllVehicles] = useState(false);
   const assemblyHref = `/brands/${brandSlug}/vehicles/${vehicleSlug}/assemblies/${slugify(assemblyCode)}${isKit ? "?type=kit" : ""}`;
+  const details = part.details;
 
   function addToCart() {
     addItem({ partNumber: part.partNumber, description: part.name, productType: part.productType, brand, vehicle, assemblyCode, assemblyName }, quantity);
@@ -69,6 +70,15 @@ export function PartDetail({
             </div>
             {added ? <div role="status" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><span className="inline-flex items-center gap-2"><Check className="size-4" /> Added to your cart.</span><Link href="/cart" className="font-bold underline underline-offset-2">View cart</Link></div> : null}
           </section>
+
+          {details ? <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+            <h3 className="font-bold text-slate-900">Part details</h3>
+            {details.description ? <p className="mt-3 text-sm leading-6 text-slate-600">{details.description}</p> : null}
+            <dl className="mt-5 grid gap-x-6 gap-y-4 text-sm sm:grid-cols-2">
+              {[["OEM number", details.oemNo], ["Manufacturer number", details.manufacturerNo], ["Product brand", details.productBrand], ["Make type", details.makeType], ["Category", details.category], ["Subcategory", details.subcategory], ["Measurement", details.measurement], ["Pack dimensions", details.dimensions], ["UPC", details.upc], ["Fitment", details.vehicleCompatibility]].filter(([, value]) => value).map(([label, value]) => <div key={label}><dt className="text-xs font-semibold uppercase tracking-wide text-slate-400">{label}</dt><dd className="mt-1 font-medium text-slate-700">{value}</dd></div>)}
+            </dl>
+            {details.media.length ? <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">{details.media.map((media) => <img key={media.url} src={media.url} alt={part.name} className="aspect-square w-full rounded-lg border border-slate-200 object-cover" />)}</div> : null}
+          </section> : null}
 
           <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-4"><div><h3 className="font-bold text-slate-900">Assembly diagram</h3><p className="mt-1 text-sm text-slate-500">{assemblyCode} {assemblyName} · Ref #{part.ref}</p></div><Link href={assemblyHref} className="inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">Full assembly <ArrowUpRight className="size-4" /></Link></div>
