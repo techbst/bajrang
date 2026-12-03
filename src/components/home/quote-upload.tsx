@@ -160,7 +160,8 @@ function QuoteUploadForm({
     setPending(true);
     setError("");
     try {
-      const response = await fetch("/api/quote-requests", {
+      const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3000";
+      const response = await fetch(`${backendUrl}/api/v1/enquiries`, {
         method: "POST",
         body: data
       });
