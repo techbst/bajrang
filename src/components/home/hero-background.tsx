@@ -8,8 +8,9 @@ import {
   type MotionStyle,
   type MotionValue
 } from "framer-motion";
+import type { CSSProperties } from "react";
 
-export function HeroBackground({ className }: { className: string }) {
+export function HeroBackground({ className, style }: { className: string; style?: CSSProperties }) {
   const { scrollY } = useScroll();
   const scrollOffset = useTransform(scrollY, [0, 640], ["0px", "-64px"]);
   const backgroundOffset = useSpring(scrollOffset, {
@@ -23,7 +24,7 @@ export function HeroBackground({ className }: { className: string }) {
   return (
     <motion.div
       className={`absolute inset-0 bg-cover bg-no-repeat lg:motion-safe:-bottom-16 lg:motion-safe:translate-y-[var(--hero-background-offset)] ${className}`}
-      style={backgroundStyle}
+      style={{ ...backgroundStyle, ...style }}
     />
   );
 }

@@ -1,3 +1,5 @@
+"use client";
+
 import { About } from "@/components/home/about";
 import Category from "@/components/home/category";
 import { Hero } from "@/components/home/hero";
@@ -13,10 +15,11 @@ import { ContactCta } from "@/components/home/contact-cta";
 import { Testimonials } from "@/components/home/testimonials";
 import { QuoteRequest } from "@/components/home/quote-request";
 import { ScrollReveal } from "@/components/home/scroll-reveal";
+import { HomepageContentProvider } from "@/components/home/homepage-content";
 
 export default function HomePage() {
   return (
-    <>
+    <HomepageContentProvider>
       <Hero />
       <Certifications />
       <About />
@@ -31,6 +34,6 @@ export default function HomePage() {
       <ContactCta />
       <Testimonials />
       {/* <QuoteRequest /> */}
-    </>
+    </HomepageContentProvider>
   );
 }

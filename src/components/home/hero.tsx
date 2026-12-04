@@ -10,6 +10,7 @@ import { HeroBackground } from "@/components/home/hero-background";
 import { QuoteUpload } from "@/components/home/quote-upload";
 import { buttonVariants } from "@/components/ui/button";
 import { aboutData } from "@/data/home/about";
+import { useHomepageContent } from "@/components/home/homepage-content";
 
 const slides = [
   {
@@ -23,6 +24,8 @@ const slides = [
 ];
 
 export function Hero() {
+  const editable = useHomepageContent("hero", null) as any;
+  const editableSlides = Array.isArray(editable?.slides) && editable.slides.length ? editable.slides : slides;
   const [activeSlide, setActiveSlide] = useState(0);
   const [controlsFocused, setControlsFocused] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -30,7 +33,7 @@ export function Hero() {
   useEffect(() => {
     if (reduceMotion || controlsFocused) return;
     const timer = window.setTimeout(
-      () => setActiveSlide((current) => (current + 1) % slides.length),
+      () => setActiveSlide((current) => (current + 1) % editableSlides.length),
       8000
     );
     return () => window.clearTimeout(timer);
@@ -53,10 +56,10 @@ export function Hero() {
           className="absolute inset-0 -z-10 overflow-hidden"
         >
           <div className={`absolute inset-0 ${fadeClass(0)}`}>
-            <HeroBackground className="bg-[url('/img/home/mobile-hero.webp')] bg-bottom md:bg-[url('/img/home/main_bannernew.webp')] md:bg-right" />
+            <HeroBackground className="bg-bottom md:bg-right" style={{ backgroundImage: `url('${editableSlides[0]?.image ?? "/img/home/main_bannernew.webp"}')` }} />
           </div>
           <div className={`absolute inset-0 ${fadeClass(1)}`}>
-            <HeroBackground className="bg-[url('/img/home/banner_cargo.webp')] bg-center" />
+            <HeroBackground className="bg-center" style={{ backgroundImage: `url('${editableSlides[1]?.image ?? "/img/home/banner_cargo.webp"}')` }} />
           </div>
           <div className="absolute inset-0 bg-linear-to-b from-[#071427]/85 via-[#071427]/55 to-transparent md:bg-[linear-gradient(90deg,rgba(7,20,39,0.9)_0%,rgba(7,20,39,0.65)_38%,transparent_80%)]" />
           <div className="absolute inset-x-0 top-0 h-(--store-header-height) bg-linear-to-b from-[#071427]/85 to-transparent" />
@@ -64,7 +67,7 @@ export function Hero() {
         <Container className="relative pt-10 pb-[clamp(8rem,38vw,16rem)] sm:pt-12 lg:flex lg:min-h-[clamp(25rem,55svh,33rem)] lg:flex-col lg:justify-center lg:py-14">
           <div className="w-full max-w-2xl">
             <p className="flex items-center gap-3 text-xs font-bold text-blue-200 uppercase">
-              Wholesale Automotive Parts &amp; Export
+              {editable?.eyebrow ?? "Wholesale Automotive Parts & Export"}
               <span
                 aria-hidden="true"
                 className="h-px w-6 shrink-0 bg-blue-400 sm:w-10"
@@ -74,14 +77,14 @@ export function Hero() {
               id="home-hero-title"
               className="mt-4 grid max-w-[17ch] text-[clamp(2rem,5.5vw,4.5rem)] font-bold text-balance sm:mt-5"
             >
-              {slides.map(({ title }, index) => (
+              {editableSlides.map(({ title }: { title: string }, index: number) => (
                 <span key={title} aria-hidden={activeSlide !== index} className={`col-start-1 row-start-1 ${textFadeClass(index)}`}>
                   {title}
                 </span>
               ))}
             </h1>
             <div className="mt-4 grid max-w-lg text-base text-slate-200 sm:mt-5 sm:text-lg">
-              {slides.map(({ title, description }, index) => (
+              {editableSlides.map(({ title, description }: { title: string; description: string }, index: number) => (
                 <p key={title} aria-hidden={activeSlide !== index} className={`col-start-1 row-start-1 ${textFadeClass(index)} ${activeSlide === index ? "motion-safe:delay-100" : ""}`}>
                   {description}
                 </p>
@@ -104,7 +107,7 @@ export function Hero() {
               aria-label="Bajrang Auto Part in numbers"
               className="mt-6 grid grid-cols-2 overflow-hidden rounded-xl border border-white/20 bg-slate-950/35 backdrop-blur-lg sm:mt-7 sm:w-fit sm:max-w-full sm:grid-cols-4"
             >
-              {aboutData.facts.stats.map(({ label, value }) => (
+              {(editable?.stats ?? aboutData.facts.stats).map(({ label, value }: { label: string; value: string }) => (
                 <div
                   key={label}
                   className="flex min-w-0 flex-col-reverse gap-0.5 border-white/15 px-3 py-2 odd:border-r [&:nth-child(-n+2)]:border-b sm:border-r sm:px-4 sm:last:border-r-0 sm:[&:nth-child(-n+2)]:border-b-0"
@@ -123,7 +126,7 @@ export function Hero() {
                 if (!event.currentTarget.contains(event.relatedTarget)) setControlsFocused(false);
               }}
             >
-              {slides.map(({ title }, index) => (
+              {editableSlides.map(({ title }: { title: string }, index: number) => (
                 <button
                   key={title}
                   type="button"

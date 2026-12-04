@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { useEffect, useRef } from "react";
 import Heading from "@/components/ui/heading";
+import { useHomepageContent } from "./homepage-content";
 
 const testimonials = [
   {
@@ -51,6 +52,9 @@ const testimonials = [
 ];
 
 export function Testimonials() {
+  const editable = useHomepageContent("testimonials", null) as any;
+  const heading = editable?.heading ?? "What Our Customers Think";
+  const subtitle = editable?.subheading ?? "Excellent 4.91 based on 225,181 reviews";
   const sliderRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
 
@@ -76,8 +80,8 @@ export function Testimonials() {
         <div id="testimonials-title">
           <Heading
             eyebrow="Customer Reviews"
-            title="What Our Customers Think"
-            subtitle="Excellent 4.91 based on 225,181 reviews"
+            title={heading}
+            subtitle={subtitle}
             align="center"
             className="[&>p]:mb-0"
           />

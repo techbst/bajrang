@@ -7,6 +7,7 @@ import { Bike, CarFront, Truck } from "lucide-react";
 import Heading from "@/components/ui/heading";
 import { aftermarketPartnersData } from "@/data/home/aftermarket-partners";
 import { aftermarketSlug } from "@/lib/catalogue-slugs";
+import { useHomepageContent } from "./homepage-content";
 
 const vehicleIcons = {
   car: CarFront,
@@ -15,7 +16,8 @@ const vehicleIcons = {
 };
 
 export function AftermarketPartners() {
-  const { title, subtitle, vehicleTypes, partners } = aftermarketPartnersData;
+  const editable = useHomepageContent("aftermarketPartners", null) as any;
+  const { title, subtitle, vehicleTypes, partners } = { ...aftermarketPartnersData, ...(editable ? { title: editable.heading, subtitle: editable.subheading } : {}) };
   const [activeVehicleType, setActiveVehicleType] = useState(0);
   const activeVehicle = vehicleTypes[activeVehicleType];
   const activePartners = partners.filter((partner) => partner.vehicleType === activeVehicle.id);

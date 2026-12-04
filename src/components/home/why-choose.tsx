@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import { BadgeCheck, Globe2, Handshake, Tags } from "lucide-react";
 import Heading from "@/components/ui/heading";
+import { useHomepageContent } from "./homepage-content";
 
 const reasons = [
   {
@@ -26,12 +29,13 @@ const reasons = [
 ];
 
 export function WhyChoose() {
+  const editable = useHomepageContent("whyChoose", null) as any;
   return (
     <section className="bg-white py-20" aria-labelledby="why-choose-title">
       <div className="container grid items-stretch gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
         <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl lg:aspect-auto">
           <Image
-            src="/img/home/why-choose.webp"
+            src={editable?.image ?? "/img/home/why-choose.webp"}
             alt="Bajrang warehouse team handling an export shipment"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
@@ -40,16 +44,16 @@ export function WhyChoose() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" aria-hidden="true" />
           <figcaption className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-10">
             <p className="text-sm font-medium text-white/90 sm:text-base">Inside Bajrang Warehouse</p>
-            <p className="mt-2 text-2xl font-bold sm:text-3xl">14,000 sq. ft. of warehouse space</p>
+            <p className="mt-2 text-2xl font-bold sm:text-3xl">{editable?.imageTitle ?? "14,000 sq. ft. of warehouse space"}</p>
           </figcaption>
         </figure>
 
         <div>
           <div id="why-choose-title">
             <Heading
-              eyebrow="Why Choose Us"
-              title="Why Businesses Choose Bajrang"
-              subtitle="Reliable parts sourcing, consistent quality, and timely dispatch help keep your supply chain moving."
+              eyebrow={editable?.eyebrow ?? "Why Choose Us"}
+              title={editable?.heading ?? "Why Businesses Choose Bajrang"}
+              subtitle={editable?.subheading ?? "Reliable parts sourcing, consistent quality, and timely dispatch help keep your supply chain moving."}
               align="left"
               className="[&>p]:mx-0 [&>p]:mb-0"
             />

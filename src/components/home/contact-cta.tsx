@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useHomepageContent } from "./homepage-content";
 
 export function ContactCta() {
+  const editable = useHomepageContent("contactCta", null) as any;
   return (
     <section
       className="bg-white py-20"
@@ -15,10 +17,10 @@ export function ContactCta() {
               id="contact-cta-title"
               className="text-xl font-semibold text-balance uppercase sm:text-2xl"
             >
-              Need Help Finding the Right Product?
+              {editable?.heading ?? "Need Help Finding the Right Product?"}
             </h2>
             <p className="mt-3 text-base text-white/90 sm:text-lg">
-              Our Parts Experts Can Help. Call for immediate assistance.
+              {editable?.text ?? "Our Parts Experts Can Help. Call for immediate assistance."}
             </p>
           </div>
 
@@ -28,7 +30,7 @@ export function ContactCta() {
             className="max-w-full gap-3 px-4 sm:gap-4 sm:px-6"
           >
             <Link href="/contact">
-              Send Requirement
+              {editable?.buttonText ?? "Send Requirement"}
               <ArrowRight
                 aria-hidden="true"
                 className="size-5 shrink-0 sm:size-6"
@@ -41,7 +43,7 @@ export function ContactCta() {
             className="text-center lg:min-w-56 lg:text-right"
           >
             <span className="block text-2xl font-semibold uppercase">
-              +91 971-8346-347
+              {editable?.phone ?? "+91 971-8346-347"}
             </span>
             <span className="mt-2 block text-sm text-white/90 sm:text-base">
               Call us between 10 AM – 7 PM

@@ -1,9 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { TrustedSupplierData } from "@/data/home/trusted-supplier";
 import { trustedSupplierData } from "@/data/home/trusted-supplier";
 import { Button } from "@/components/ui/button";
+import { useHomepageContent } from "./homepage-content";
 
 const statIcons = {
   export: "/img/home/trusted-icons/trusted-1.svg",
@@ -16,6 +19,8 @@ type TrustedSupplierProps = {
 };
 
 export function TrustedSupplier({ data = trustedSupplierData }: TrustedSupplierProps) {
+  const editable = useHomepageContent("trustedSupplier", null) as any;
+  data = editable ? { ...data, image: editable.image ?? data.image, imageAlt: editable.imageAlt ?? data.imageAlt, title: editable.heading ?? data.title, description: editable.text ?? data.description, ctaLabel: editable.buttonText ?? data.ctaLabel, ctaHref: editable.buttonHref ?? data.ctaHref } : data;
   return (
     <section className="grid overflow-hidden bg-linear-to-b from-[#0066A8] to-[#004877] text-white lg:grid-cols-[25%_35%_40%]" aria-labelledby="trusted-supplier-title">
       <div className="relative">

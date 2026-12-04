@@ -1,11 +1,23 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { categoryData } from "@/data/home/category";
 import Heading from "../ui/heading";
+import { useHomepageContent } from "./homepage-content";
 
 export default function Category() {
-    const { eyebrow, title, subtitle, cards } = categoryData;
+    const editable = useHomepageContent("category", null) as any;
+    const { eyebrow, title, subtitle, cards } = {
+        ...categoryData,
+        ...(editable ? {
+            eyebrow: editable.eyebrow,
+            title: editable.heading,
+            subtitle: editable.subheading,
+            cards: Array.isArray(editable.cards) ? editable.cards : categoryData.cards,
+        } : {}),
+    };
 
     return (
         <section className="bg-white py-20">

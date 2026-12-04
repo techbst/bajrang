@@ -11,6 +11,7 @@ import {
   Truck,
 } from "lucide-react";
 import Heading from "@/components/ui/heading";
+import { useHomepageContent } from "./homepage-content";
 
 const steps = [
   { title: "Enquiry", description: "Share your parts list, brands, or delivery needs with our team.", icon: ClipboardList },
@@ -29,6 +30,7 @@ const partnerLogos = [
 ];
 
 export function Operations() {
+  const editable = useHomepageContent("operations", null) as any;
   const sectionRef = useRef<HTMLElement>(null);
   const [activeStep, setActiveStep] = useState(-1);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -69,9 +71,9 @@ export function Operations() {
       <div className="container">
         <div id="operations-title">
           <Heading
-            eyebrow="Our Operations"
-            title="Inside Our Operations"
-            subtitle="Our warehouse departments are designed to handle inventory, quality, and shipping with seamless coordination."
+            eyebrow={editable?.eyebrow ?? "Our Operations"}
+            title={editable?.heading ?? "Inside Our Operations"}
+            subtitle={editable?.subheading ?? "Our warehouse departments are designed to handle inventory, quality, and shipping with seamless coordination."}
             align="center"
             className="[&>p]:mb-0"
           />

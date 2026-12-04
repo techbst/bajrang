@@ -7,6 +7,7 @@ import { ArrowRightIcon, Bike, CarFront, Truck } from "lucide-react";
 import Heading from "@/components/ui/heading";
 import { shopByBrandData } from "@/data/home/shop-by-brand";
 import { Button } from "../ui/button";
+import { useHomepageContent } from "./homepage-content";
 
 const vehicleIcons = {
   car: CarFront,
@@ -15,7 +16,8 @@ const vehicleIcons = {
 };
 
 export default function ShopByBrand() {
-  const { eyebrow, title, subtitle, vehicleTypes, brands, viewAllHref } = shopByBrandData;
+  const editable = useHomepageContent("shopByBrand", null) as any;
+  const { eyebrow, title, subtitle, vehicleTypes, brands, viewAllHref } = { ...shopByBrandData, ...(editable ? { eyebrow: editable.eyebrow, title: editable.heading, subtitle: editable.subheading } : {}) };
   const [activeVehicleType, setActiveVehicleType] = useState(0);
   const activeVehicle = vehicleTypes[activeVehicleType];
   const activeBrands = brands.filter((brand) => brand.vehicleType === activeVehicle.id);

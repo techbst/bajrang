@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -11,6 +13,7 @@ import { aboutData } from "@/data/home/about";
 import { ScrollReveal } from "./scroll-reveal";
 import { SectionEyebrow } from "@/components/common/section-eyebrow";
 import Heading from "@/components/ui/heading";
+import { useHomepageContent } from "./homepage-content";
 const highlightIcons = {
   globe: Globe2,
   calendar: CalendarDays,
@@ -18,6 +21,20 @@ const highlightIcons = {
   BanknoteArrowDown: BanknoteArrowDown
 };
 export function About() {
+  const editable = useHomepageContent("about", null) as any;
+  const data = editable ? {
+    ...aboutData,
+    eyebrow: editable.eyebrow ?? aboutData.eyebrow,
+    title: editable.heading ?? aboutData.title,
+    subtitle: editable.subheading ?? aboutData.title,
+    description: editable.text ?? aboutData.description,
+    buttonText: editable.buttonText ?? "Read More",
+    visual: {
+      ...aboutData.visual,
+      image: editable.image ?? aboutData.visual.image,
+      title: editable.imageTitle ?? aboutData.visual.title,
+    },
+  } : aboutData;
   return (
     <section
       className="relative isolate overflow-hidden bg-primary/5 py-20"
@@ -35,9 +52,9 @@ export function About() {
         <ScrollReveal>
           <header id="about-title">
             <Heading
-              eyebrow="About Us"
-              title={aboutData.eyebrow}
-              subtitle={aboutData.title}
+              eyebrow={data.eyebrow}
+              title={data.title}
+              subtitle={data.subtitle}
               align="center"
               className="[&>p]:mb-0"
             />
@@ -45,10 +62,10 @@ export function About() {
         </ScrollReveal>
         <div className="mt-8 grid min-w-0 gap-4 md:mt-10 lg:mt-28 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-5">
           <ScrollReveal className="grid min-w-0">
-            <AboutIntroCard />
+        <AboutIntroCard data={data} />
           </ScrollReveal>
           <ScrollReveal delay={0.12} className="grid min-w-0">
-            <AboutImage />
+        <AboutImage data={data} />
           </ScrollReveal>
           <ScrollReveal delay={0.18} className="grid min-w-0">
             <CommitmentCard />
@@ -59,14 +76,14 @@ export function About() {
   );
 }
 
-function AboutIntroCard() {
+function AboutIntroCard({ data }: { data: typeof aboutData & { buttonText?: string } }) {
   return (
     <article className="flex min-w-0 flex-col rounded-[20px] bg-[#fff] p-7 lg:min-h-[420px] xl:p-9">
       <span className="text-secondary-foreground grid">
         <Cog className="size-10" />
       </span>
       <p className="mt-5 text-base text-foreground/85 sm:text-lg">
-        {aboutData.description}
+        {data.description}
       </p>
       <ul className="my-6 flex flex-wrap gap-2">
         {aboutData.highlights.map(({ icon, value }) => {
@@ -85,7 +102,7 @@ function AboutIntroCard() {
         href="/who-we-are"
         className="mt-auto inline-flex w-fit items-center gap-3 pt-7 text-sm font-bold text-foreground transition hover:text-[#0760BC]"
       >
-        Read More
+        {data.buttonText ?? "Read More"}
         <span className="grid size-9 place-items-center rounded-full bg-[#161616] text-white transition">
           <ArrowUpRight className="size-4" />
         </span>
@@ -94,13 +111,13 @@ function AboutIntroCard() {
   );
 }
 
-function AboutImage() {
+function AboutImage({ data }: { data: typeof aboutData }) {
   return (
     <div className="relative min-h-[300px] overflow-hidden rounded-[20px] bg-[#161616] sm:min-h-[360px]">
-      {aboutData.visual.image && (
+      {data.visual.image && (
         <Image
-          src={aboutData.visual.image}
-          alt={aboutData.visual.overline}
+          src={data.visual.image}
+          alt={data.visual.overline}
           fill
           className="object-cover"
           sizes="(min-width: 1024px) 36vw, 100vw"
@@ -112,10 +129,10 @@ function AboutImage() {
       />
       <div className="absolute inset-x-0 bottom-0 p-7 text-white xl:p-9">
         <p className="text-[10px] font-bold text-white/75 uppercase">
-          {aboutData.visual.overline}
+          {data.visual.overline}
         </p>
         <p className="mt-2 text-xl font-semibold sm:text-2xl">
-          {aboutData.visual.title}
+          {data.visual.title}
         </p>
       </div>
     </div>

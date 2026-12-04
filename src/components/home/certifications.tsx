@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Container } from "@/components/common/container";
+import { useHomepageContent } from "./homepage-content";
 
 const certificates = Array.from({ length: 8 }, (_, index) => ({
   src: `/img/home/cert-${index + 1}.webp`,
@@ -7,6 +8,10 @@ const certificates = Array.from({ length: 8 }, (_, index) => ({
 }));
 
 export function Certifications() {
+  const editable = useHomepageContent("certifications", null) as any;
+  const heading = editable?.heading ?? "Certified & Trusted Worldwide";
+  const images = Array.isArray(editable?.images) && editable.images.length ? editable.images : certificates.map((certificate) => certificate.src);
+  const dynamicCertificates = images.map((src: string, index: number) => ({ src, name: `${heading} ${index + 1}` }));
   return (
     <section
       className="bg-white py-20"
@@ -25,7 +30,7 @@ export function Certifications() {
               aria-hidden={copy === 1}
               className={`flex min-w-[100vw] gap-3 pr-3 ${copy === 1 ? "motion-reduce:hidden" : ""}`}
             >
-              {certificates.map((certificate) => (
+              {dynamicCertificates.map((certificate: { src: string; name: string }) => (
                 <li
                   key={certificate.src}
                   className="flex h-20 w-36 flex-[1_0_auto] items-center justify-center rounded-lg border border-slate-200 bg-white p-2.5 sm:h-24 sm:w-44 xl:w-56"
