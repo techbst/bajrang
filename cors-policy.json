@@ -1,0 +1,21 @@
+{
+  "allowedOrigins": [
+    "https://bajrang.teamwebdevelopers.com",
+    "http://localhost:3000"
+  ],
+  "allowedMethods": [
+    "GET",
+    "POST",
+    "PUT",
+    "PATCH",
+    "DELETE",
+    "OPTIONS"
+  ],
+  "allowedHeaders": [
+    "Content-Type",
+    "Authorization"
+  ],
+  "exposedHeaders": [],
+  "credentials": false,
+  "maxAge": 86400
+}
