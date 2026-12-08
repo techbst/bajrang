@@ -83,9 +83,11 @@ const quoteDetails = [
 ];
 
 export function QuoteUpload({
-  cartItems
+  cartItems,
+  buttonText
 }: {
   cartItems?: CatalogueCartItem[];
+  buttonText?: string;
 }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -99,7 +101,7 @@ export function QuoteUpload({
             cartItems ? "h-11 justify-between px-3" : "px-3 text-center sm:px-5"
           }
         >
-          {cartItems ? "Submit quote request" : "Upload Your Requirement"}
+          {cartItems ? "Submit quote request" : buttonText}
           {cartItems ? (
             <ArrowRight aria-hidden="true" className="size-4" />
           ) : (

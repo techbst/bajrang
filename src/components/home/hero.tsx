@@ -15,17 +15,22 @@ import { useHomepageContent } from "@/components/home/homepage-content";
 const slides = [
   {
     title: "Automotive Parts for Global Trade.",
-    description: "Source genuine OEM and aftermarket parts for cars, motorcycles, and trucks, with export support from enquiry through dispatch."
+    description:
+      "Source genuine OEM and aftermarket parts for cars, motorcycles, and trucks, with export support from enquiry through dispatch."
   },
   {
     title: "Shipped From India Worldwide.",
-    description: "Get wholesale automotive parts shipped to your market, with support for packaging, freight, and export documentation."
+    description:
+      "Get wholesale automotive parts shipped to your market, with support for packaging, freight, and export documentation."
   }
 ];
 
 export function Hero() {
   const editable = useHomepageContent("hero", null) as any;
-  const editableSlides = Array.isArray(editable?.slides) && editable.slides.length ? editable.slides : slides;
+  const editableSlides =
+    Array.isArray(editable?.slides) && editable.slides.length
+      ? editable.slides
+      : slides;
   const [activeSlide, setActiveSlide] = useState(0);
   const [controlsFocused, setControlsFocused] = useState(false);
   const reduceMotion = useReducedMotion();
@@ -56,10 +61,20 @@ export function Hero() {
           className="absolute inset-0 -z-10 overflow-hidden"
         >
           <div className={`absolute inset-0 ${fadeClass(0)}`}>
-            <HeroBackground className="bg-bottom md:bg-right" style={{ backgroundImage: `url('${editableSlides[0]?.image ?? "/img/home/main_bannernew.webp"}')` }} />
+            <HeroBackground
+              className="bg-bottom md:bg-right"
+              style={{
+                backgroundImage: `url('${editableSlides[0]?.image ?? "/img/home/main_bannernew.webp"}')`
+              }}
+            />
           </div>
           <div className={`absolute inset-0 ${fadeClass(1)}`}>
-            <HeroBackground className="bg-center" style={{ backgroundImage: `url('${editableSlides[1]?.image ?? "/img/home/banner_cargo.webp"}')` }} />
+            <HeroBackground
+              className="bg-center"
+              style={{
+                backgroundImage: `url('${editableSlides[1]?.image ?? "/img/home/banner_cargo.webp"}')`
+              }}
+            />
           </div>
           <div className="absolute inset-0 bg-linear-to-b from-[#071427]/85 via-[#071427]/55 to-transparent md:bg-[linear-gradient(90deg,rgba(7,20,39,0.9)_0%,rgba(7,20,39,0.65)_38%,transparent_80%)]" />
           <div className="absolute inset-x-0 top-0 h-(--store-header-height) bg-linear-to-b from-[#071427]/85 to-transparent" />
@@ -77,21 +92,39 @@ export function Hero() {
               id="home-hero-title"
               className="mt-4 grid max-w-[17ch] text-[clamp(2rem,5.5vw,4.5rem)] font-bold text-balance sm:mt-5"
             >
-              {editableSlides.map(({ title }: { title: string }, index: number) => (
-                <span key={title} aria-hidden={activeSlide !== index} className={`col-start-1 row-start-1 ${textFadeClass(index)}`}>
-                  {title}
-                </span>
-              ))}
+              {editableSlides.map(
+                ({ title }: { title: string }, index: number) => (
+                  <span
+                    key={title}
+                    aria-hidden={activeSlide !== index}
+                    className={`col-start-1 row-start-1 ${textFadeClass(index)}`}
+                  >
+                    {title}
+                  </span>
+                )
+              )}
             </h1>
             <div className="mt-4 grid max-w-lg text-base text-slate-200 sm:mt-5 sm:text-lg">
-              {editableSlides.map(({ title, description }: { title: string; description: string }, index: number) => (
-                <p key={title} aria-hidden={activeSlide !== index} className={`col-start-1 row-start-1 ${textFadeClass(index)} ${activeSlide === index ? "motion-safe:delay-100" : ""}`}>
-                  {description}
-                </p>
-              ))}
+              {editableSlides.map(
+                (
+                  {
+                    title,
+                    description
+                  }: { title: string; description: string },
+                  index: number
+                ) => (
+                  <p
+                    key={title}
+                    aria-hidden={activeSlide !== index}
+                    className={`col-start-1 row-start-1 ${textFadeClass(index)} ${activeSlide === index ? "motion-safe:delay-100" : ""}`}
+                  >
+                    {description}
+                  </p>
+                )
+              )}
             </div>
             <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap">
-              <QuoteUpload />
+              <QuoteUpload buttonText={editable?.primaryButtonText} />
               <a
                 href="#home-part-number"
                 className={buttonVariants({
@@ -99,7 +132,7 @@ export function Hero() {
                   className: "px-3 text-center sm:px-5"
                 })}
               >
-                Search by Part Number{" "}
+                {editable?.secondaryButtonText ?? "Search by Part Number"}{" "}
                 <Search aria-hidden="true" className="size-4 shrink-0" />
               </a>
             </div>
@@ -107,46 +140,54 @@ export function Hero() {
               aria-label="Bajrang Auto Part in numbers"
               className="mt-6 grid grid-cols-2 overflow-hidden rounded-xl border border-white/20 bg-slate-950/35 backdrop-blur-lg sm:mt-7 sm:w-fit sm:max-w-full sm:grid-cols-4"
             >
-              {(editable?.stats ?? aboutData.facts.stats).map(({ label, value }: { label: string; value: string }) => (
-                <div
-                  key={label}
-                  className="flex min-w-0 flex-col-reverse gap-0.5 border-white/15 px-3 py-2 odd:border-r [&:nth-child(-n+2)]:border-b sm:border-r sm:px-4 sm:last:border-r-0 sm:[&:nth-child(-n+2)]:border-b-0"
-                >
-                  <dt className="text-[11px] font-medium text-slate-200 sm:text-xs">{label}</dt>
-                  <dd className="text-xl font-semibold text-white tabular-nums sm:text-2xl">
-                    <CountUp value={value} />
-                  </dd>
-                </div>
-              ))}
+              {(editable?.stats ?? aboutData.facts.stats).map(
+                ({ label, value }: { label: string; value: string }) => (
+                  <div
+                    key={label}
+                    className="flex min-w-0 flex-col-reverse gap-0.5 border-white/15 px-3 py-2 odd:border-r sm:border-r sm:px-4 sm:last:border-r-0 [&:nth-child(-n+2)]:border-b sm:[&:nth-child(-n+2)]:border-b-0"
+                  >
+                    <dt className="text-[11px] font-medium text-slate-200 sm:text-xs">
+                      {label}
+                    </dt>
+                    <dd className="text-xl font-semibold text-white tabular-nums sm:text-2xl">
+                      <CountUp value={value} />
+                    </dd>
+                  </div>
+                )
+              )}
             </dl>
             <div
               className="mt-2 flex items-center gap-1"
               onFocus={() => setControlsFocused(true)}
               onBlur={(event) => {
-                if (!event.currentTarget.contains(event.relatedTarget)) setControlsFocused(false);
+                if (!event.currentTarget.contains(event.relatedTarget))
+                  setControlsFocused(false);
               }}
             >
-              {editableSlides.map(({ title }: { title: string }, index: number) => (
-                <button
-                  key={title}
-                  type="button"
-                  aria-label={`Show slide ${index + 1}: ${title}`}
-                  aria-pressed={activeSlide === index}
-                  onClick={() => setActiveSlide(index)}
-                  className="grid size-7 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-blue-300"
-                >
-                  <span aria-hidden="true" className={`h-1.5 rounded-full ${activeSlide === index ? "w-5 bg-white" : "w-2 bg-white/50"}`} />
-                </button>
-              ))}
+              {editableSlides.map(
+                ({ title }: { title: string }, index: number) => (
+                  <button
+                    key={title}
+                    type="button"
+                    aria-label={`Show slide ${index + 1}: ${title}`}
+                    aria-pressed={activeSlide === index}
+                    onClick={() => setActiveSlide(index)}
+                    className="grid size-7 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-blue-300"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`h-1.5 rounded-full ${activeSlide === index ? "w-5 bg-white" : "w-2 bg-white/50"}`}
+                    />
+                  </button>
+                )
+              )}
             </div>
           </div>
         </Container>
       </div>
       <div className="relative -mt-6 py-5 backdrop-blur-[6px] lg:mt-0">
         <Container className="grid gap-3 xl:grid-cols-[11rem_minmax(0,1fr)] xl:items-center xl:gap-6">
-          <h2 className="text-xl font-semibold">
-            Find automotive parts
-          </h2>
+          <h2 className="text-xl font-semibold">Find automotive parts</h2>
           <PartsFinder
             inputId="home-part-number"
             glass

@@ -34,7 +34,7 @@ export function About() {
       image: editable.image ?? aboutData.visual.image,
       title: editable.imageTitle ?? aboutData.visual.title,
     },
-  } : aboutData;
+  } : { ...aboutData, subtitle: "" };
   return (
     <section
       className="relative isolate overflow-hidden bg-primary/5 py-20"
