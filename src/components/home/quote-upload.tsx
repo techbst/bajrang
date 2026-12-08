@@ -101,7 +101,7 @@ export function QuoteUpload({
             cartItems ? "h-11 justify-between px-3" : "px-3 text-center sm:px-5"
           }
         >
-          {cartItems ? "Submit quote request" : buttonText}
+          {cartItems ? "Submit quote request" : buttonText ?? "Upload Your Requirement"}
           {cartItems ? (
             <ArrowRight aria-hidden="true" className="size-4" />
           ) : (
