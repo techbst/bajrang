@@ -5,19 +5,44 @@ export const categoryData = {
     "Discover the right solutions designed to help your business grow, perform better, and achieve more.",
   cards: [
     {
-      title: "4 Wheeler Vehicle",
-      image: "/img/home/car-spare-parts.webp",
-      href: "/catalogue?category=car",
+      title: "Body",
+      icon: "body",
+      href: "#",
     },
     {
-      title: "2 Wheeler Vehicle",
-      image: "/img/home/bike-spare-parts.webp",
-      href: "/catalogue?category=motorcycle",
+      title: "Engine",
+      icon: "engine",
+      href: "#",
     },
     {
-      title: "HCV Vehicle",
-      image: "/img/home/hcv-spare-parts.webp",
-      href: "/catalogue?category=truck",
+      title: "Suspension",
+      icon: "suspension",
+      href: "#",
+    },
+    {
+      title: "Braking",
+      icon: "braking",
+      href: "#",
+    },
+    {
+      title: "Electrical Components",
+      icon: "electrical",
+      href: "#",
+    },
+    {
+      title: "Cooling Systems",
+      icon: "cooling",
+      href: "#",
+    },
+    {
+      title: "Transmission",
+      icon: "transmission",
+      href: "#",
+    },
+    {
+      title: "Accessories",
+      icon: "accessories",
+      href: "#",
     },
   ],
 };

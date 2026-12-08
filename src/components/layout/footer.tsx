@@ -16,6 +16,7 @@ const quickLinks = [
   { label: "Car Spare Parts", href: "/catalogue?category=car" },
   { label: "Motorcycle Spare Parts", href: "/catalogue?category=motorcycle" },
   { label: "Truck & HCV Parts", href: "/catalogue?category=truck" },
+  { label: "Become a Supplier", href: "#" },
 ];
 
 const policyLinks = [

@@ -27,18 +27,17 @@ import {
   SheetTitle,
   SheetTrigger
 } from "@/components/ui/sheet";
-import { buttonVariants } from "@/components/ui/button";
+import { aboutLinks, brandGroups, megaMenuConfig } from "./navigation-data";
 import { MegaMenu } from "./mega-menu";
-import { aboutLinks, brandGroups, getAssemblyMenuLinks, megaMenuConfig } from "./navigation-data";
 import { useCatalogueCartStore } from "@/stores/catalogue-cart-store";
 import { useCartStore } from "@/stores/cart-store";
 import { CartActions } from "@/components/catalogue/cart-actions";
 import { ProductTypeBadge } from "@/components/catalogue/assembly-detail";
 
 const navigationItemClass =
-  "flex min-h-10 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-semibold whitespace-nowrap text-foreground transition-colors hover:bg-slate-100 hover:text-primary focus-visible:outline-2 focus-visible:outline-primary aria-expanded:bg-slate-100 aria-expanded:text-primary";
+  "flex min-h-10 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-semibold whitespace-nowrap text-foreground focus-visible:outline-2 focus-visible:outline-primary aria-expanded:bg-slate-100 aria-expanded:text-primary";
 const headerIconButtonClass =
-  "grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm hover:border-primary hover:bg-primary hover:text-white focus-visible:outline-2 focus-visible:outline-primary";
+  "grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm focus-visible:outline-2 focus-visible:outline-primary";
 
 export function Header({
   isAuthenticated = false
@@ -47,6 +46,7 @@ export function Header({
 }) {
   const isHome = usePathname() === "/";
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [activePartsItem, setActivePartsItem] = useState<string | null>(null);
   const [isPinned, setIsPinned] = useState(false);
   const isCartOpen = useCartStore((state) => state.isCartOpen);
   const openCart = useCartStore((state) => state.openCart);
@@ -116,7 +116,7 @@ export function Header({
               <a
                 href="tel:+919718346347"
                 aria-label="Call +91 971-8346-347"
-                className="inline-flex min-h-7 items-center gap-1.5 hover:underline"
+                className="inline-flex min-h-7 items-center gap-1.5"
               >
                 <Phone aria-hidden="true" className={`size-3.5 ${isHome ? "text-blue-300" : "text-primary"}`} />
                 <span>+91 971-8346-347</span>
@@ -124,7 +124,7 @@ export function Header({
               <a
                 href="mailto:info@bajrangautoparts.com"
                 aria-label="Email info@bajrangautoparts.com"
-                className="inline-flex min-h-7 items-center gap-1.5 hover:underline"
+                className="inline-flex min-h-7 items-center gap-1.5"
               >
                 <Mail aria-hidden="true" className={`size-3.5 ${isHome ? "text-blue-300" : "text-primary"}`} />
                 <span className="hidden md:inline">
@@ -135,9 +135,6 @@ export function Header({
           </div>
 
           <div
-            onPointerLeave={(event) => {
-              if (event.pointerType === "mouse") setOpenMenu(null);
-            }}
             className={`relative mx-auto flex h-(--store-nav-height) items-center justify-between gap-3 border-slate-200 bg-white py-2 shadow-md ${isPinned ? "w-full border-b px-6 sm:px-10 lg:px-12" : "max-w-[1920px] rounded-xl border px-3 sm:px-5 lg:px-7"}`}
           >
             <div className="flex min-w-0 flex-col items-start">
@@ -155,7 +152,6 @@ export function Header({
             >
               <Link
                 href="/"
-                onMouseEnter={() => setOpenMenu(null)}
                 onClick={() => setOpenMenu(null)}
                 className={navigationItemClass}
               >
@@ -163,65 +159,59 @@ export function Header({
               </Link>
               <Link
                 href="/about"
-                onMouseEnter={() => setOpenMenu(null)}
                 onClick={() => setOpenMenu(null)}
                 className={navigationItemClass}
               >
                 About Us
               </Link>
-              {megaMenuConfig.map((item) => (
-                <div
-                  key={item.key}
-                  onPointerEnter={(event) => {
-                    if (event.pointerType === "mouse") setOpenMenu(item.key);
-                  }}
-                  onBlur={(event) => {
-                    if (!event.currentTarget.contains(event.relatedTarget)) {
-                      setOpenMenu((current) => current === item.key ? null : current);
-                    }
-                  }}
-                >
+              <div
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) {
+                    setOpenMenu(null);
+                    setActivePartsItem(null);
+                  }
+                }}
+              >
+                <div className="relative">
                   <button
                     type="button"
-                    onClick={(event) => {
-                      const mouse = event.nativeEvent instanceof PointerEvent &&
-                        event.nativeEvent.pointerType === "mouse";
-                      setOpenMenu((current) =>
-                        current === item.key && !mouse ? null : item.key
-                      );
-                    }}
-                    aria-expanded={openMenu === item.key}
+                    onClick={() => setOpenMenu((current) => current === "parts" ? null : "parts")}
+                    aria-expanded={openMenu === "parts"}
                     className={navigationItemClass}
                   >
-                    {item.label}
-                    <ChevronDown
-                      aria-hidden="true"
-                      className={`size-3.5 transition ${openMenu === item.key ? "rotate-180" : ""}`}
-                    />
+                    Products
+                    <ChevronDown aria-hidden="true" className={`size-3.5 transition ${openMenu === "parts" ? "rotate-180" : ""}`} />
                   </button>
-                  <AnimatePresence>
-                    {openMenu === item.key ? (
-                      <MegaMenu
-                        label={item.label}
-                        href={item.href}
-                        category={item.category}
-                        description={item.description}
-                        brands={brandGroups[item.key]}
-                        onNavigate={() => setOpenMenu(null)}
-                      />
-                    ) : null}
-                  </AnimatePresence>
+                  {openMenu === "parts" ? (
+                    <div className="absolute right-0 top-full z-50 mt-1 min-w-56 rounded-xl border border-slate-100 bg-white p-2 shadow-[0_20px_45px_rgba(15,23,42,0.12)]">
+                      {megaMenuConfig.map((item) => (
+                        <Link key={item.key} href={item.href} onMouseEnter={() => setActivePartsItem(item.key)} onClick={() => { setOpenMenu(null); setActivePartsItem(null); }} className="block rounded-lg px-4 py-3 text-sm font-semibold text-foreground">
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  ) : null}
                 </div>
-              ))}
+                <AnimatePresence>
+                  {openMenu === "parts" && activePartsItem ? (() => {
+                    const item = megaMenuConfig.find((menuItem) => menuItem.key === activePartsItem);
+                    return item ? <MegaMenu label={item.label} href={item.href} category={item.category} description={item.description} brands={brandGroups[item.key]} onNavigate={() => { setOpenMenu(null); setActivePartsItem(null); }} onMouseLeave={() => setActivePartsItem(null)} /> : null;
+                  })() : null}
+                </AnimatePresence>
+              </div>
+              <Link
+                href="#"
+                onClick={() => setOpenMenu(null)}
+                className={navigationItemClass}
+              >
+                Career
+              </Link>
               <Link
                 href="/contact"
-                onMouseEnter={() => setOpenMenu(null)}
                 onClick={() => setOpenMenu(null)}
-                className={buttonVariants({
-                  className: "ml-2 h-10 rounded-full px-4 whitespace-nowrap"
-                })}
+                className="ml-2 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground whitespace-nowrap"
               >
-                Request a quote
+                Contact Us
                 <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
             </nav>
@@ -331,7 +321,7 @@ function MobileNavigation() {
             aria-label="About Us pages"
             aria-expanded={expanded === "about"}
             onClick={() => setExpanded(expanded === "about" ? null : "about")}
-            className="grid size-10 place-items-center rounded hover:bg-slate-100"
+            className="grid size-10 place-items-center rounded"
           >
             <ChevronDown
               aria-hidden="true"
@@ -354,57 +344,33 @@ function MobileNavigation() {
           </div>
         ) : null}
       </div>
-      {megaMenuConfig.map((item) => (
-        <div key={item.key} className="border-b border-slate-100 pb-2">
+      <div className="border-b border-slate-100 pb-2">
           <button
             type="button"
-            onClick={() => setExpanded(expanded === item.key ? null : item.key)}
-            aria-expanded={expanded === item.key}
+            onClick={() => setExpanded(expanded === "products" ? null : "products")}
+            aria-expanded={expanded === "products"}
             className="flex w-full items-center justify-between py-3 text-left font-semibold"
           >
-            {item.label}
+            Products
             <ChevronDown
-              className={`size-4 transition ${expanded === item.key ? "rotate-180" : ""}`}
+              className={`size-4 transition ${expanded === "products" ? "rotate-180" : ""}`}
             />
           </button>
-          {expanded === item.key ? (
+          {expanded === "products" ? (
             <div className="border-l-2 border-[#0760BC] pl-4">
-              <SheetClose asChild>
-                <Link
-                  href={item.href}
-                  className="text-primary block py-2 text-sm font-semibold"
-                >
-                  Explore catalog
-                </Link>
-              </SheetClose>
-              <div className="my-2 border-y border-border py-2">
-                <p className="py-1 text-sm font-semibold">Assembly groups</p>
-                {getAssemblyMenuLinks(item.category).map((assembly) => (
-                  <SheetClose key={assembly.code} asChild>
-                    <Link href={assembly.href} className="block py-2 text-xs font-medium text-foreground">
-                      <span className="mr-2 text-primary">{assembly.code}</span>
-                      {assembly.name}
-                    </Link>
-                  </SheetClose>
-                ))}
-                <SheetClose asChild>
-                  <Link href={`/catalogue/assemblies?category=${item.category}`} className="block py-2 text-sm font-semibold text-primary">View all</Link>
-                </SheetClose>
-              </div>
-              {brandGroups[item.key].map((brand) => (
-                <SheetClose key={brand.slug} asChild>
-                  <Link
-                    href={`/brands/${brand.slug}`}
-                    className="block py-2 text-sm text-slate-500"
-                  >
-                    {brand.name}
-                  </Link>
+              {megaMenuConfig.map((item) => (
+                <SheetClose key={item.key} asChild>
+                  <Link href={item.href} className="block py-2 text-sm text-slate-500">{item.label}</Link>
                 </SheetClose>
               ))}
             </div>
           ) : null}
         </div>
-      ))}
+      <SheetClose asChild>
+        <Link href="/careers" className="block border-b border-slate-100 py-3 font-semibold">
+          Career
+        </Link>
+      </SheetClose>
       <SheetClose asChild>
         <Link href="/contact" className="block py-4 font-semibold">
           Contact Us
