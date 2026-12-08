@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, Bike, CarFront, Truck } from "lucide-react";
 import Heading from "@/components/ui/heading";
@@ -58,12 +57,10 @@ export default function ShopByBrand() {
             >
               <div className="relative mx-auto h-20 w-full max-w-26">
                 {typeof brand.logo === "string" ? (
-                  <Image
+                  <img
                     src={brand.logo}
                     alt={`${brand.name} logo`}
-                    fill
-                    className="object-contain"
-                    sizes="(max-width: 640px) 40vw, 15vw"
+                    className="absolute inset-0 object-contain"
                   />
                 ) : (
                   <span className="grid size-full place-items-center text-center text-xl font-bold text-primary">

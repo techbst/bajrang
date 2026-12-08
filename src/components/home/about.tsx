@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -115,12 +114,10 @@ function AboutImage({ data }: { data: typeof aboutData }) {
   return (
     <div className="relative min-h-[300px] overflow-hidden rounded-[20px] bg-[#161616] sm:min-h-[360px]">
       {data.visual.image && (
-        <Image
+        <img
           src={data.visual.image}
           alt={data.visual.overline}
-          fill
-          className="object-cover"
-          sizes="(min-width: 1024px) 36vw, 100vw"
+          className="absolute inset-0 object-cover"
         />
       )}
       <div

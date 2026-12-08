@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Bike, CarFront, Truck } from "lucide-react";
 import Heading from "@/components/ui/heading";
@@ -69,12 +68,10 @@ export function AftermarketPartners() {
             >
               <Link href={`/brands/${aftermarketSlug(partner.name, partner.vehicleType)}`} aria-label={`Browse ${partner.name} parts`} className="flex min-h-40 flex-col rounded-lg pt-5 focus-visible:outline-none">
                 <div className="relative mx-auto h-24 w-full max-w-32 sm:h-28">
-                  <Image
+                  <img
                     src={partner.logo}
                     alt={`${partner.name} logo`}
-                    fill
-                    className="object-contain"
-                    sizes="(max-width: 640px) 40vw, 15vw"
+                    className="absolute inset-0 object-contain"
                   />
                 </div>
                 <div className="mt-5 flex items-center justify-center gap-3 bg-primary/5 py-2 text-center text-sm text-muted-foreground transition-colors group-hover:bg-primary/10">

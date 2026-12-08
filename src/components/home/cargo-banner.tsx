@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CircleCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,13 +14,10 @@ const ports = [
 export function CargoBanner() {
   return (
     <section className="relative isolate min-h-[680px] overflow-hidden sm:min-h-[620px] lg:min-h-[560px]" aria-labelledby="cargo-banner-title">
-      <Image
+      <img
         src="/img/home/banner_cargo.webp"
         alt="Cargo ship departing a busy Indian seaport"
-        fill
-        sizes="100vw"
-        className="-z-20 object-cover"
-        priority={false}
+        className="absolute inset-0 -z-20 object-cover"
       />
       <div className="absolute inset-0 -z-10 bg-black/10" aria-hidden="true" />
 

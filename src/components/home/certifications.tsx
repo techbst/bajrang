@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { Container } from "@/components/common/container";
 import { useHomepageContent } from "./homepage-content";
 
@@ -39,12 +38,11 @@ export function Certifications() {
                     key={certificate.src}
                     className="flex h-20 w-36 flex-[1_0_auto] items-center justify-center rounded-lg border border-slate-200 bg-white p-2.5 sm:h-24 sm:w-44 xl:w-56"
                   >
-                    <Image
+                    <img
                       src={certificate.src}
                       alt={copy === 0 ? certificate.name : ""}
                       width={600}
                       height={350}
-                      sizes="(min-width: 1920px) 12.5vw, (min-width: 1280px) 224px, (min-width: 640px) 176px, 144px"
                       className="size-full object-contain"
                     />
                   </li>

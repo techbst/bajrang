@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { BadgeCheck, Globe2, Handshake, Tags } from "lucide-react";
 import Heading from "@/components/ui/heading";
 import { useHomepageContent } from "./homepage-content";
@@ -34,12 +33,10 @@ export function WhyChoose() {
     <section className="bg-white py-20" aria-labelledby="why-choose-title">
       <div className="container grid items-stretch gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
         <figure className="relative aspect-[4/3] overflow-hidden rounded-2xl lg:aspect-auto">
-          <Image
+          <img
             src={editable?.image ?? "/img/home/why-choose.webp"}
             alt="Bajrang warehouse team handling an export shipment"
-            fill
-            sizes="(min-width: 1024px) 50vw, 100vw"
-            className="object-cover"
+            className="absolute inset-0 object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" aria-hidden="true" />
           <figcaption className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-10">

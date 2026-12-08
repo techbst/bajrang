@@ -1,5 +1,4 @@
 import Heading from "@/components/ui/heading";
-import Image from "next/image";
 
 const countries = [
   { name: "Italy", code: "IT" },
@@ -28,13 +27,10 @@ function FlagTrack({ reverse = false, duplicate = false, compact = false }: { re
           {countries.map((country) => (
             <li key={country.code} className={`flex shrink-0 flex-col items-center text-center ${compact ? "w-[4.5rem] grow gap-1.5" : "w-28 gap-3 sm:w-36"}`}>
               <span className={`relative block ${compact ? "h-5 w-8 overflow-hidden rounded-sm" : "h-12 w-20 sm:h-14 sm:w-24"}`}>
-                <Image
+                <img
                   src={`https://flagcdn.com/${compact ? "w80" : "w160"}/${country.code.toLowerCase()}.png`}
                   alt=""
-                  fill
-                  sizes={compact ? "32px" : "(min-width: 640px) 96px, 80px"}
-                  className="object-contain"
-                  unoptimized
+                  className="absolute inset-0 object-contain"
                 />
               </span>
               <span className={compact ? "text-xs whitespace-nowrap text-white/90" : "text-base text-foreground sm:text-lg"}>{country.name}</span>

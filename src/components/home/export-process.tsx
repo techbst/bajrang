@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ClipboardList, LaptopMinimalCheck, PackageCheck, Ship } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -77,18 +76,16 @@ export function ExportProcess() {
 
         <div className="relative mt-12 flex min-w-0 flex-col items-center gap-5 overflow-hidden rounded-lg bg-[#eef6ff] px-4 py-6 sm:mt-16 sm:gap-6 sm:px-9 lg:flex-row lg:gap-8">
           <div aria-hidden="true" className="pointer-events-none absolute right-0 -bottom-20 size-56 opacity-40 sm:size-52 lg:size-70">
-            <Image
+            <img
               src="/img/home/export-globe.svg"
               alt=""
-              fill
-              sizes="(min-width: 1024px) 384px, 288px"
-              className="object-contain"
+              className="absolute inset-0 object-contain"
             />
           </div>
           <ul className="relative z-10 flex items-center justify-center -space-x-3" aria-label="Selected aftermarket partners">
             {partnerLogos.map((partner) => (
               <li key={partner.name} className="grid size-14 place-items-center overflow-hidden rounded-full border-2 border-white bg-white p-2 sm:size-16">
-                <Image src={partner.src} alt={partner.name} width={120} height={64} className="max-h-10 w-full object-contain" />
+                <img src={partner.src} alt={partner.name} width={120} height={64} className="max-h-10 w-full object-contain" />
               </li>
             ))}
           </ul>

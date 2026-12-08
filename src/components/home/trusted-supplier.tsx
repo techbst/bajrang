@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { TrustedSupplierData } from "@/data/home/trusted-supplier";
@@ -24,12 +23,10 @@ export function TrustedSupplier({ data = trustedSupplierData }: TrustedSupplierP
   return (
     <section className="grid overflow-hidden bg-linear-to-b from-[#0066A8] to-[#004877] text-white lg:grid-cols-[25%_35%_40%]" aria-labelledby="trusted-supplier-title">
       <div className="relative">
-        <Image
+        <img
           src={data.image}
           alt={data.imageAlt}
-          fill
-          sizes="(min-width: 1024px) 27vw, 100vw"
-          className="object-cover"
+          className="absolute inset-0 size-full object-cover"
         />
       </div>
 
@@ -58,7 +55,7 @@ export function TrustedSupplier({ data = trustedSupplierData }: TrustedSupplierP
           return (
             <li key={stat.title} className="grid grid-cols-[72px_1fr] items-start gap-5 sm:grid-cols-[96px_1fr] sm:gap-7">
               <span className="grid size-[72px] place-items-center rounded-full bg-white/5 text-white sm:size-24">
-                <Image src={icon} alt="" width={56} height={56} className="size-9 object-contain sm:size-12" />
+                <img src={icon} alt="" width={56} height={56} className="size-9 object-contain sm:size-12" />
               </span>
               <div>
                 <h4 className="!text-xl font-bold sm:!text-2xl">{stat.title}</h4>

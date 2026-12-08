@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { useEffect, useRef } from "react";
 import Heading from "@/components/ui/heading";
@@ -101,12 +100,11 @@ export function Testimonials() {
                 className="flex min-h-[260px] shrink-0 basis-full snap-start flex-col rounded-xl border border-border bg-white p-5 sm:basis-[calc((100%-1rem)/2)] sm:p-6 xl:basis-[calc((100%-2rem)/3)]"
               >
                 <div className="flex items-start gap-4">
-                  <Image
+                  <img
                     src={`https://flagcdn.com/w80/${testimonial.flagCode}.png`}
                     alt={`${testimonial.country} flag`}
                     width={64}
                     height={64}
-                    unoptimized
                     className="size-12 shrink-0 rounded-full object-cover"
                   />
                   <div className="min-w-0">

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Heading from "../ui/heading";
@@ -42,12 +41,10 @@ export function ProductCategories() {
               href={category.href}
               className="group relative aspect-[5/5] overflow-hidden rounded-2xl"
             >
-              <Image
+              <img
                 src={category.image}
                 alt={category.title}
-                fill
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                sizes="(max-width: 768px) 100vw, 33vw"
+                className="absolute inset-0 object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-5 p-6 md:p-7">
