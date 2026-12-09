@@ -2,44 +2,70 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { getAssemblyMenuLinks, type BrandItem } from "./navigation-data";
-import type { AssemblyCategory } from "@/lib/catalogue-assemblies";
+import { brandGroups, getAssemblyMenuLinks, megaMenuConfig } from "./navigation-data";
+import { useState } from "react";
 
-export function MegaMenu({ label, href, category, description, brands, onNavigate, onMouseLeave }: { label: string; href: string; category: AssemblyCategory; description: string; brands: BrandItem[]; onNavigate: () => void; onMouseLeave: () => void }) {
+const partCategories = ["Body", "Engine", "Suspension", "Brakes", "Electrical", "Filters"];
+
+export function MegaMenu({
+  onNavigate,
+  onMouseEnter,
+  onMouseLeave
+}: {
+  onNavigate: () => void;
+  onMouseEnter?: () => void;
+  onMouseLeave: () => void;
+}) {
+  const [activeKey, setActiveKey] = useState("car");
+  const activeVehicle = megaMenuConfig.find((item) => item.key === activeKey) ?? megaMenuConfig[0];
+  const brands = brandGroups[activeVehicle.key] ?? [];
   return (
-    <motion.div onMouseLeave={onMouseLeave} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} className="absolute left-0 right-0 top-full z-50 hidden rounded-b-xl border-t xl:block border-slate-100 bg-white shadow-[0_20px_45px_rgba(15,23,42,0.12)]">
-      <div className="mx-auto grid max-w-[1920px] gap-8 px-6 py-7 lg:grid-cols-[220px_1fr] lg:px-12">
+    <motion.div
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      className="absolute top-full right-0 left-0 z-50 hidden rounded-b-xl border-t border-slate-100 bg-white shadow-[0_20px_45px_rgba(15,23,42,0.12)] xl:block"
+    >
+      <div className="mx-auto grid max-w-[1920px] gap-8 px-6 py-7 lg:grid-cols-[250px_1fr] lg:px-12">
         <div className="border-r border-slate-100 pr-6">
-          <span className="text-[10px] font-bold uppercase text-[#0760BC]">Parts catalog</span>
-          <h3 className="mt-3 text-xl font-semibold text-foreground">{label}</h3>
-          <p className="mt-2 text-sm text-secondary-foreground/70">{description}</p>
-          <Link href={href} onNavigate={onNavigate} className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#0760BC]">Explore catalog <ArrowUpRight className="size-4" /></Link>
-          <div className="mt-4 border-t border-border pt-4">
-            <p className="text-sm font-semibold text-foreground">Assembly groups</p>
-            <ul className="mt-2 space-y-1">
-              {getAssemblyMenuLinks(category).map((assembly) => (
-                <li key={assembly.code}>
-                  <Link href={assembly.href} onNavigate={onNavigate} className="flex items-center gap-2 rounded-md py-1.5 text-xs">
-                    <span className="shrink-0 rounded bg-secondary px-1.5 py-1 font-bold text-primary">{assembly.code}</span>
-                    <span className="font-medium">{assembly.name}{assembly.partCount > 0 && <span className="block font-normal text-muted-foreground">{assembly.partCount} parts</span>}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <Link href={`/catalogue/assemblies?category=${category}`} onNavigate={onNavigate} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary">
-              View all <ArrowUpRight aria-hidden="true" className="size-4" />
-            </Link>
-          </div>
+          <span className="text-[10px] font-bold text-[#0760BC] uppercase">
+            Parts catalog
+          </span>
+          <div className="mt-3 space-y-1">{megaMenuConfig.map((item) => <Link key={item.key} href={item.href} onMouseEnter={() => setActiveKey(item.key)} onClick={onNavigate} className={`flex items-center justify-between rounded-lg px-3 py-2.5 text-sm font-semibold ${activeKey === item.key ? "bg-[#0760BC] text-white" : "text-slate-800 hover:bg-slate-100"}`}>{item.label}<ChevronRight className="size-4" /></Link>)}</div>
+          <div className="my-5 border-t border-slate-200" />
+          <p className="px-3 text-xs font-bold uppercase tracking-wide text-slate-400">Parts categories</p>
+          <div className="mt-2 space-y-1">{partCategories.map((part) => <Link key={part} href={`${activeVehicle.href}&part=${part.toLowerCase()}`} onClick={onNavigate} className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-[#0760BC]">{part}<ChevronRight className="size-3.5" /></Link>)}</div>
         </div>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
-          {brands.map((brand) => <Link key={brand.slug} href={`/brands/${brand.slug}`} onNavigate={onNavigate} className="flex justify-between flex-col align-middle items-center gap-0 border border-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0760BC]">
-            <span className="relative my-6 block h-14 w-[100px]">
-              <Image src={brand.short} alt="" fill sizes="100px" className="object-contain" />
-            </span>
-            <span className="text-[10px] font-medium text-secondary-foreground uppercase bg-slate-100 block w-full text-center pt-[6px] pb-[5px] px-[2px]">{brand.name}</span>
-          </Link>)}
+        <div>
+          <div className="mb-5 flex items-end justify-between gap-4"><div><p className="text-[10px] font-bold uppercase text-[#0760BC]">{activeVehicle.label}</p><h3 className="mt-1 text-xl font-semibold text-slate-900">Shop by brand</h3><p className="mt-1 text-sm text-slate-500">{activeVehicle.description}</p></div><Link href={activeVehicle.href} onClick={onNavigate} className="inline-flex items-center gap-1 text-sm font-semibold text-[#0760BC]">Explore catalog <ArrowUpRight className="size-4" /></Link></div>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
+          {brands.map((brand) => (
+            <Link
+              key={brand.slug}
+              href={`/brands/${brand.slug}`}
+              onClick={onNavigate}
+              className="flex flex-col items-center justify-between gap-0 border border-transparent align-middle focus-visible:ring-2 focus-visible:ring-[#0760BC] focus-visible:outline-none"
+            >
+              <span className="relative my-6 block h-14 w-[100px]">
+                <Image
+                  src={brand.short}
+                  alt=""
+                  fill
+                  sizes="100px"
+                  className="object-contain"
+                />
+              </span>
+              <span className="text-secondary-foreground block w-full bg-slate-100 px-[2px] pt-[6px] pb-[5px] text-center text-[10px] font-medium uppercase">
+                {brand.name}
+              </span>
+            </Link>
+          ))}</div>
+          <div className="mt-6 border-t border-slate-100 pt-4"><p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-400">Featured assemblies</p><div className="flex flex-wrap gap-2">{getAssemblyMenuLinks(activeVehicle.category).map((assembly) => <Link key={assembly.code} href={assembly.href} onClick={onNavigate} className="rounded-md bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-[#0760BC] hover:text-white">{assembly.name}</Link>)}</div></div>
         </div>
       </div>
     </motion.div>

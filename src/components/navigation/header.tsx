@@ -27,7 +27,7 @@ import {
   SheetTitle,
   SheetTrigger
 } from "@/components/ui/sheet";
-import { aboutLinks, brandGroups, megaMenuConfig } from "./navigation-data";
+import { aboutLinks, megaMenuConfig } from "./navigation-data";
 import { MegaMenu } from "./mega-menu";
 import { useCatalogueCartStore } from "@/stores/catalogue-cart-store";
 import { useCartStore } from "@/stores/cart-store";
@@ -46,7 +46,7 @@ export function Header({
 }) {
   const isHome = usePathname() === "/";
   const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [activePartsItem, setActivePartsItem] = useState<string | null>(null);
+  const menuCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isPinned, setIsPinned] = useState(false);
   const isCartOpen = useCartStore((state) => state.isCartOpen);
   const openCart = useCartStore((state) => state.openCart);
@@ -68,6 +68,16 @@ export function Header({
       window.removeEventListener("resize", updatePinned);
     };
   }, []);
+
+  function keepProductsOpen() {
+    if (menuCloseTimer.current) clearTimeout(menuCloseTimer.current);
+    setOpenMenu("parts");
+  }
+
+  function delayProductsClose() {
+    if (menuCloseTimer.current) clearTimeout(menuCloseTimer.current);
+    menuCloseTimer.current = setTimeout(() => setOpenMenu(null), 180);
+  }
 
   useEffect(() => {
     function closeOnOutside(event: MouseEvent) {
@@ -165,17 +175,17 @@ export function Header({
                 About Us
               </Link>
               <div
+                onMouseEnter={keepProductsOpen}
+                onMouseLeave={delayProductsClose}
                 onBlur={(event) => {
                   if (!event.currentTarget.contains(event.relatedTarget)) {
                     setOpenMenu(null);
-                    setActivePartsItem(null);
                   }
                 }}
               >
-                <div className="relative">
+                <div>
                   <button
                     type="button"
-                    onClick={() => setOpenMenu((current) => current === "parts" ? null : "parts")}
                     aria-expanded={openMenu === "parts"}
                     className={navigationItemClass}
                   >
@@ -183,20 +193,11 @@ export function Header({
                     <ChevronDown aria-hidden="true" className={`size-3.5 transition ${openMenu === "parts" ? "rotate-180" : ""}`} />
                   </button>
                   {openMenu === "parts" ? (
-                    <div className="absolute right-0 top-full z-50 mt-1 min-w-56 rounded-xl border border-slate-100 bg-white p-2 shadow-[0_20px_45px_rgba(15,23,42,0.12)]">
-                      {megaMenuConfig.map((item) => (
-                        <Link key={item.key} href={item.href} onMouseEnter={() => setActivePartsItem(item.key)} onClick={() => { setOpenMenu(null); setActivePartsItem(null); }} className="block rounded-lg px-4 py-3 text-sm font-semibold text-foreground">
-                          {item.label}
-                        </Link>
-                      ))}
-                    </div>
+                    <MegaMenu onNavigate={() => setOpenMenu(null)} onMouseEnter={keepProductsOpen} onMouseLeave={delayProductsClose} />
                   ) : null}
                 </div>
                 <AnimatePresence>
-                  {openMenu === "parts" && activePartsItem ? (() => {
-                    const item = megaMenuConfig.find((menuItem) => menuItem.key === activePartsItem);
-                    return item ? <MegaMenu label={item.label} href={item.href} category={item.category} description={item.description} brands={brandGroups[item.key]} onNavigate={() => { setOpenMenu(null); setActivePartsItem(null); }} onMouseLeave={() => setActivePartsItem(null)} /> : null;
-                  })() : null}
+                  {null}
                 </AnimatePresence>
               </div>
               <Link
