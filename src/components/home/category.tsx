@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import {
-  ArrowUpRight,
   CarFront,
   Cog,
   Disc3,
@@ -33,7 +32,7 @@ export default function Category() {
   const fallbackCards = categoryData.cards;
 
   return (
-    <section className="bg-white py-20">
+    <section className="bg-primary/5 py-20">
       <div className="container-narrow container">
         {/* Heading */}
         <Heading eyebrow={eyebrow ?? categoryData.eyebrow} title={heading ?? categoryData.title} subtitle={subheading ?? categoryData.subtitle} />
@@ -44,11 +43,10 @@ export default function Category() {
             <Link
               href={card.href}
               key={card.title}
-              className="group relative aspect-[4/3] overflow-hidden rounded-xl"
+              className="group flex min-h-32 flex-col overflow-hidden rounded-lg border border-border bg-card transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_45px_rgba(7,96,188,0.12)]"
             >
-              <div className="from-primary/[0.08] group-hover:from-primary/[0.16] absolute inset-0 bg-gradient-to-br via-white to-slate-50 transition-colors duration-300" />
-              <div className="relative flex h-full flex-col p-4 sm:p-5">
-                <span className="text-primary group-hover:text-primary flex min-h-0 flex-1 items-center justify-center transition-colors">
+              <div className="relative flex h-28 w-full items-center justify-center overflow-hidden bg-white p-4 sm:h-32">
+                <span className="size-full text-primary transition-transform duration-500 group-hover:scale-105">
                   {(() => {
                     const Icon =
                       categoryIcons[card.icon as keyof typeof categoryIcons] ??
@@ -62,18 +60,9 @@ export default function Category() {
                     );
                   })()}
                 </span>
-                <div className="flex items-end justify-between gap-2">
-                  <div className="max-w-[78%] text-sm font-semibold text-slate-900 sm:text-base md:text-lg">
-                    {card.title}
-                  </div>
-
-                  <div
-                    aria-label={`View ${card.title}`}
-                    className="group-hover:border-primary group-hover:bg-primary flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 transition-all duration-300 group-hover:text-white sm:h-9 sm:w-9"
-                  >
-                    <ArrowUpRight size={17} strokeWidth={1.8} />
-                  </div>
-                </div>
+              </div>
+              <div className="flex min-h-12 items-center justify-center bg-primary/5 px-3 py-2 text-center text-sm font-semibold text-foreground transition-colors group-hover:bg-primary/10">
+                {card.title}
               </div>
             </Link>
           ))}

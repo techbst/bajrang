@@ -28,7 +28,7 @@ export function EnquiryRequirement({
     <label className="grid gap-2 text-sm font-semibold text-slate-700 sm:col-span-2">
       Parts or product requirement
       <textarea
-        name="message"
+        name="notes"
         rows={5}
         required
         value={draft ?? initialValue}

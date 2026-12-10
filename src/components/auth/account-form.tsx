@@ -31,7 +31,7 @@ export function AccountForm({ mode }: { mode: "login" | "register" }) {
           gst: String(values.gst ?? ""),
           password: String(values.password ?? "")
         });
-        setNotice("Your trade account has been created. You can now sign in.");
+        window.location.assign("/login");
       } else {
         await login({ email: String(values.email ?? ""), password: String(values.password ?? "") });
         document.cookie = "session=1; Path=/; SameSite=Lax";

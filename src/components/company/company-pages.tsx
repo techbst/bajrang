@@ -1,4 +1,4 @@
-import { EnquiryRequirement } from "@/components/company/enquiry-requirement";
+import { ContactForm } from "@/components/company/contact-form";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Clock3, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
@@ -63,11 +63,7 @@ export function ContactPage({ sourceCart, part }: { sourceCart: boolean; part?: 
       </section>
       <section className={`${panel} p-5 sm:p-6 lg:p-7`}>
         <SectionEyebrow>Business enquiries</SectionEyebrow><h2 className="mt-2 text-xl font-bold text-slate-950 sm:text-2xl">Send us your requirement</h2><p className="mt-2 text-sm leading-6 text-slate-600">Include part numbers, vehicle or product category, quantities, and destination country so we can respond with relevant information.</p>
-        <form id="enquiry-form" action="mailto:exports@bajrangautoparts.in" method="post" encType="text/plain" className="mt-5 grid scroll-mt-28 gap-3 sm:grid-cols-2 sm:gap-4">
-          <Field label="Your name" name="name" placeholder="Full name" required/><Field label="Business email" name="email" type="email" placeholder="name@company.com" required/><Field label="Company" name="company" placeholder="Company name"/><Field label="Phone / WhatsApp" name="phone" type="tel" placeholder="+ country code"/>
-          <EnquiryRequirement key={JSON.stringify([sourceCart, part])} sourceCart={sourceCart} part={part} />
-          <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-md sm:col-span-2 sm:w-fit">Send enquiry <ArrowRight className="size-4"/></button>
-        </form>
+        <ContactForm sourceCart={sourceCart} part={part} />
       </section>
     </div>
   </Container></main>;
