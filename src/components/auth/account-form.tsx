@@ -7,17 +7,41 @@ import { ArrowRight, Building2, Eye, EyeOff, ShieldCheck, Truck } from "lucide-r
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ApiClientError } from "@/lib/api/client";
+import { login, register } from "@/lib/api/auth";
 
 export function AccountForm({ mode }: { mode: "login" | "register" }) {
   const isRegister = mode === "register";
   const [showPassword, setShowPassword] = useState(false);
   const [notice, setNotice] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice(isRegister
-      ? "Your demo registration is ready. Account creation will be connected to the business account service."
-      : "This demo sign-in form is ready to connect to the account service.");
+    setNotice("");
+    setSubmitting(true);
+    const values = Object.fromEntries(new FormData(event.currentTarget).entries());
+    try {
+      if (isRegister) {
+        await register({
+          name: String(values["contact-name"] ?? ""),
+          company: String(values.company ?? ""),
+          email: String(values.email ?? ""),
+          phone: String(values.phone ?? ""),
+          gst: String(values.gst ?? ""),
+          password: String(values.password ?? "")
+        });
+        setNotice("Your trade account has been created. You can now sign in.");
+      } else {
+        await login({ email: String(values.email ?? ""), password: String(values.password ?? "") });
+        document.cookie = "session=1; Path=/; SameSite=Lax";
+        window.location.assign(String(new URLSearchParams(window.location.search).get("from") || "/account"));
+      }
+    } catch (error) {
+      setNotice(error instanceof ApiClientError ? error.message : "Unable to complete your request. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -52,14 +76,14 @@ export function AccountForm({ mode }: { mode: "login" | "register" }) {
               <Link href="/forgot-password" className="font-semibold text-primary transition-colors hover:text-blue-800">Forgot password?</Link>
             </div>}
             {notice ? <p role="status" className="rounded-lg border border-blue-100 bg-blue-50 p-3 text-sm leading-5 text-blue-900">{notice}</p> : null}
-            <Button type="submit" className="w-full rounded-lg text-sm sm:w-fit">{isRegister ? "Create trade account" : "Sign in"}<ArrowRight className="size-4" /></Button>
+            <Button type="submit" disabled={submitting} className="w-full rounded-lg text-sm sm:w-fit">{submitting ? "Please wait…" : isRegister ? "Create trade account" : "Sign in"}<ArrowRight className="size-4" /></Button>
           </form>
 
           <p className="mt-7 border-t border-slate-100 pt-6 text-sm text-slate-600">
             {isRegister ? "Already have an account?" : "New to Bajrang Auto Part?"}{" "}
             <Link href={isRegister ? "/login" : "/register"} className="font-bold text-primary transition-colors hover:text-blue-800">{isRegister ? "Sign in" : "Create a trade account"}</Link>
           </p>
-          <p className="mt-5 text-xs leading-5 text-slate-400">Demo account UI · account actions will connect to the account API.</p>
+          <p className="mt-5 text-xs leading-5 text-slate-400">Your account is secured with Bajrang Auto Part authentication.</p>
         </section>
 
         <aside className="relative overflow-hidden rounded-2xl bg-[#101d2d] p-7 text-white sm:p-9 lg:p-11">

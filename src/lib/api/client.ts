@@ -46,6 +46,7 @@ export class ApiClient {
     try {
       const response = await fetch(this.toUrl(path, options.query), {
         ...options,
+        credentials: options.credentials ?? "include",
         headers: this.createHeaders(options.headers),
         signal: options.signal ?? controller.signal
       });
@@ -58,7 +59,9 @@ export class ApiClient {
 
       throw new ApiClientError({
         code: "NETWORK_ERROR",
-        message: "The network request failed. Please try again."
+        message: error instanceof Error && error.message
+          ? error.message
+          : "The network request failed. Please try again."
       });
     } finally {
       globalThis.clearTimeout(timeout);
@@ -125,9 +128,10 @@ export class ApiClient {
     const payload = hasJson ? await response.json() : null;
 
     if (!response.ok) {
+      const serverMessage = payload && typeof payload.error === "string" ? payload.error : undefined;
       throw new ApiClientError({
         code: this.toErrorCode(response.status),
-        message: this.toErrorMessage(response.status),
+        message: serverMessage || this.toErrorMessage(response.status),
         status: response.status,
         details: payload
       });
@@ -158,5 +162,5 @@ export class ApiClient {
 }
 
 export const apiClient = new ApiClient({
-  baseUrl: process.env.NEXT_PUBLIC_API_URL
+    baseUrl: process.env.NEXT_PUBLIC_API_URL || process.env.NEXT_PUBLIC_BACKEND_URL
 });
