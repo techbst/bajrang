@@ -47,10 +47,6 @@
   --heading-letter-spacing: -0.025em;
 }
 
-* {
-  border-color: var(--border);
-}
-
 html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
@@ -76,6 +72,7 @@ html {
   [role="button"] {
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
     transition-duration: 220ms;
+    cursor: pointer;
   }
 
 }
@@ -122,6 +119,7 @@ body {
 @layer base {
   p {
     font-size: 1rem;
+    line-height: 1.6 !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {

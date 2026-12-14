@@ -34,8 +34,8 @@ export function PartsFinder({
       "scheme-dark border-white/30 bg-slate-950/30 text-white placeholder:text-slate-300 focus-visible:outline-blue-300 disabled:bg-slate-950/20 disabled:text-slate-300"
   );
   const vehicleLabelClass = cn(
-    "grid min-w-0 gap-1 font-semibold lg:px-4",
-    glass && "relative lg:px-0 xl:px-4"
+    "grid min-w-0 gap-1 font-semibold ",
+    glass && "relative lg:px-0"
   );
   const selectClass = cn(
     fieldClass,
@@ -61,13 +61,13 @@ export function PartsFinder({
     >
       <div
         className={cn(
-          "grid grid-cols-1 items-end gap-3 rounded-lg border border-slate-300 p-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.5fr)_auto] lg:gap-0",
+          "grid grid-cols-1 items-end gap-4 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.5fr)_auto]",
           glass &&
-            "border-0 p-0 lg:grid-cols-2 lg:gap-3 xl:grid-cols-[repeat(3,minmax(0,1fr))_auto] xl:gap-0"
+            "border-0 p-0 lg:grid-cols-2 xl:grid-cols-[repeat(3,minmax(0,1fr))_auto]"
         )}
       >
         <label className={vehicleLabelClass}>
-          Brand
+          {/* Select Brand */}
           <select
             name="brand"
             value={brand}
@@ -77,7 +77,7 @@ export function PartsFinder({
             }}
             className={selectClass}
           >
-            <option value="">All brands</option>
+            <option value="" >Select Brand</option>
             {Object.entries(brandGroupLabels).map(([group, label]) => (
               <optgroup key={group} label={label}>
                 {brandGroups[group].map(({ name, slug }) => (
@@ -91,7 +91,7 @@ export function PartsFinder({
           {selectArrow}
         </label>
         <label className={vehicleLabelClass}>
-          Model
+          {/* Select Model */}
           <select
             name="model"
             value={model}
@@ -100,7 +100,7 @@ export function PartsFinder({
             className={selectClass}
           >
             <option value="">
-              {brand ? "All models" : "Select a brand first"}
+              {brand ? "Select a Model" : "Select a Brand First"}
             </option>
             {models.map((name) => (
               <option key={name} value={name}>
@@ -112,17 +112,17 @@ export function PartsFinder({
         </label>
         <label
           className={cn(
-            "grid min-w-0 gap-1 font-semibold lg:px-4",
-            glass && "lg:px-0 xl:border-s xl:border-white/40 xl:px-4"
+            "grid min-w-0 gap-1 font-semibold",
+            glass && "lg:px-0 xl:border-s xl:border-white/40 xl:pl-4"
           )}
         >
-          Part number or name
+          
           <input
             id={inputId}
             name="q"
             type="search"
             className={`${fieldClass} scroll-mt-28`}
-            placeholder="e.g. Brake shoe"
+            placeholder="Enter Part Number or name (e.g. Brake shoe)"
           />
         </label>
         <Button type="submit" className={cn("h-11", glass && "xl:min-w-44")}>

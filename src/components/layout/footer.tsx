@@ -51,7 +51,7 @@ export function Footer() {
           {trustPoints.map((point) => (
             <div
               key={point.title}
-              className="flex gap-4 border-b border-white/25 last:border-b-0 sm:border-r sm:border-b-0 sm:px-5 py-5 sm:last:border-r-0 lg:gap-5 lg:px-4"
+              className="flex gap-4 border-b border-white/25 last:border-b-0 sm:border-r sm:border-b-0 sm:px-5 py-5 sm:last:border-r-0 lg:gap-5 lg:px-10"
             >
               <BadgeCheck aria-hidden="true" className="mt-0.5 size-9 shrink-0 fill-white text-[#171717] sm:size-12" strokeWidth={2.5} />
               <div>

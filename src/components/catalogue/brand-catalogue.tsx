@@ -1,406 +1,462 @@
+
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
   Bike,
   Boxes,
-  CarFront,
+  Globe2,
   Search,
   ShieldCheck,
-  Tractor,
-  Truck
+  Truck,
 } from "lucide-react";
-import { SectionEyebrow } from "@/components/common/section-eyebrow";
 
-import type { BrandCatalogueData } from "@/lib/catalogue-data";
-import {
-  assemblyCatalogueHref,
-  type AssemblyCategory
-} from "@/lib/catalogue-assemblies";
-import { slugifyCatalogueName } from "@/lib/catalogue-slugs";
+import { PartsFinder } from "@/components/catalogue/parts-finder";
+import { PartsSearchHero } from "./parts-search-hero";
+import HeroSection from "./hero-section-bottom";
 
-export function BrandCatalogue({
-  brand,
-  brandSlug,
-  logo,
-  partCount,
-  catalogue,
-  assembly,
-  assemblyCategory
-}: {
+type CatalogueVariant = string | {
+  name: string;
+  code?: string;
+  slug?: string;
+  assembly?: string;
+  partCount?: number;
+};
+
+type CatalogueModel = {
+  name: string;
+  slug?: string;
+  type?: string;
+  image?: string;
+  imageAlt?: string;
+  variants?: CatalogueVariant[];
+  variantCount?: number;
+  partCount?: number;
+};
+
+type BrandCatalogueData = {
+  models?: CatalogueModel[];
+  modelCount?: number;
+  variantCount?: number;
+  fastMovingPartCount?: number;
+  partGroupCount?: number;
+  vehicleGroup?: string;
+  description?: string;
+};
+
+type BrandCatalogueProps = {
   brand: string;
   brandSlug: string;
   logo?: string;
   partCount?: number;
   catalogue?: BrandCatalogueData;
-  assembly?: { code: string; name: string };
-  assemblyCategory: AssemblyCategory;
-}) {
+  assembly?: string;
+  assemblyCategory?: string;
+};
+const getAvailableFilters = (models: CatalogueModel[]) => {
+  const types = [...new Set(
+    models.map((model) => model.type?.toLowerCase().trim()).filter(Boolean)
+  )];
+
+  const filterOptions = [
+    { label: "Motorcycles", value: "motorcycle", types: ["motorcycle", "motorcycles"] },
+    { label: "Scooters", value: "scooter", types: ["scooter", "scooters"] },
+    { label: "Cars", value: "cars", types: ["car", "cars"] },
+    { label: "Heavy Vehicles", value: "heavy vehicles", types: ["heavy vehicle", "heavy vehicles"] },
+    { label: "Commercial Vehicles", value: "commercial vehicles", types: ["commercial vehicle", "commercial vehicles"] },
+  ];
+
+  return [
+    { label: "All Models", value: "all" },
+    ...filterOptions.filter((filter) =>
+      filter.types.some((type) => types.includes(type))
+    ),
+  ];
+};
+const slugifyCatalogueName = (value: string) =>
+  value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+
+export function BrandCatalogue({
+  brand,
+  brandSlug,
+  logo,
+  partCount = 0,
+  catalogue,
+  assembly,
+  assemblyCategory,
+}: BrandCatalogueProps) {
   const [query, setQuery] = useState("");
-  const [activeFilter, setActiveFilter] = useState("All");
+  const [activeFilter, setActiveFilter] = useState("all");
   const searchRef = useRef<HTMLInputElement>(null);
 
+  const models = catalogue?.models ?? [];
+const availableFilters = useMemo(
+  () => getAvailableFilters(models),
+  [models]
+);
   useEffect(() => {
-    function focusSearch(event: KeyboardEvent) {
+    const handleShortcut = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
         searchRef.current?.focus();
       }
-    }
-    window.addEventListener("keydown", focusSearch);
-    return () => window.removeEventListener("keydown", focusSearch);
+    };
+
+    window.addEventListener("keydown", handleShortcut);
+
+    return () => window.removeEventListener("keydown", handleShortcut);
   }, []);
 
-  const searchTerm = query.trim().toLowerCase();
-  const models = useMemo(() => {
-    return (catalogue?.models ?? []).filter((model) => {
+  const getVariantName = (variant: CatalogueVariant) =>
+    typeof variant === "string" ? variant : variant.name;
+
+  const getVariantSlug = (variant: CatalogueVariant) =>
+    typeof variant === "string"
+      ? slugifyCatalogueName(variant)
+      : variant.slug ?? slugifyCatalogueName(variant.name);
+
+  const getVariantAssembly = (variant: CatalogueVariant) =>
+    typeof variant === "string" ? undefined : variant.assembly;
+
+  const filteredModels = useMemo(() => {
+    const search = query.trim().toLowerCase();
+
+    return models.filter((model) => {
+      const modelType = model.type?.toLowerCase() ?? "";
+
       const matchesFilter =
-        activeFilter === "All" || model.type === activeFilter;
-      const text = `${model.name} ${model.variants.join(" ")}`.toLowerCase();
-      return matchesFilter && text.includes(searchTerm);
+        activeFilter === "all" ||
+        modelType === activeFilter ||
+        (activeFilter === "motorcycle" && modelType === "motorcycles") ||
+        (activeFilter === "scooter" && modelType === "scooters");
+
+      const matchesSearch =
+        !search ||
+        model.name.toLowerCase().includes(search) ||
+        model.variants?.some((variant) => {
+          const name = getVariantName(variant).toLowerCase();
+          const code =
+            typeof variant === "string"
+              ? ""
+              : variant.code?.toLowerCase() ?? "";
+
+          return name.includes(search) || code.includes(search);
+        });
+
+      return matchesFilter && matchesSearch;
     });
-  }, [activeFilter, catalogue, searchTerm]);
-  const filters = [
-    "All",
-    ...new Set(catalogue?.models.map((model) => model.type) ?? [])
-  ];
-  const photoCredits = (catalogue?.models ?? []).flatMap(({ name, image }) =>
-    image?.credit ? [{ name, ...image.credit }] : []
-  );
+  }, [models, query, activeFilter]);
+
+  const modelCount = catalogue?.modelCount ?? models.length;
+
+  const variantCount =
+    catalogue?.variantCount ??
+    models.reduce(
+      (total, model) =>
+        total + (model.variants?.length ?? model.variantCount ?? 0),
+      0
+    );
+
+
+    
 
   return (
-    <div className="min-h-[70vh] bg-slate-50">
-      <div className="border-b border-slate-200 bg-white">
-        <div className="container flex min-h-14 items-center gap-3">
-          <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
-            <input
-              ref={searchRef}
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search parts, part numbers, vehicles..."
-              className="focus:border-primary focus:ring-primary/10 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 pr-20 pl-9 text-sm transition outline-none focus:bg-white focus:ring-2"
-              aria-label="Search parts, part numbers, vehicles"
-            />
-            <kbd className="absolute top-1/2 right-2 hidden -translate-y-1/2 rounded border border-slate-200 bg-white px-1.5 py-1 text-[10px] font-medium text-slate-500 sm:inline">
-              Ctrl + K
-            </kbd>
-          </div>
-          <Link
-            href="/"
-            className="hover:text-primary hidden shrink-0 text-sm font-medium text-slate-500 transition-colors sm:inline"
-          >
-            Home
-          </Link>
-          <span className="hidden text-slate-300 sm:inline">/</span>
-          <Link
-            href="/search"
-            className="hover:text-primary hidden shrink-0 text-sm font-medium text-slate-500 transition-colors sm:inline"
-          >
-            Catalogue
-          </Link>
-          <span className="hidden text-slate-300 sm:inline">/</span>
-          <span className="shrink-0 text-sm font-bold tracking-wide text-slate-900 uppercase">
-            {brand}
-          </span>
-        </div>
-      </div>
+    <main className="bg-[#f6f9fc]">
 
-      <main className="container py-8 sm:py-12">
-        <Link
-          href="/"
-          className="hover:text-primary mb-6 inline-flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors"
-        >
-          <ArrowLeft className="size-4" /> Back to home
-        </Link>
-        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="grid gap-6 p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center">
-            <div>
-              <SectionEyebrow>Parts catalogue</SectionEyebrow>
-              <div className="mt-3 flex items-center gap-4">
-                {logo ? (
-                  <div className="h-12 w-20 shrink-0">
-                    <img
-                      src={`${process.env.NEXT_PUBLIC_BACKEND_URL}/${logo}`}
-                      alt={`${brand} logo`}
-                      className="size-full object-contain object-left"
-                    />
-                  </div>
-                ) : null}
-                <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-                  {brand} Parts
-                </h1>
-              </div>
-              <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base">
-                {catalogue
-                  ? `${catalogue.modelCount} models (${catalogue.variantCount} variants)`
-                  : "Genuine and aftermarket parts for your business"}
-                {catalogue ? (
-                  <span className="ml-2 text-slate-400">
-                    · {catalogue.vehicleGroup}
-                  </span>
-                ) : null}
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-3 sm:min-w-[280px]">
-              <Stat
-                icon={<Boxes className="size-4" />}
-                value={partCount ?? "—"}
-                label="Parts listed"
-              />
-              <Stat
-                icon={<ShieldCheck className="size-4" />}
-                value="B2B"
-                label="Trade supply"
-              />
-            </div>
-          </div>
-        </section>
+      {/* TOP SEARCH HERO */}
+      <PartsSearchHero />
 
-        {catalogue ? (
-          <>
-            <section className="border-primary/15 bg-primary/[0.04] mt-6 rounded-2xl border p-5 sm:p-7">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <SectionEyebrow>Fast moving parts</SectionEyebrow>
-                  <h2 className="mt-2 text-xl font-bold text-slate-950">
-                    {catalogue.fastMovingPartCount.toLocaleString()} parts
-                  </h2>
-                  <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">
-                    {catalogue.description}
-                  </p>
-                </div>
-                <Link
-                  href={`/search?q=${encodeURIComponent(`${brand} fast moving parts`)}`}
-                  className="bg-primary inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold text-white transition hover:bg-blue-800"
-                >
-                  Browse fast movers <ArrowUpRight className="size-4" />
-                </Link>
-              </div>
-              <p className="border-primary/10 mt-5 border-t pt-4 text-xs font-medium text-slate-500">
-                {catalogue.partGroupCount} part groups ·{" "}
-                {catalogue.vehicleGroup} · filter by the model you service
-              </p>
-            </section>
+      {/* BREADCRUMB */}
+      <section className="relative pt-24 sm:pt-28">
+        <div className="container">
+          <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
+            <Link
+              href="/catalogue"
+              className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#0760bc] transition hover:gap-3"
+            >
+              <ArrowLeft size={16} />
+              Back to Catalogue
+            </Link>
 
-            <section className="mt-8" aria-labelledby="models-heading">
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <h2
-                    id="models-heading"
-                    className="scroll-mt-24 text-2xl font-bold tracking-tight text-slate-950"
-                  >
-                    Models & variants
-                  </h2>
-                  {assembly ? (
-                    <p className="mt-1 text-sm text-slate-500">
-                      Choose a variant for{" "}
-                      <Link
-                        href={assemblyCatalogueHref(
-                          assembly.code,
-                          assemblyCategory
-                        )}
-                        className="text-primary font-semibold hover:underline"
-                      >
-                        {assembly.name}
-                      </Link>
-                      .
-                    </p>
-                  ) : (
-                    <p className="mt-1 text-sm text-slate-500">
-                      Browse compatible parts by model and variant.
-                    </p>
-                  )}
-                </div>
-                <div className="relative w-full sm:w-72">
-                  <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
-                  <input
-                    value={query}
-                    onChange={(event) => setQuery(event.target.value)}
-                    placeholder="Search models or variant codes..."
-                    aria-label="Search models or variant codes"
-                    className="focus:border-primary focus:ring-primary/10 h-10 w-full rounded-lg border border-slate-200 bg-white pr-3 pl-9 text-sm transition outline-none focus:ring-2"
-                  />
-                </div>
-              </div>
-              <div
-                className="mt-5 flex flex-wrap gap-2"
-                role="tablist"
-                aria-label="Filter models by vehicle type"
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-2 text-xs text-slate-500 sm:text-sm"
+            >
+              <Link href="/" className="transition hover:text-[#0760bc]">
+                Home
+              </Link>
+              <span>/</span>
+              <Link
+                href="/catalogue"
+                className="transition hover:text-[#0760bc]"
               >
-                {filters.map((filter) => (
-                  <button
-                    key={filter}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeFilter === filter}
-                    onClick={() => setActiveFilter(filter)}
-                    className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${activeFilter === filter ? "border-primary bg-(--primary) text-white" : "hover:border-primary/40 hover:text-primary border-slate-200 bg-white text-slate-600"}`}
-                  >
-                    {filter}
-                    {filter === "All"
-                      ? ` (${catalogue.variantCount})`
-                      : ` (${catalogue.models.filter((model) => model.type === filter).reduce((total, model) => total + model.variantCount, 0)})`}
-                  </button>
-                ))}
+                Catalogue
+              </Link>
+              <span>/</span>
+              <span className="font-semibold text-slate-800">{brand}</span>
+            </nav>
+          </div>
+        </div>
+      </section>
+
+      {/* BRAND INTRO */}
+      <section className="py-12 sm:py-16 lg:py-20">
+        <div className="container">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_300px] lg:gap-16">
+            <div>
+              <p className="inline-flex items-center gap-3 text-xs font-bold text-primary uppercase"><span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span>Genuine OEM Parts Catalogue<span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span></p>
+              
+
+              <h2 className="mt-4 max-w-3xl text-3xl font-bold leading-tight tracking-tight text-[#102b4c] sm:text-4xl lg:text-5xl">
+                {brand} Genuine Spare Parts Catalogue
+              </h2>
+
+              <p className="mt-6 max-w-3xl text-base leading-8 text-slate-600">Bajrang Auto Part is a trusted supplier and exporter of genuine OEM Hyundai motorcycle and scooter spare parts from India, serving importers, distributors and workshops across 36+ countries. Our catalogue covers 6 Hyundai models across 6 catalogue variants, organised by assembly and featuring original Hyundai part numbers for accurate identification.</p>
+
+              <p className="mt-4 max-w-3xl text-base leading-8 text-slate-600">Search parts by model, variant code or part number and submit your enquiry to request a competitive quote. Every order is carefully inspected for OEM specifications, securely packed for international delivery and dispatched from major Indian ports with complete export and customs documentation.
+              </p>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-[260px] lg:max-w-[300px]">
+              <div className="absolute -inset-5 rounded-full bg-blue-100/70 blur-2xl" />
+
+              <div className="relative flex aspect-square items-center justify-center rounded-3xl border border-slate-200 bg-white p-8 shadow-[0_20px_60px_rgba(16,43,76,0.08)]">
+                {logo ? (
+                  <img
+                    src={`${process.env.NEXT_PUBLIC_BACKEND_URL}/${logo}`}
+                    alt={`${brand} logo`}
+                    className="max-h-32 max-w-full object-contain"
+                  />
+                ) : (
+                  <div className="text-center">
+                    <Bike className="mx-auto h-16 w-16 text-[#0760bc]" />
+                    <span className="mt-4 block text-2xl font-bold text-[#102b4c]">
+                      {brand}
+                    </span>
+                  </div>
+                )}
               </div>
 
-              <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-                {models.map((model) => {
-                  const variants = model.name.toLowerCase().includes(searchTerm)
-                    ? model.variants
-                    : model.variants.filter((variant) =>
-                        variant.toLowerCase().includes(searchTerm)
-                      );
+              <div className="absolute -bottom-5 -right-4 rounded-2xl border border-slate-100 bg-white px-5 py-4 shadow-xl">
+                <div className="text-2xl font-bold text-[#0760bc]">36+</div>
+                <div className="text-xs font-medium text-slate-500">
+                  Export Countries
+                </div>
+              </div>
+            </div>
+          </div>
 
-                  return (
-                    <article
-                      key={model.name}
-                      className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5"
-                    >
-                      <div className="flex items-center gap-3">
-                        {model.image ? (
-                          <div className="bg-secondary relative aspect-[3/2] w-24 shrink-0 overflow-hidden rounded-lg">
-                            <img
-                              src={model.image.src}
-                              alt={model.image.alt}
-                              className="size-full object-contain"
-                            />
-                          </div>
-                        ) : (
-                          <VehicleTypeIcon type={model.type} />
-                        )}
-                        <div className="min-w-0">
-                          <h3 className="text-foreground font-bold">
+        </div>
+      </section>
+
+      {/* MODELS AND VARIANTS */}
+      <section className="border-y border-slate-200 bg-white py-14 sm:py-16 lg:py-20">
+        <div className="container">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <p className="inline-flex items-center gap-3 text-xs font-bold text-primary uppercase"><span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span>Explore the Catalogue<span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span></p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#102b4c] sm:text-4xl">
+                Models &amp; Variants
+              </h2>
+
+              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
+                Browse compatible parts by model and variant. Select your
+                vehicle to explore the available OEM spare parts.
+              </p>
+            </div>
+
+            <div className="text-sm font-medium text-slate-500">
+              Showing{" "}
+              <span className="font-bold text-[#102b4c]">
+                {filteredModels.length}
+              </span>{" "}
+              of {models.length} models
+            </div>
+          </div>
+
+          {/* SEARCH AND FILTERS */}
+          <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="relative w-full lg:max-w-md">
+              <Search
+                size={18}
+                className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+              />
+
+              <input
+                ref={searchRef}
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search model, variant or code..."
+                className="h-12 w-full rounded-xl border border-slate-200 bg-[#f8fafc] pl-11 pr-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#0760bc] focus:bg-white focus:ring-4 focus:ring-blue-100"
+              />
+
+              <span className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-md border border-slate-200 bg-white px-2 py-1 text-[10px] font-semibold text-slate-400 sm:block">
+                Ctrl K
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {availableFilters.map((filter) => (
+                <button
+                  key={filter.value}
+                  type="button"
+                  onClick={() => setActiveFilter(filter.value)}
+                  className={`rounded-full px-5 py-2.5 text-xs font-semibold transition sm:text-sm ${
+                    activeFilter === filter.value
+                      ? "bg-[#0760bc] text-white shadow-lg shadow-blue-900/15"
+                      : "border border-slate-200 bg-white text-slate-600 hover:border-blue-200 hover:text-[#0760bc]"
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* MODEL CARDS */}
+          {filteredModels.length > 0 ? (
+            <div className="mt-8 grid gap-5 sm:grid-cols-3 xl:grid-cols-4">
+              {filteredModels.map((model, index) => {
+                const modelSlug =
+                  model.slug ?? slugifyCatalogueName(model.name);
+
+                return (
+                  <article
+                    key={`${modelSlug}-${index}`}
+                    className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_45px_rgba(16,43,76,0.09)]"
+                  >
+                    <div className="relative flex h-48 items-center justify-center overflow-hidden bg-[#f3f7fb] p-6">
+                      {model.image ? (
+                        <img
+                          src={model.image}
+                          alt={model.imageAlt ?? model.name}
+                          className="h-full w-full object-contain transition duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <Bike className="h-20 w-20 text-slate-300" />
+                      )}
+
+                      {model.type && (
+                        <span className="absolute left-4 top-4 rounded-full border border-slate-200 bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          {model.type}
+                        </span>
+                      )}
+
+                      <span className="absolute bottom-4 right-4 rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-[#0760bc] shadow-sm">
+                        {model.variants?.length ?? model.variantCount ?? 0}{" "}
+                        Variants
+                      </span>
+                    </div>
+
+                    <div className="p-5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div>
+                          <h3 className="text-lg font-bold text-[#102b4c]">
                             {model.name}
                           </h3>
-                          <p className="text-muted-foreground mt-1 text-xs">
-                            {model.type} · {model.variantCount} variants
+                          <p className="mt-1 text-xs text-slate-500">
+                            {model.partCount
+                              ? `${model.partCount} parts available`
+                              : "Genuine OEM spare parts"}
                           </p>
                         </div>
+
+                        
                       </div>
-                      <ul className="border-border mt-4 flex flex-wrap gap-2 border-t pt-4">
-                        {variants.map((variant) => (
-                          <li key={variant}>
-                            <Link
-                              href={`/brands/${brandSlug}/vehicles/${slugifyCatalogueName(variant)}${assembly ? `/assemblies/${slugifyCatalogueName(assembly.code)}` : ""}`}
-                              className="border-primary/15 bg-secondary text-primary hover:border-primary hover:bg-primary/10 focus-visible:outline-primary inline-flex min-h-8 items-center rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
-                            >
-                              {variant}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </article>
-                  );
-                })}
-                {models.length === 0 ? (
-                  <div className="col-span-full rounded-xl border border-dashed border-slate-300 bg-white px-5 py-12 text-center">
-                    <p className="font-semibold text-slate-800">
-                      No models match your search
-                    </p>
-                    <p className="mt-1 text-sm text-slate-500">
-                      Try another model name or variant code.
-                    </p>
-                  </div>
-                ) : null}
-              </div>
-              {photoCredits.length > 0 && (
-                <details className="text-muted-foreground mt-4 text-xs">
-                  <summary className="w-fit cursor-pointer">
-                    Image credits
-                  </summary>
-                  <ul className="mt-2 space-y-1">
-                    {photoCredits.map(
-                      ({ name, author, sourceUrl, license, licenseUrl }) => (
-                        <li key={name}>
-                          {name} by{" "}
-                          <a href={sourceUrl} className="underline">
-                            {author}
-                          </a>
-                          {" · "}
-                          <a href={licenseUrl} className="underline">
-                            {license}
-                          </a>
-                        </li>
-                      )
-                    )}
-                  </ul>
-                </details>
-              )}
-            </section>
-          </>
-        ) : (
-          <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
-            <h2 className="text-xl font-bold text-slate-950">
-              Browse {brand} parts
-            </h2>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-              Our {brand} catalogue is being organized by vehicle model. Search
-              the current parts list or send your requirement to our sourcing
-              team.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <Link
-                href={`/search?q=${encodeURIComponent(brand)}`}
-                className="bg-primary inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-semibold text-white transition hover:bg-blue-800"
-              >
-                Search {brand} parts <ArrowUpRight className="size-4" />
-              </Link>
-              <Link
-                href="/contact"
-                className="hover:border-primary hover:text-primary inline-flex h-11 items-center rounded-lg border border-slate-200 px-5 text-sm font-semibold text-slate-700 transition-colors"
-              >
-                Request availability
-              </Link>
+
+                      {model.variants && model.variants.length > 0 && (
+                        <div className="mt-5 border-t border-slate-100 pt-4">
+                          <p className="mb-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                            Available Variants
+                          </p>
+
+                          <div className="flex flex-wrap gap-2">
+                            {model.variants.map((variant, variantIndex) => {
+                              const variantName = getVariantName(variant);
+                              const variantSlug = getVariantSlug(variant);
+                              const variantAssembly = getVariantAssembly(variant);
+
+                              const vehicleUrl = `/brands/${brandSlug}/vehicles/${variantSlug}`;
+
+                              const variantUrl = variantAssembly
+                                ? `${vehicleUrl}?assembly=${encodeURIComponent(
+                                    variantAssembly
+                                  )}`
+                                : vehicleUrl;
+
+                              return (
+                                <Link
+                                  key={`${variantSlug}-${variantIndex}`}
+                                  href={variantUrl}
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-[#0760bc]"
+                                >
+                                  {variantName}
+                                  <ArrowUpRight size={12} />
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      )}
+
+                      {assembly && (
+                        <Link
+                          href={`/brands/${brandSlug}?assembly=${encodeURIComponent(
+                            assembly
+                          )}`}
+                          className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#0760bc] hover:underline"
+                        >
+                          View {assemblyCategory ?? "assembly"} catalogue
+                          <ArrowRight size={13} />
+                        </Link>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
-          </section>
-        )}
-      </main>
-    </div>
-  );
-}
+          ) : (
+            <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-[#f8fafc] px-6 py-16 text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-[#0760bc]">
+                <Search size={24} />
+              </div>
 
-const vehicleIcons: Record<string, typeof CarFront> = {
-  Cars: CarFront,
-  "Commercial Vehicles": Truck,
-  Tractors: Tractor,
-  Motorcycles: Bike,
-  Scooters: Bike,
-  Electric: Bike
-};
+              <h3 className="mt-5 text-lg font-bold text-[#102b4c]">
+                No models found
+              </h3>
 
-function VehicleTypeIcon({ type }: { type: string }) {
-  const Icon = vehicleIcons[type] ?? CarFront;
-  return (
-    <span
-      aria-hidden="true"
-      className="bg-secondary text-primary grid size-10 shrink-0 place-items-center rounded-lg"
-    >
-      <Icon className="size-5" />
-    </span>
-  );
-}
+              <p className="mt-2 text-sm text-slate-500">
+                Try another model name, variant or catalogue code.
+              </p>
 
-function Stat({
-  icon,
-  value,
-  label
-}: {
-  icon: ReactNode;
-  value: string | number;
-  label: string;
-}) {
-  return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 sm:p-4">
-      <div className="text-primary flex items-center gap-2">
-        {icon}
-        <span className="text-lg font-bold text-slate-900">{value}</span>
-      </div>
-      <p className="mt-1 text-xs font-medium text-slate-500">{label}</p>
-    </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery("");
+                  setActiveFilter("all");
+                }}
+                className="mt-5 text-sm font-semibold text-[#0760bc] hover:underline"
+              >
+                Clear search and filters
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* BOTTOM EXPORT HERO */}
+      <HeroSection />
+
+    </main>
   );
 }

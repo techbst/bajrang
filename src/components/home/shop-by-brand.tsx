@@ -38,7 +38,7 @@ export default function ShopByBrand() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveVehicleType(index)}
-                className={`flex items-center justify-center gap-3 border-b border-border py-4 px-2 text-sm font-semibold uppercase transition-colors sm:border-r sm:border-b-0 last:border-0 ${isActive ? "bg-(--primary) text-primary-foreground" : "bg-card text-foreground hover:bg-primary/5"
+                className={`flex items-center justify-center gap-3 border-b border-border py-4 px-2 text-sm font-semibold uppercase transition-colors sm:border-r sm:border-b-0 last:border-0 cursor-pointer ${isActive ? "bg-(--primary) text-primary-foreground" : "bg-card text-foreground hover:bg-primary/5"
                   }`}
               >
                 <Icon className="size-5" aria-hidden="true" />
@@ -55,12 +55,12 @@ export default function ShopByBrand() {
               href={brand.href}
               className="group flex min-h-32 w-[calc(50%-8px)] flex-col rounded-lg border border-border bg-card pt-5 px-0 transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_45px_rgba(7,96,188,0.12)] sm:w-[calc(33.333%-11px)] lg:w-[calc(16.666%-14px)]"
             >
-              <div className="relative mx-auto h-20 w-full max-w-26">
+              <div className="relative mx-auto h-20 w-full max-w-26 flex items-center justify-center">
                 {typeof brand.logo === "string" ? (
                   <img
                     src={brand.logo}
                     alt={`${brand.name} logo`}
-                    className="absolute inset-0 object-contain"
+                    className="inset-0 object-contain max-h-17"
                   />
                 ) : (
                   <span className="grid size-full place-items-center text-center text-xl font-bold text-primary">
@@ -69,7 +69,7 @@ export default function ShopByBrand() {
                 )}
               </div>
 
-              <div className="mt-5 flex items-center justify-center gap-3 py-2 text-sm text-muted-foreground text-center bg-primary/5">
+              <div className="mt-5 flex items-center justify-center gap-3 py-3 text-sm text-muted-foreground text-center bg-primary/5">
                 <span>
                   <strong className="font-semibold text-primary">
                     {brand.parts}
@@ -91,7 +91,7 @@ export default function ShopByBrand() {
           </Button>
         </div>
       </div>
-      <img src="/img/home/left.webp" alt="" className="absolute bottom-0 left-0 pointer-events-none select-none max-w-[280px] -z-1" />
+      {/* <img src="/img/home/left.webp" alt="" className="absolute bottom-0 left-0 pointer-events-none select-none max-w-[280px] -z-1" /> */}
     </section>
   );
 }

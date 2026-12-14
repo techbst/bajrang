@@ -41,11 +41,11 @@ export function About() {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 -z-10 hidden h-56 w-2/5 bg-[url('/img/home/about-title-map.svg')] bg-cover bg-top-left mask-[linear-gradient(to_left,transparent,black)] lg:block xl:h-60"
+        className="opacity-30 pointer-events-none absolute top-0 left-0 -z-10 hidden h-56 w-2/5 bg-[url('/img/home/about-title-map.svg')] bg-cover bg-top-left mask-[linear-gradient(to_left,transparent,black)] lg:block xl:h-60"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 -z-10 hidden h-56 w-2/5 bg-[url('/img/home/about-title-map.svg')] bg-cover bg-top-right mask-[linear-gradient(to_right,transparent,black)] lg:block xl:h-60"
+        className="opacity-30 pointer-events-none absolute top-0 right-0 -z-10 hidden h-56 w-2/5 bg-[url('/img/home/about-title-map.svg')] bg-cover bg-top-right mask-[linear-gradient(to_right,transparent,black)] lg:block xl:h-60"
       />
       <div className="container">
         <ScrollReveal>

@@ -46,7 +46,7 @@ export function AftermarketPartners() {
                 aria-selected={isActive}
                 aria-controls="aftermarket-partner-list"
                 onClick={() => setActiveVehicleType(index)}
-                className={`flex items-center justify-center gap-2 whitespace-nowrap border-b border-border px-2 py-4 text-xs font-semibold uppercase transition-colors sm:gap-3 sm:text-sm sm:border-r sm:border-b-0 last:border-0 ${isActive ? "bg-(--primary) text-primary-foreground" : "bg-card text-foreground hover:bg-primary/5"}`}
+                className={`flex items-center justify-center gap-2 whitespace-nowrap border-b border-border px-2 py-4 text-xs font-semibold uppercase transition-colors sm:gap-3 sm:text-sm sm:border-r sm:border-b-0 last:border-0 cursor-pointer ${isActive ? "bg-(--primary) text-primary-foreground" : "bg-card text-foreground hover:bg-primary/5"}`}
               >
                 <Icon className="size-5" aria-hidden="true" />
                 {vehicleType.label}
@@ -64,14 +64,14 @@ export function AftermarketPartners() {
           {activePartners.map((partner) => (
             <li
               key={partner.name}
-              className="group min-h-40 w-[calc(50%-8px)] rounded-lg border border-border bg-card px-0 transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_45px_rgba(7,96,188,0.12)] focus-within:border-primary/40 focus-within:ring-2 focus-within:ring-primary/20 sm:w-[calc(33.333%-11px)] lg:w-[calc(16.666%-14px)]"
+              className="group min-h-30 w-[calc(50%-8px)] rounded-lg border border-border bg-card px-0 transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_45px_rgba(7,96,188,0.12)] focus-within:border-primary/40 focus-within:ring-2 focus-within:ring-primary/20 sm:w-[calc(33.333%-11px)] lg:w-[calc(16.666%-14px)]"
             >
-              <Link href={`/brands/${aftermarketSlug(partner.name, partner.vehicleType)}`} aria-label={`Browse ${partner.name} parts`} className="flex min-h-40 flex-col rounded-lg pt-5 focus-visible:outline-none">
-                <div className="relative mx-auto h-24 w-full max-w-32 sm:h-28">
+              <Link href={`/brands/${aftermarketSlug(partner.name, partner.vehicleType)}`} aria-label={`Browse ${partner.name} parts`} className="flex min-h-30 flex-col rounded-lg pt-5 focus-visible:outline-none">
+                <div className="relative mx-auto h-20 w-full max-w-32 sm:h-20 flex items-center justify-center">
                   <img
                     src={partner.logo}
                     alt={`${partner.name} logo`}
-                    className="absolute inset-0 object-contain"
+                    className="inset-0 object-contain max-h-17"
                   />
                 </div>
                 <div className="mt-5 flex items-center justify-center gap-3 bg-primary/5 py-2 text-center text-sm text-muted-foreground transition-colors group-hover:bg-primary/10">

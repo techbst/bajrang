@@ -45,6 +45,8 @@ export function Header({
   isAuthenticated?: boolean;
 }) {
   const isHome = usePathname() === "/";
+  const isCatalogue = usePathname() === "/catalogue";
+  const isBrands = usePathname() === "/brands";
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const menuCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isPinned, setIsPinned] = useState(false);
@@ -111,11 +113,13 @@ export function Header({
         onOpenChange={(open) => (open ? openCart() : closeCart())}
       >
         <div className={`pb-(--store-header-padding) ${isPinned ? "" : "px-3 sm:px-5 lg:px-6"}`}>
-          <div ref={topBarRef} className={`mx-auto flex h-(--store-top-bar-height) max-w-[1920px] items-center justify-between gap-2 px-2 sm:px-4 ${isHome ? "text-slate-100" : "text-slate-700"}`}>
+          <div ref={topBarRef} className={`mx-auto flex h-(--store-top-bar-height) max-w-[1920px] items-center justify-between gap-2 px-2 sm:px-4 ${isHome || isCatalogue ? "text-slate-100" : "text-slate-700"}`}>
             <p className="flex min-w-0 items-center gap-2 py-1 text-xs font-semibold">
               <Globe2
                 aria-hidden="true"
-                className={`size-3.5 shrink-0 ${isHome ? "text-blue-300" : "text-primary"}`}
+                className={`size-3.5 shrink-0 ${
+                  isHome || isCatalogue || isBrands ? "text-blue-300" : "text-primary"
+                }`}
               />
               Wholesale &amp; Export
               <span className="hidden opacity-80 sm:inline">
@@ -128,7 +132,7 @@ export function Header({
                 aria-label="Call +91 971-8346-347"
                 className="inline-flex min-h-7 items-center gap-1.5"
               >
-                <Phone aria-hidden="true" className={`size-3.5 ${isHome ? "text-blue-300" : "text-primary"}`} />
+                <Phone aria-hidden="true" className={`size-3.5 ${isHome || isCatalogue || isBrands ? "text-blue-300" : "text-primary"}`} />
                 <span>+91 971-8346-347</span>
               </a>
               <a
@@ -136,7 +140,7 @@ export function Header({
                 aria-label="Email info@bajrangautoparts.com"
                 className="inline-flex min-h-7 items-center gap-1.5"
               >
-                <Mail aria-hidden="true" className={`size-3.5 ${isHome ? "text-blue-300" : "text-primary"}`} />
+                <Mail aria-hidden="true" className={`size-3.5 ${isHome || isCatalogue || isBrands ? "text-blue-300" : "text-primary"}`} />
                 <span className="hidden md:inline">
                   info@bajrangautoparts.com
                 </span>

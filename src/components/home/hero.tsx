@@ -185,7 +185,7 @@ export function Hero() {
           </div>
         </Container>
       </div>
-      <div className="relative -mt-6 py-5 backdrop-blur-[6px] lg:mt-0">
+      <div className="relative -mt-6 py-5 backdrop-blur-[6px] lg:mt-0 border border-t-1 border-white/10">
         <Container className="grid gap-3 xl:grid-cols-[11rem_minmax(0,1fr)] xl:items-center xl:gap-6">
           <h2 className="text-xl font-semibold">Find automotive parts</h2>
           <PartsFinder

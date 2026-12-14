@@ -25,6 +25,17 @@ export function Certifications() {
         </h2> */}
       </Container>
       <div className="country-marquee overflow-x-auto motion-safe:overflow-hidden">
+        <div className="container-narrow container">
+            <div className="text-center">
+              <div className="mb-3 flex justify-center">
+                <p className="inline-flex items-center gap-3 text-xs font-bold text-primary uppercase">
+                  <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span>ACHIEVEMENTS
+                  <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span></p>
+              </div>
+                <h2 className="text-3xl font-bold text-foreground uppercase sm:text-4xl">Recognized for Excellence. Trusted for Quality.</h2>
+                <p className="mx-auto mt-4 mb-10 max-w-3xl text-base text-muted-foreground sm:text-lg ">Recognized for our commitment to quality, excellence, and trusted business practices.</p>
+              </div>
+        </div>
         <div className="country-marquee-track flex w-max">
           {[0, 1].map((copy) => (
             <ul
