@@ -76,7 +76,7 @@ export default async function BrandPage({
       catalogue={catalogue}
       assembly={
         typeof assembly === "string"
-          ? getCatalogueAssembly(assembly, category)
+          ? getCatalogueAssembly(assembly, category)?.code
           : undefined
       }
       assemblyCategory={category}
