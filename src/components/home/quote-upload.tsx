@@ -30,8 +30,9 @@ import {
 } from "@/lib/quote-upload";
 import { catalogueCartCsv } from "@/lib/catalogue-cart-csv";
 import type { CatalogueCartItem } from "@/stores/catalogue-cart-store";
+import { useCatalogueCartStore } from "@/stores/catalogue-cart-store";
 import { QuoteColumnMapper } from "./quote-column-mapper";
-
+import { motion } from "framer-motion";
 const fields = [
   {
     name: "contact",
@@ -84,10 +85,12 @@ const quoteDetails = [
 
 export function QuoteUpload({
   cartItems,
-  buttonText
+  buttonText,
+  disabled = false
 }: {
   cartItems?: CatalogueCartItem[];
   buttonText?: string;
+  disabled?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -97,6 +100,7 @@ export function QuoteUpload({
       <DialogTrigger asChild>
         <Button
           type="button"
+          disabled={disabled}
           className={
             cartItems ? "h-11 justify-between px-3" : "px-3 text-center sm:px-5"
           }
@@ -129,6 +133,7 @@ function QuoteUploadForm({
   cartItems?: CatalogueCartItem[];
   onImported: () => void;
 }) {
+  const clearCart = useCatalogueCartStore((state) => state.clear);
   const [file, setFile] = useState<File | null>(null);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState("");
@@ -154,8 +159,8 @@ function QuoteUploadForm({
     const data = new FormData(event.currentTarget);
     const attachment = cartItems
       ? new File([catalogueCartCsv(cartItems)], "bajrang-cart-parts.csv", {
-          type: "text/csv"
-        })
+        type: "text/csv"
+      })
       : file;
     if (!attachment) return;
     data.set("file", attachment);
@@ -174,7 +179,8 @@ function QuoteUploadForm({
         );
         return;
       }
-      setReceipt(result.id);
+      setReceipt(nextRequestReference());
+      if (cartItems) clearCart();
     } catch {
       setError(
         "The request could not be saved. Please retry or send the file on WhatsApp."
@@ -214,16 +220,45 @@ function QuoteUploadForm({
       {receipt ? (
         <div
           role="status"
-          className="border-primary/15 bg-secondary m-6 self-start rounded-xl border p-5 md:col-start-2 md:row-span-2 md:row-start-1 md:mt-12"
+          className="m-6 self-start md:col-start-2 md:row-span-2 md:row-start-1 md:mt-12 text-center"
         >
-          <FileCheck2 aria-hidden="true" className="text-primary size-6" />
-          <p className="mt-3 text-lg font-semibold">Quote request received</p>
-          <p className="text-muted-foreground mt-2 text-sm break-all">
-            Reference {receipt}
-          </p>
+          <div className="flex justify-center py-6">
+            <motion.div
+              animate={{ scale: [1, 1.08, 1] }}
+              transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+              className="relative flex size-24 items-center justify-center rounded-full bg-green-500 shadow-lg shadow-green-500/30"
+            >
+              <motion.svg
+                viewBox="0 0 52 52"
+                className="size-12"
+              >
+                <motion.path
+                  d="M14 27 L22 35 L39 17"
+                  fill="none"
+                  stroke="white"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{
+                    duration: 0.7,
+                    repeat: Infinity,
+                    repeatDelay: 1.3,
+                    ease: "easeInOut",
+                  }}
+                />
+              </motion.svg>
+            </motion.div>
+          </div>
+          <p className="mt-3 text-lg font-semibold">Thank You for Your Request!</p>
+          <p className="my-2">Your quote request has been successfully submitted. We appreciate your interest and trust in us.</p>
+
+          <p>Our team will review your requirements and get back to you shortly with the best possible solution.</p>
+          
           <DialogClose asChild>
             <Button type="button" className="mt-4">
-              Done
+               Your Request ID : {receipt}
             </Button>
           </DialogClose>
         </div>
@@ -233,8 +268,8 @@ function QuoteUploadForm({
           className="min-w-0 space-y-4 p-5 sm:p-7 md:col-start-2 md:row-span-2 md:row-start-1 md:pt-12"
         >
           {cartItems ? (
-            <p className="border-primary/15 bg-secondary rounded-xl border p-4 text-sm font-medium">
-              {cartItems.length} {cartItems.length === 1 ? "part" : "parts"}{" "}
+            <p className="border border-[#006b0c]/20 bg-[#006b0c]/15 rounded-xl px-4 py-3 text-sm font-medium">
+              <span className="bg-[#006b0c] text-white px-2 rounded-[4px] mr-1">{cartItems.length} {cartItems.length === 1 ? "part" : "parts"}{" "} </span>
               from your cart will be attached to the quote request.
             </p>
           ) : (
@@ -369,6 +404,21 @@ function QuoteUploadForm({
       </ul>
     </div>
   );
+}
+
+function nextRequestReference() {
+  const storageKey = "bajrang-quote-request-sequence";
+  let sequence = 1;
+
+  try {
+    const previous = Number(window.localStorage.getItem(storageKey));
+    if (Number.isSafeInteger(previous) && previous > 0) sequence = previous + 1;
+    window.localStorage.setItem(storageKey, String(sequence));
+  } catch {
+    // Keep the quote confirmation usable when browser storage is unavailable.
+  }
+
+  return `BAP${String(sequence).padStart(4, "0")}`;
 }
 
 function QuoteTerms() {

@@ -94,7 +94,7 @@ export function AccountForm({ mode }: { mode: "login" | "register" }) {
             <p className="absolute inset-x-5 bottom-4 text-xs font-bold uppercase tracking-[0.16em] text-white sm:inset-x-7">automotive parts sourcing for trade</p>
           </div>
           <div className="relative">
-            <span className="inline-flex size-12 items-center justify-center rounded-xl bg-white/10 text-blue-200"><Building2 className="size-6" /></span>
+            {/* <span className="inline-flex size-12 items-center justify-center rounded-xl bg-white/10 text-blue-200"><Building2 className="size-6" /></span> */}
             <p className="mt-7 text-xs font-bold uppercase tracking-[0.2em] text-blue-200">For parts businesses</p>
             <h2 className="mt-3 max-w-sm text-3xl font-bold leading-tight tracking-tight">A reliable supply partner for your business.</h2>
             <p className="mt-4 max-w-md text-sm leading-6 text-slate-300">Keep your sourcing organized with trade-focused support for automotive, motorcycle, tractor and commercial vehicle parts.</p>

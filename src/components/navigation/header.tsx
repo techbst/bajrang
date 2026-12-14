@@ -13,7 +13,8 @@ import {
   Plus,
   Phone,
   ShoppingBag,
-  Trash2
+  Trash2,
+  ShoppingCart
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { BrandLogo } from "@/components/common/brand-logo";
@@ -117,9 +118,8 @@ export function Header({
             <p className="flex min-w-0 items-center gap-2 py-1 text-xs font-semibold">
               <Globe2
                 aria-hidden="true"
-                className={`size-3.5 shrink-0 ${
-                  isHome || isCatalogue || isBrands ? "text-blue-300" : "text-primary"
-                }`}
+                className={`size-3.5 shrink-0 ${isHome || isCatalogue || isBrands ? "text-blue-300" : "text-primary"
+                  }`}
               />
               Wholesale &amp; Export
               <span className="hidden opacity-80 sm:inline">
@@ -264,13 +264,14 @@ function CartDrawerContents({ isAuthenticated, closeCart }: { isAuthenticated: b
   const setQuantity = useCatalogueCartStore((state) => state.setQuantity);
   const removeItem = useCatalogueCartStore((state) => state.removeItem);
   const totalQuantity = items.reduce((total, item) => total + item.quantity, 0);
+  const clear = useCatalogueCartStore((state) => state.clear);
 
   return (
     <div className="flex h-full flex-col font-sans">
       <div className="border-b border-slate-200 px-5 py-5 pr-14 sm:px-6">
         <SheetHeader>
           <SheetTitle className="text-left text-xl font-bold tracking-tight text-slate-950">Cart <span className="text-primary">({items.length})</span></SheetTitle>
-          <SheetDescription className="text-left text-sm text-slate-500">Your selected automotive parts and quantities.</SheetDescription>
+          <SheetDescription className="text-left text-sm text-slate-500">Your selected parts and quantities.</SheetDescription>
         </SheetHeader>
       </div>
       {items.length === 0 ? (
@@ -290,11 +291,27 @@ function CartDrawerContents({ isAuthenticated, closeCart }: { isAuthenticated: b
               <div className="mt-3 inline-flex h-9 items-center rounded-lg border border-slate-200"><button type="button" aria-label={`Decrease ${item.partNumber} quantity`} onClick={() => setQuantity(item.id, item.quantity - 1)} className="grid size-8 place-items-center text-slate-500 hover:text-primary"><Minus className="size-3.5" /></button><span className="min-w-8 text-center text-xs font-bold text-slate-800">{item.quantity}</span><button type="button" aria-label={`Increase ${item.partNumber} quantity`} onClick={() => setQuantity(item.id, item.quantity + 1)} className="grid size-8 place-items-center text-slate-500 hover:text-primary"><Plus className="size-3.5" /></button></div>
             </article>)}
           </div>
-          <div className="border-t border-slate-200 bg-white p-5 sm:p-6">
-            <div className="flex justify-between text-sm text-slate-600"><span>{items.length} parts</span><strong className="text-slate-900">{totalQuantity} total qty</strong></div>
-            <p className="mt-2 text-xs leading-5 text-slate-500">Pricing and availability will be confirmed with your enquiry.</p>
+          <div className="border-t border-slate-200 bg-primary/15 p-5 sm:p-6">
+            {/* <div className="flex justify-between text-sm text-slate-600">
+              <span>{items.length} parts</span>
+              <strong className="text-slate-900">{totalQuantity} total qty</strong>
+            </div> */}
+            <p className="mt-2 text-[0.84rem] leading-5 text-slate-900">Pricing and availability will be confirmed with your enquiry.</p>
+
             <CartActions isAuthenticated={isAuthenticated} onNavigate={closeCart} />
-            <Link href="/cart" onClick={closeCart} className="mt-3 block text-center text-xs font-semibold text-primary hover:underline">Open full cart</Link>
+
+          </div>
+
+          <div className="bg-white p-5 sm:p-6">
+            <div className="flex justify-between">
+
+              <button type="button" onClick={clear} className="inline-flex px-4 min-h-10 items-center gap-2 rounded-md text-sm font-medium text-[#d30000] hover:text-white hover:bg-primary focus-visible:outline-2 focus-visible:outline-primary">
+                <Trash2 aria-hidden="true" className="size-4" /> Clear cart
+              </button>
+
+              <Link href="/cart" onClick={closeCart} className="inline-flex px-3 min-h-8 items-center gap-2 rounded-md text-sm font-medium text-[#1d1d1d] hover:text-white hover:bg-primary focus-visible:outline-2 focus-visible:outline-primary"><ShoppingCart aria-hidden="true" className="size-4" /> Go to Cart</Link>
+
+            </div>
           </div>
         </>
       )}
@@ -350,27 +367,27 @@ function MobileNavigation() {
         ) : null}
       </div>
       <div className="border-b border-slate-100 pb-2">
-          <button
-            type="button"
-            onClick={() => setExpanded(expanded === "products" ? null : "products")}
-            aria-expanded={expanded === "products"}
-            className="flex w-full items-center justify-between py-3 text-left font-semibold"
-          >
-            Products
-            <ChevronDown
-              className={`size-4 transition ${expanded === "products" ? "rotate-180" : ""}`}
-            />
-          </button>
-          {expanded === "products" ? (
-            <div className="border-l-2 border-[#0760BC] pl-4">
-              {megaMenuConfig.map((item) => (
-                <SheetClose key={item.key} asChild>
-                  <Link href={item.href} className="block py-2 text-sm text-slate-500">{item.label}</Link>
-                </SheetClose>
-              ))}
-            </div>
-          ) : null}
-        </div>
+        <button
+          type="button"
+          onClick={() => setExpanded(expanded === "products" ? null : "products")}
+          aria-expanded={expanded === "products"}
+          className="flex w-full items-center justify-between py-3 text-left font-semibold"
+        >
+          Products
+          <ChevronDown
+            className={`size-4 transition ${expanded === "products" ? "rotate-180" : ""}`}
+          />
+        </button>
+        {expanded === "products" ? (
+          <div className="border-l-2 border-[#0760BC] pl-4">
+            {megaMenuConfig.map((item) => (
+              <SheetClose key={item.key} asChild>
+                <Link href={item.href} className="block py-2 text-sm text-slate-500">{item.label}</Link>
+              </SheetClose>
+            ))}
+          </div>
+        ) : null}
+      </div>
       <SheetClose asChild>
         <Link href="/careers" className="block border-b border-slate-100 py-3 font-semibold">
           Career

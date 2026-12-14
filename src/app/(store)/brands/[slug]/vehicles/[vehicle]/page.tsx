@@ -16,15 +16,43 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
     .find(({ name }) => slugify(name) === vehicleSlug);
   const vehicleName = vehicle?.name ?? titleFromCatalogueSlug(vehicleSlug);
   const category = assemblyCategoryForVehicleType(brand.vehicleType);
-  const withPartCount = async (assembly: { code: string; name: string; partCount: number }) => {
+  const withPartCount = async (
+    assembly: { code: string; name: string; partCount: number },
+    groupName: string
+  ) => {
     const { parts } = await loadAssemblyParts({ brand, vehicle: { slug: vehicleSlug, name: vehicleName }, assembly });
-    return { ...assembly, partCount: parts.length };
+    const imagePart = parts
+      .filter((part) => part.details?.media.some((media) => media.url))
+      .map((part) => {
+        const metadata = normalize([
+          part.name,
+          part.details?.category,
+          part.details?.subcategory,
+          part.details?.description
+        ].filter(Boolean).join(" "));
+        const assemblyName = normalize(assembly.name);
+        const exactMatch = metadata.includes(normalize(assembly.code)) || metadata.includes(assemblyName);
+        const groupMatch = metadata.includes(normalize(groupName));
+        const nameTokens = assembly.name.toLowerCase().split(/[^a-z0-9]+/).filter((word) => word.length > 3);
+        const tokenMatches = nameTokens.filter((word) => metadata.includes(normalize(word))).length;
+        return { part, score: exactMatch ? 100 : tokenMatches * 10 + (groupMatch ? 1 : 0) };
+      })
+      .filter(({ score }) => score > 0)
+      .sort((a, b) => b.score - a.score)[0]?.part;
+
+    return {
+      ...assembly,
+      partCount: parts.length,
+      image: imagePart?.details?.media.find((media) => media.url)?.url
+    };
   };
   const groups = await Promise.all(assemblyGroupsByCategory[category].map(async (group) => ({
     name: group.name,
-    assemblies: await Promise.all(group.assemblies.map(withPartCount))
+    assemblies: await Promise.all(group.assemblies.map((assembly) => withPartCount(assembly, group.name)))
   })));
-  const kits = category === "motorcycle" ? await Promise.all(heroAssemblies.kits.map(withPartCount)) : [];
+  const kits = category === "motorcycle"
+    ? await Promise.all(heroAssemblies.kits.map((kit) => withPartCount(kit, "Kits")))
+    : [];
   const vehicleCatalogue = {
     groups,
     partCount: slug === "hero" ? heroAssemblies.partCount : brand.parts,
@@ -38,5 +66,9 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
 
 function slugify(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function normalize(value: string) {
+  return value.toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 

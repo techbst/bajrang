@@ -80,10 +80,10 @@ export default function Category() {
               <div className="relative h-30 overflow-hidden sm:h-40">
                 <Image src={card.image} alt={card.title} fill sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 20vw" className="object-contain p-2 transition-transform duration-300 group-hover:scale-105" />
               </div>
-              <div className="flex items-center justify-between gap-2 pt-4 text-lg font-semibold leading-tight text-[#09285d] sm:text-[1.1rem]">
+              <div className="flex items-center justify-between gap-2 pt-4 text--[0.8rem] font-semibold leading-tight text-[#09285d] sm:text-[1.1rem]">
                 <span>{card.title}</span>
-                <span className="grid size-9 min-w-[36px] place-items-center rounded-full bg-[#161616] text-white transition">
-                <ArrowUpRight className="size-4" />
+                <span className="grid size-6 min-w-[24px] place-items-center rounded-full bg-[#161616] text-white transition sm:size-9 sm:min-w-[36px]">
+                <ArrowUpRight className="size-3 sm:size-4" />
               </span>
               </div>
             </Link>

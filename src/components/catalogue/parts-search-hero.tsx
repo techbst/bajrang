@@ -29,15 +29,11 @@ export function PartsSearchHero() {
 
           {/* Heading */}
           <div>
-            <span className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.16em] text-blue-200">
-              Find the right part, faster
+            <span className="inline-flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-[0.16em] text-blue-200">
+              Find the Parts You Need, Without the Hassle
             </span>
 
-            <h2 className="mt-1 text-4xl leading-[1.08] font-extrabold tracking-tight text-white sm:text-5xl">
-              Search by{" "}
-              <span className="text-blue-300">part number,</span> name, or
-              brand
-            </h2>
+            <div className="mt-1 max-w-2xl text-xl leading-[1.18] font-extrabold tracking-tight text-white sm:text-4xl">Quickly search and explore our wide range of spare parts.</div>
           </div>
 
           {/* Search Form */}

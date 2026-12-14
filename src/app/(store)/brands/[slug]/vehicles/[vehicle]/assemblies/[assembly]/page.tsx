@@ -21,7 +21,7 @@ export default async function AssemblyPage({ params, searchParams }: {
     : getCatalogueAssembly(assemblySlug, category);
   if (!catalogueAssembly) notFound();
 
-  const { parts, source: partsSource } = await loadAssemblyParts({
+  const { parts } = await loadAssemblyParts({
     brand,
     vehicle: { slug: vehicleSlug, name: vehicleName },
     assembly: catalogueAssembly
@@ -35,7 +35,6 @@ export default async function AssemblyPage({ params, searchParams }: {
     assemblyCode={catalogueAssembly.code}
     assemblyName={catalogueAssembly.name}
     partCount={parts.length}
-    isDemo={partsSource === "demo"}
     parts={parts}
   />;
 }
