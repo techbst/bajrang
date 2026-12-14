@@ -175,7 +175,7 @@ const availableFilters = useMemo(
       {/* TOP SEARCH HERO */}
       <PartsSearchHero />
 
-      {/* BREADCRUMB */}
+      {/* BREADCRUMB
       <section className="relative pt-24 sm:pt-28">
         <div className="container">
           <div className="flex flex-col gap-4 border-b border-slate-200 pb-6 sm:flex-row sm:items-center sm:justify-between">
@@ -206,21 +206,22 @@ const availableFilters = useMemo(
             </nav>
           </div>
         </div>
-      </section>
+      </section> 
+      */}
 
       {/* BRAND INTRO */}
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section className="pt-28 pb-16">
         <div className="container">
           <div className="grid items-center gap-10 lg:grid-cols-[1fr_300px] lg:gap-16">
             <div>
-              <p className="inline-flex items-center gap-3 text-xs font-bold text-primary uppercase"><span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span>Genuine OEM Parts Catalogue<span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span></p>
+              <p className="inline-flex items-center gap-3 text-xs font-bold text-primary uppercase">Genuine OEM Parts Catalogue<span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span></p>
               
 
-              <h2 className="mt-4 max-w-3xl text-3xl font-bold leading-tight tracking-tight text-[#102b4c] sm:text-4xl lg:text-5xl">
+              <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#102b4c] sm:text-4xl lg:text-5xl">
                 {brand} Genuine Spare Parts Catalogue
               </h2>
 
-              <p className="mt-6 max-w-3xl text-base leading-8 text-slate-600">Bajrang Auto Part is a trusted supplier and exporter of genuine OEM Hyundai motorcycle and scooter spare parts from India, serving importers, distributors and workshops across 36+ countries. Our catalogue covers 6 Hyundai models across 6 catalogue variants, organised by assembly and featuring original Hyundai part numbers for accurate identification.</p>
+              <p className="mt-6 text-base leading-8 text-slate-600">Bajrang Auto Part is a trusted supplier and exporter of genuine OEM Hyundai motorcycle and scooter spare parts from India, serving importers, distributors and workshops across 36+ countries. Our catalogue covers 6 Hyundai models across 6 catalogue variants, organised by assembly and featuring original Hyundai part numbers for accurate identification.</p>
 
               <p className="mt-4 max-w-3xl text-base leading-8 text-slate-600">Search parts by model, variant code or part number and submit your enquiry to request a competitive quote. Every order is carefully inspected for OEM specifications, securely packed for international delivery and dispatched from major Indian ports with complete export and customs documentation.
               </p>
@@ -263,12 +264,12 @@ const availableFilters = useMemo(
         <div className="container">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <p className="inline-flex items-center gap-3 text-xs font-bold text-primary uppercase"><span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span>Explore the Catalogue<span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span></p>
+              <p className="inline-flex items-center gap-3 text-xs font-bold text-primary uppercase">Explore the Catalogue<span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span></p>
               <h2 className="mt-3 text-3xl font-bold tracking-tight text-[#102b4c] sm:text-4xl">
                 Models &amp; Variants
               </h2>
 
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
+              <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-500 sm:text-base">
                 Browse compatible parts by model and variant. Select your
                 vehicle to explore the available OEM spare parts.
               </p>
