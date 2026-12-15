@@ -36,7 +36,7 @@ import { CartActions } from "@/components/catalogue/cart-actions";
 import { ProductTypeBadge } from "@/components/catalogue/assembly-detail";
 
 const navigationItemClass =
-  "flex min-h-10 cursor-pointer items-center gap-1.5 rounded-md px-3 text-sm font-semibold whitespace-nowrap text-foreground focus-visible:outline-2 focus-visible:outline-primary aria-expanded:bg-slate-100 aria-expanded:text-primary";
+  "flex min-h-10 cursor-pointer items-center gap-1.5 rounded-md px-4 text-[15px] font-semibold whitespace-nowrap text-foreground focus-visible:outline-2 focus-visible:outline-primary aria-expanded:bg-slate-100 aria-expanded:text-primary";
 const headerIconButtonClass =
   "grid size-10 shrink-0 cursor-pointer place-items-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm focus-visible:outline-2 focus-visible:outline-primary";
 
@@ -114,12 +114,12 @@ export function Header({
         onOpenChange={(open) => (open ? openCart() : closeCart())}
       >
         <div className={`pb-(--store-header-padding) ${isPinned ? "" : "px-3 sm:px-5 lg:px-6"}`}>
-          <div ref={topBarRef} className={`mx-auto flex h-(--store-top-bar-height) max-w-[1920px] items-center justify-between gap-2 px-2 sm:px-4 ${isHome || isCatalogue ? "text-slate-100" : "text-slate-700"}`}>
-            <p className="flex min-w-0 items-center gap-2 py-1 text-xs font-semibold">
+          <div ref={topBarRef} className="mx-auto py-3 flex h-(--store-top-bar-height) max-w-[1920px] items-center justify-between gap-2 px-2 sm:px-4 text-slate-100">
+            <p className="flex min-w-0 items-center gap-2 text-xs font-semibold">
               <Globe2
                 aria-hidden="true"
-                className={`size-3.5 shrink-0 ${isHome || isCatalogue || isBrands ? "text-blue-300" : "text-primary"
-                  }`}
+                className="size-3.5 shrink-0 text-blue-300"
+                  
               />
               Wholesale &amp; Export
               <span className="hidden opacity-80 sm:inline">
@@ -130,17 +130,17 @@ export function Header({
               <a
                 href="tel:+919718346347"
                 aria-label="Call +91 971-8346-347"
-                className="inline-flex min-h-7 items-center gap-1.5"
+                className="inline-flex items-center gap-1.5"
               >
-                <Phone aria-hidden="true" className={`size-3.5 ${isHome || isCatalogue || isBrands ? "text-blue-300" : "text-primary"}`} />
+                <Phone aria-hidden="true" className="size-3.5 text-blue-300" />
                 <span>+91 971-8346-347</span>
               </a>
               <a
                 href="mailto:info@bajrangautoparts.com"
                 aria-label="Email info@bajrangautoparts.com"
-                className="inline-flex min-h-7 items-center gap-1.5"
+                className="inline-flex items-center gap-1.5"
               >
-                <Mail aria-hidden="true" className={`size-3.5 ${isHome || isCatalogue || isBrands ? "text-blue-300" : "text-primary"}`} />
+                <Mail aria-hidden="true" className="size-3.5 text-blue-300" />
                 <span className="hidden md:inline">
                   info@bajrangautoparts.com
                 </span>
@@ -214,7 +214,7 @@ export function Header({
               <Link
                 href="/contact"
                 onClick={() => setOpenMenu(null)}
-                className="ml-2 inline-flex h-10 items-center justify-center gap-2 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground whitespace-nowrap"
+                className="site-action inline-flex items-center justify-center gap-2 rounded-lg text-sm font-semibold transition-[transform,box-shadow,color,background-color,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-secondary-foreground h-12 px-6 ml-6"
               >
                 Contact Us
                 <ArrowRight aria-hidden="true" className="size-4" />

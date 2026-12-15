@@ -22,7 +22,7 @@ export default function ShopByBrand() {
   const activeBrands = brands.filter((brand) => brand.vehicleType === activeVehicle.id);
 
   return (
-    <section className="relative bg-primary/5 py-20" aria-labelledby="shop-by-brand-title">
+    <section className="relative py-20" aria-labelledby="shop-by-brand-title">
       <div className="container">
         <Heading eyebrow={eyebrow} title={title} subtitle={subtitle} />
 

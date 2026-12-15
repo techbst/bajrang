@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Heading from "@/components/ui/heading";
 import { useHomepageContent } from "./homepage-content";
+import { ContactCta } from "./contact-cta";
 
 const steps = [
   { title: "Enquiry", description: "Share your parts list, brands, or delivery needs with our team.", icon: ClipboardList },
@@ -106,10 +107,10 @@ export function Operations() {
             <li
               key={title}
               aria-current={index === activeStep ? "step" : undefined}
-              className={`group relative flex min-h-[240px] flex-col border bg-white p-5 shadow-[0_10px_30px_rgba(16,36,74,0.055)] transition-[transform,box-shadow,border-color,background-color] duration-300 hover:z-10 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(7,96,188,0.13)] sm:p-6 xl:min-h-[260px] ${index === activeStep ? "border-2 border-primary bg-[#fbfdff] shadow-[0_16px_36px_rgba(7,96,188,0.16)]" : "border-[#dbe6f1]"} ${index === 0 ? "rounded-xl xl:rounded-l-xl xl:rounded-r-none" : index === steps.length - 1 ? "rounded-xl xl:rounded-r-xl xl:rounded-l-none" : "rounded-xl xl:rounded-none"}`}
+              className={`group relative flex min-h-[240px] flex-col border bg-white p-5 shadow-[0_10px_30px_rgba(16,36,74,0.055)] transition-[transform,box-shadow,border-color,background-color] duration-300 hover:z-10 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(7,96,188,0.13)] sm:p-6 xl:min-h-[260px] ${index === activeStep ? "border-0 border-primary bg-[#fbfdff] shadow-[0_16px_36px_rgba(7,96,188,0.16)]" : "border-[#dbe6f1]"} ${index === 0 ? "rounded-xl xl:rounded-l-xl xl:rounded-r-none" : index === steps.length - 1 ? "rounded-xl xl:rounded-r-xl xl:rounded-l-none" : "rounded-xl xl:rounded-none"}`}
             >
               <span aria-hidden="true" className={`absolute -top-[50px] left-1/2 hidden h-[50px] w-px -translate-x-1/2 transition-colors xl:block ${index <= activeStep ? "bg-primary" : "bg-[#cbd8e6]"}`} />
-              <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 transition-colors ${index === activeStep ? "bg-primary" : "bg-[#e7eff8]"}`} />
+              {/* <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 transition-colors ${index === activeStep ? "bg-primary" : "bg-[#e7eff8]"}`} /> */}
               <div className="flex items-center justify-between">
                 <span className={`grid size-12 place-items-center rounded-xl transition-colors ${index === activeStep ? "bg-primary text-white" : "bg-[#edf5fd] text-primary group-hover:bg-primary group-hover:text-white"}`}>
                   <Icon aria-hidden="true" className="size-6" strokeWidth={1.8} />
@@ -126,8 +127,8 @@ export function Operations() {
             </li>
           ))}
         </ol>
-
-        <div className="relative mt-12 flex min-w-0 flex-col items-center gap-5 overflow-hidden rounded-lg bg-white px-4 py-6 sm:mt-16 sm:gap-6 sm:px-9 lg:flex-row lg:gap-8">
+          <ContactCta />
+        {/* <div className="relative mt-12 flex min-w-0 flex-col items-center gap-5 overflow-hidden rounded-lg bg-white px-4 py-6 sm:mt-16 sm:gap-6 sm:px-9 lg:flex-row lg:gap-8">
           <div aria-hidden="true" className="pointer-events-none absolute right-0 -bottom-20 size-56 opacity-40 sm:size-52 lg:size-70">
             <img
               src="/img/home/export-globe.svg"
@@ -145,7 +146,7 @@ export function Operations() {
           <p className="relative z-10 max-w-xl text-center text-base font-bold text-foreground uppercase sm:text-lg lg:text-left">
             We partner with over 100+ OEM and aftermarket brands worldwide.
           </p>
-        </div>
+        </div> */}
       </div>
     </section>
   );

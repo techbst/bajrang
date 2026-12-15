@@ -6,7 +6,7 @@ import { BrandLogo } from "@/components/common/brand-logo";
 import { siteConfig } from "@/config/site";
 import { SocialIcons } from "@/components/common/socialmedia";
 import { CountryMarquee } from "@/components/home/country-marquee";
-
+import { ShieldCheck, Globe2, Handshake } from "lucide-react";
 const quickLinks = [
   { label: "About Us", href: "/about" },
   { label: "Who We Are", href: "/about/who-we-are" },
@@ -30,14 +30,17 @@ const policyLinks = [
 
 const trustPoints = [
   {
+    icon: ShieldCheck,
     title: "Genuine & Trusted Products",
     description: "Authentic and certified spare parts to ensure reliability.",
   },
   {
+    icon: Globe2,
     title: "Global Supply Network",
     description: "Trusted by businesses across the USA, Europe, Asia, and the Middle East.",
   },
   {
+    icon: Handshake,
     title: "Trusted by B2B Clients",
     description: "Long-term partnerships built on trust, transparency, and consistency.",
   },
@@ -45,20 +48,37 @@ const trustPoints = [
 
 export function Footer() {
   return (
-    <footer className="bg-[#0066a8] text-white">
-      <section className="bg-[#171717]" aria-label="Why customers trust Bajrang Auto Part">
-        <div className="container grid sm:grid-cols-3">
+    <footer className="bg-linear-to-b from-[#0066A8] to-[#004877] text-white relative overflow-hidden">
+
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="w-full h-full object-cover absolute top-0 left-0 opacity-[0.1] "
+      >
+        <source src="/img/video/bg-1.mp4" type="video/mp4" />
+      </video>
+
+      <section className="bg-[#171717] relative" aria-label="Why customers trust Bajrang Auto Part">
+        <div className="container grid sm:grid-cols-3 gap-8">
           {trustPoints.map((point) => (
             <div
               key={point.title}
-              className="flex gap-4 border-b border-white/25 last:border-b-0 sm:border-r sm:border-b-0 sm:px-5 py-5 sm:last:border-r-0 lg:gap-5 lg:px-10"
+              className="flex gap-4 py-8 lg:gap-5 last:border-r-0 border-r border-white/10"
             >
-              <BadgeCheck aria-hidden="true" className="mt-0.5 size-9 shrink-0 fill-white text-[#171717] sm:size-12" strokeWidth={2.5} />
+              <div className="bg-primary rounded-lg flex items-center justify-center min-w-[72px]">
+                <point.icon
+                  className="size-9 text-white"
+                  strokeWidth={1.8}
+                  aria-hidden="true"
+                />
+              </div>
               <div>
                 <h2 className="!text-md leading-tight font-bold text-white uppercase ">
                   {point.title}
                 </h2>
-                <p className="mt-2 max-w-md text-sm  text-white/90 sm:text-sm ">
+                <p className="mt-1 max-w-[80%] text-sm  text-white/90 sm:text-sm ">
                   {point.description}
                 </p>
               </div>
@@ -67,8 +87,8 @@ export function Footer() {
         </div>
       </section>
 
-      <Container className="grid items-start gap-x-8 gap-y-9 py-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,0.85fr)_minmax(0,0.85fr)] lg:gap-x-10 lg:py-14">
-        <div className="min-w-0 lg:mt-[-25px]">
+      <Container className=" relative grid items-start gap-x-8 gap-y-9 py-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,0.85fr)_minmax(0,0.85fr)] lg:gap-x-10 lg:py-14">
+        <div className="min-w-0">
           <Link href="/" aria-label={`${siteConfig.name} home`} className="inline-block max-w-full">
             <BrandLogo inverse />
           </Link>
@@ -81,7 +101,7 @@ export function Footer() {
           </div>
           <SocialIcons
             wrapperClassName="mt-5 flex-wrap gap-2"
-            itemClassName="size-9 border border-white/80 transition hover:bg-white hover:text-[#0066a8]"
+            itemClassName="size-9 transition bg-white text-primary hover:bg-black hover:text-[#fff]"
             iconClassName="size-3.5"
           />
         </div>
@@ -111,11 +131,11 @@ export function Footer() {
         <FooterLinks title="Policy" links={policyLinks} />
       </Container>
 
-      <CountryMarquee variant="footer" />
+      <CountryMarquee  variant="footer" />
 
-      <div className="pb-5">
-        <div className="border-t border-white/50 pt-5 font-semibold text-center text-md ">
-          Copyright {new Date().getFullYear()} © | All Rights Reserved | Bajrang Auto Part
+      <div className="pb-5  relative">
+        <div className="border-t border-white/20 pt-5 text-center text-md ">
+          &copy; Copyright {new Date().getFullYear()} | All Rights Reserved | Bajrang Auto Parts Pvt. Ltd.
         </div>
       </div>
     </footer>

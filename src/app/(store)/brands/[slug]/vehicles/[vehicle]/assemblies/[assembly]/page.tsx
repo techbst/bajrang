@@ -15,6 +15,7 @@ export default async function AssemblyPage({ params, searchParams }: {
 
   const source = getBrandCatalogue(slug, brand);
   const vehicleName = source.models.flatMap((model) => model.variants).find((variant) => slugify(variant) === vehicleSlug) ?? titleFromCatalogueSlug(vehicleSlug);
+  const vehicleModel = source.models.find((model) => [model.name, ...model.variants].some((name) => slugify(name) === vehicleSlug));
   const category = assemblyCategoryForVehicleType(brand.vehicleType);
   const catalogueAssembly = type === "kit"
     ? (category === "motorcycle" ? heroAssemblies.kits.find((item) => slugify(item.code) === assemblySlug) : undefined)
@@ -36,6 +37,7 @@ export default async function AssemblyPage({ params, searchParams }: {
     assemblyName={catalogueAssembly.name}
     partCount={parts.length}
     parts={parts}
+    vehicleImage={vehicleModel?.image?.src}
   />;
 }
 

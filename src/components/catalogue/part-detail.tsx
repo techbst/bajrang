@@ -57,7 +57,21 @@ export function PartDetail({
 
   return (
     <main className="min-h-[70vh] bg-slate-50">
-      <div className="border-b border-slate-200 bg-white"><div className="container flex min-h-14 flex-wrap items-center gap-2 text-sm"><Link href="/" className="text-slate-500 hover:text-primary">Home</Link><ChevronRight className="size-3.5 text-slate-300" /><Link href="/search" className="text-slate-500 hover:text-primary">Catalogue</Link><ChevronRight className="size-3.5 text-slate-300" /><Link href={`/brands/${brandSlug}`} className="text-slate-500 hover:text-primary">{brand}</Link><ChevronRight className="size-3.5 text-slate-300" /><Link href={`/brands/${brandSlug}/vehicles/${vehicleSlug}`} className="max-w-[25vw] truncate text-slate-500 hover:text-primary">{vehicle}</Link><ChevronRight className="size-3.5 text-slate-300" /><Link href={assemblyHref} className="text-slate-500 hover:text-primary">{assemblyCode}</Link><ChevronRight className="size-3.5 text-slate-300" /><span className="font-semibold text-slate-900">{part.partNumber}</span></div></div>
+      <div className="border-b border-slate-200 bg-white">
+        <div className="container flex min-h-14 flex-wrap items-center gap-2 text-sm">
+          <Link href="/" className="text-slate-500 hover:text-primary">Home</Link>
+          <ChevronRight className="size-3.5 text-slate-300" />
+          <Link href="/search" className="text-slate-500 hover:text-primary">Catalogue</Link>
+          <ChevronRight className="size-3.5 text-slate-300" />
+          <Link href={`/brands/${brandSlug}`} className="text-slate-500 hover:text-primary">{brand}</Link>
+          <ChevronRight className="size-3.5 text-slate-300" />
+          <Link href={`/brands/${brandSlug}/vehicles/${vehicleSlug}`} className="max-w-[25vw] truncate text-slate-500 hover:text-primary">{vehicle}</Link>
+          <ChevronRight className="size-3.5 text-slate-300" />
+          <Link href={assemblyHref} className="text-slate-500 hover:text-primary">{assemblyCode}</Link>
+          <ChevronRight className="size-3.5 text-slate-300" />
+          <span className="font-semibold text-slate-900">{part.partNumber}</span>
+        </div>
+      </div>
 
       <div className="container grid gap-6 py-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:py-10">
         <div className="min-w-0 space-y-6">

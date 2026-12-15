@@ -74,7 +74,7 @@ export function Testimonials() {
   }, []);
 
   return (
-    <section className="bg-primary/5 py-20" aria-labelledby="testimonials-title">
+    <section className="bg-white py-20" aria-labelledby="testimonials-title">
       <div className="container">
         <div id="testimonials-title">
           <Heading

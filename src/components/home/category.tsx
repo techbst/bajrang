@@ -37,7 +37,7 @@ export default function Category() {
 
   return (
     <>
-    <section className="bg-primary/5 py-20">
+    <section className="bg-primary/5 pt-8 pb-20">
       <div className="container-narrow container">
         {/* Heading */}
         <Heading eyebrow={eyebrow ?? categoryData.eyebrow} title={heading ?? categoryData.title} subtitle={subheading ?? categoryData.subtitle} />
@@ -82,8 +82,8 @@ export default function Category() {
               </div>
               <div className="flex items-center justify-between gap-2 pt-4 text--[0.8rem] font-semibold leading-tight text-[#09285d] sm:text-[1.1rem]">
                 <span>{card.title}</span>
-                <span className="grid size-6 min-w-[24px] place-items-center rounded-full bg-[#161616] text-white transition sm:size-9 sm:min-w-[36px]">
-                <ArrowUpRight className="size-3 sm:size-4" />
+                <span className="grid size-4 min-w-[24px] place-items-center rounded-full bg-[#161616] text-white transition sm:size-8 sm:min-w-[32px]">
+                <ArrowUpRight className="size-3 sm:size-3" />
               </span>
               </div>
             </Link>

@@ -377,7 +377,7 @@ const availableFilters = useMemo(
 
                       {model.variants && model.variants.length > 0 && (
                         <div className="mt-5 border-t border-slate-100 pt-4">
-                          <p className="mb-3 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                          <p className="mb-3 text-[11px] font-bold uppercase tracking-wider text-black">
                             Available Variants
                           </p>
 
@@ -399,7 +399,7 @@ const availableFilters = useMemo(
                                 <Link
                                   key={`${variantSlug}-${variantIndex}`}
                                   href={variantUrl}
-                                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600 transition hover:border-blue-200 hover:bg-blue-50 hover:text-[#0760bc]"
+                                  className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-primary/8 px-3 py-2 text-xs font-medium text-priamry transition hover:border-priamry hover:bg-primary hover:text-[#fff]"
                                 >
                                   {variantName}
                                   <ArrowUpRight size={12} />
