@@ -9,6 +9,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ApiClientError } from "@/lib/api/client";
 import { login, register } from "@/lib/api/auth";
+import { PartsSearchHero } from "../catalogue/parts-search-hero";
+import { toast } from "sonner";
+import { notifyAfterNavigation } from "@/components/ui/sonner";
 
 export function AccountForm({ mode }: { mode: "login" | "register" }) {
   const isRegister = mode === "register";
@@ -31,22 +34,31 @@ export function AccountForm({ mode }: { mode: "login" | "register" }) {
           gst: String(values.gst ?? ""),
           password: String(values.password ?? "")
         });
+        notifyAfterNavigation("Your account has been created. Please sign in.");
         window.location.assign("/login");
       } else {
-        await login({ email: String(values.email ?? ""), password: String(values.password ?? "") });
+        const { customer } = await login({ email: String(values.email ?? ""), password: String(values.password ?? "") });
         document.cookie = "session=1; Path=/; SameSite=Lax";
+        document.cookie = `user_name=${encodeURIComponent(customer.name)}; Path=/; SameSite=Lax`;
+        document.cookie = `user_email=${encodeURIComponent(customer.email)}; Path=/; SameSite=Lax`;
+        document.cookie = `user_company=${encodeURIComponent(customer.company ?? "")}; Path=/; SameSite=Lax`;
+        notifyAfterNavigation("You’re signed in successfully.");
         window.location.assign(String(new URLSearchParams(window.location.search).get("from") || "/account"));
       }
     } catch (error) {
-      setNotice(error instanceof ApiClientError ? error.message : "Unable to complete your request. Please try again.");
+      const message = error instanceof ApiClientError ? error.message : "Unable to complete your request. Please try again.";
+      setNotice(message);
+      toast.error(message);
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <main className="bg-slate-50 py-10 sm:py-14 lg:py-16">
-      <div className="container grid max-w-[1200px] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(340px,0.78fr)] lg:items-stretch">
+    <main className="bg-slate-50 ">
+    <PartsSearchHero />
+
+      <div className="container grid max-w-[1200px] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(340px,0.78fr)] lg:items-stretch pt-28 pb-20">
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9 lg:p-11">
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Bajrang Auto Part · Trade Account</p>

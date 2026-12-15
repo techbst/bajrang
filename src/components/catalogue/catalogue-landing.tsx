@@ -20,6 +20,7 @@ import type { ApiVehicleBrand } from "@/lib/api/catalogue";
 import BrandImage from "../common/brand-image";
 import { PartsSearchHero } from "./parts-search-hero";
 import HeroSection from "./hero-section-bottom";
+import { getImageUrl } from "@/lib/image-url";
 
 type CategoryKey = "car" | "motorcycle" | "truck";
 const categories: Record<
@@ -279,7 +280,7 @@ export function CatalogueLanding({
                   >
                     <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-slate-50 p-2">
                       <img
-                        src={`${process.env.NEXT_PUBLIC_BACKEND_URL}/${brand.short}`}
+                        src={getImageUrl(brand.short)}
                         alt={`${brand.name} logo`}
                         className="size-full object-contain"
                       />
@@ -348,3 +349,4 @@ function slugify(value: string) {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 }
+

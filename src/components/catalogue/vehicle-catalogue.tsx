@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowUpRight, Boxes, PackageSearch, Search, Wrench } from "l
 
 import { PartsSearchHero } from "@/components/catalogue/parts-search-hero";
 import HeroSection from "@/components/catalogue/hero-section-bottom";
+import { getImageUrl } from "@/lib/image-url";
 
 type Assembly = { code: string; name: string; partCount: number; image?: string };
 type AssemblyGroup = { name: string; assemblies: Assembly[] };
@@ -177,8 +178,3 @@ function slugify(value: string) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-function getImageUrl(src: string) {
-  if (/^https?:\/\//i.test(src)) return src;
-  const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL?.replace(/\/+$/, "");
-  return backendUrl ? `${backendUrl}/${src.replace(/^\/+/, "")}` : src;
-}

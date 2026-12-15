@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { AssemblyDetail } from "@/components/catalogue/assembly-detail";
 import heroAssemblies from "@/data/catalogue/hero-assemblies.json";
 import { getBrandCatalogue, getCatalogueBrand, titleFromCatalogueSlug } from "@/lib/catalogue-data";
-import { assemblyCategoryForVehicleType, getCatalogueAssembly } from "@/lib/catalogue-assemblies";
+import { assemblyCategoryForVehicleType, assemblyGroupsByCategory, getCatalogueAssembly } from "@/lib/catalogue-assemblies";
 import { loadAssemblyParts } from "@/lib/catalogue-assembly-parts";
 
 export default async function AssemblyPage({ params, searchParams }: {
@@ -27,6 +27,19 @@ export default async function AssemblyPage({ params, searchParams }: {
     vehicle: { slug: vehicleSlug, name: vehicleName },
     assembly: catalogueAssembly
   });
+  const relatedGroup = assemblyGroupsByCategory[category].find((group) => group.assemblies.some((item) => item.code === catalogueAssembly.code));
+  const relatedAssemblies = await Promise.all((relatedGroup?.assemblies ?? [])
+    .filter((item) => item.code !== catalogueAssembly.code)
+    .slice(0, 3)
+    .map(async (item) => {
+      const { parts: relatedParts } = await loadAssemblyParts({
+        brand,
+        vehicle: { slug: vehicleSlug, name: vehicleName },
+        assembly: item
+      });
+      const image = relatedParts.flatMap((part) => part.details?.media ?? []).find((media) => media.url)?.url;
+      return { ...item, partCount: relatedParts.length || item.partCount, image };
+    }));
 
   return <AssemblyDetail
     brand={brand.name}
@@ -38,6 +51,7 @@ export default async function AssemblyPage({ params, searchParams }: {
     partCount={parts.length}
     parts={parts}
     vehicleImage={vehicleModel?.image?.src}
+    relatedAssemblies={relatedAssemblies}
   />;
 }
 

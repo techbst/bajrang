@@ -5,14 +5,19 @@ export type LoginInput = {
   password: string;
 };
 
+export type AuthCustomer = { id: string; name: string; company: string; email: string };
+type AuthResponse = { ok: boolean; data: { customer: AuthCustomer } };
+
 export async function login(input: LoginInput) {
-  return apiClient.post<{ customer: { id: string; name: string; company: string; email: string } }>("/api/auth/login", input);
+  const response = await apiClient.post<AuthResponse>("/api/auth/login", input);
+  return response.data;
 }
 
 export type RegisterInput = { name: string; company: string; email: string; phone?: string; gst?: string; password: string };
 
 export async function register(input: RegisterInput) {
-  return apiClient.post<{ customer: { id: string; name: string; company: string; email: string } }>("/api/auth/register", input);
+  const response = await apiClient.post<AuthResponse>("/api/auth/register", input);
+  return response.data;
 }
 
 export async function logout() {

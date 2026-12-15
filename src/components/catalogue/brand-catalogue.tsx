@@ -18,6 +18,7 @@ import {
 import { PartsFinder } from "@/components/catalogue/parts-finder";
 import { PartsSearchHero } from "./parts-search-hero";
 import HeroSection from "./hero-section-bottom";
+import { getImageUrl } from "@/lib/image-url";
 
 type CatalogueVariant = string | {
   name: string;
@@ -233,7 +234,7 @@ const availableFilters = useMemo(
               <div className="relative flex aspect-square items-center justify-center rounded-3xl border border-slate-200 bg-white p-8 shadow-[0_20px_60px_rgba(16,43,76,0.08)]">
                 {logo ? (
                   <img
-                    src={`${process.env.NEXT_PUBLIC_BACKEND_URL}/${logo}`}
+                    src={getImageUrl(logo)}
                     alt={`${brand} logo`}
                     className="max-h-32 max-w-full object-contain"
                   />
@@ -339,7 +340,7 @@ const availableFilters = useMemo(
                     <div className="relative flex h-48 items-center justify-center overflow-hidden bg-[#f3f7fb] p-6">
                       {model.image ? (
                         <img
-                          src={model.image}
+                          src={getImageUrl(model.image)}
                           alt={model.imageAlt ?? model.name}
                           className="h-full w-full object-contain transition duration-500 group-hover:scale-105"
                         />
@@ -461,3 +462,4 @@ const availableFilters = useMemo(
     </main>
   );
 }
+

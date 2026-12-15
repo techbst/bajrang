@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getImageUrl } from "@/lib/image-url";
 
 interface BrandImageProps {
   src: string;
@@ -15,7 +16,7 @@ export default function BrandImage({ src, alt }: BrandImageProps) {
       src={
         imageError || !src
           ? "/img/placeholder.webp"
-          : `${process.env.NEXT_PUBLIC_BACKEND_URL}/${src}`
+          : getImageUrl(src)
       }
       alt={alt}
       className="size-full object-contain"

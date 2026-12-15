@@ -1,5 +1,32 @@
 @import url("https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+
+@keyframes sonner-toast-countdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.sonner-toast-progress {
+  position: relative;
+  overflow: hidden;
+}
+
+.sonner-toast-progress::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  content: "";
+  background: #0760bc;
+  transform-origin: left center;
+  animation: sonner-toast-countdown 4s linear forwards;
+}
+
+.sonner-toast-progress:hover::after,
+.sonner-toast-progress:focus-within::after {
+  animation-play-state: paused;
+}
 @import "../styles/tokens.css";
 
 .container {

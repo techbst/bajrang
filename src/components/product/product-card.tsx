@@ -4,6 +4,7 @@ import { Heart } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { Product } from "@/types/ecommerce";
+import { getImageUrl } from "@/lib/image-url";
 
 type ProductCardProps = {
   product: Product;
@@ -18,7 +19,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="relative aspect-square bg-muted">
           {image ? (
             <Image
-              src={image.url}
+              src={getImageUrl(image.url)}
               alt={image.alt}
               fill
               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
