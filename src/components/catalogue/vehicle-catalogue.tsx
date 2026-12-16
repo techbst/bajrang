@@ -6,5 +6,170 @@ import { PartsSearchHero } from "@/components/catalogue/parts-search-hero";
 import { getImageUrl } from "@/lib/image-url";
 import { useCatalogueCartStore } from "@/stores/catalogue-cart-store";
 import { useCartStore } from "@/stores/cart-store";
-type Part={id:string;partName:string;partNo:string|null;oemNo:string|null;partDescription:string|null;partCategory:string|null;partSubcategory:string|null;media:Array<{url:string;kind:string}>};
-export function VehicleCatalogue({brand,brandSlug,vehicle,vehicleSlug,parts,categories}:{brand:string;brandSlug:string;vehicle:string;vehicleSlug:string;thumbnailSrc?:string;parts:Part[];categories:string[]}){const[active,setActive]=useState("All");const[q,setQ]=useState("");const[addedPart,setAddedPart]=useState<string|null>(null);const addItem=useCatalogueCartStore(s=>s.addItem);const openCart=useCartStore(s=>s.openCart);const filtered=useMemo(()=>parts.filter(p=>(active==="All"||p.partCategory===active)&&(!q||`${p.partName} ${p.partNo??""}`.toLowerCase().includes(q.toLowerCase()))),[active,parts,q]);function addPart(part:Part){addItem({partNumber:part.partNo??part.oemNo??part.id,description:part.partName,productType:part.partCategory??"Spare part",brand,vehicle,assemblyCode:"",assemblyName:part.partSubcategory??"Vehicle parts"});setAddedPart(part.id);openCart()}return <main className="bg-[#f6f9fc]"><PartsSearchHero/><section className="container py-12 sm:py-14 lg:py-16"><div className="flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-center"><div><p className="text-xs font-bold uppercase tracking-wider text-primary">{brand} · Parts Catalogue</p><h1 className="mt-3 text-3xl font-bold leading-tight text-[#102b4c] sm:text-4xl">{brand} {vehicle} Spare Parts</h1><p className="mt-3 text-slate-500">{brand} {vehicle}</p></div><Link href="/contact#enquiry-form" className="inline-flex h-12 items-center rounded-xl bg-primary px-6 text-sm font-bold text-white">Request Availability</Link></div></section><section className="border-y border-slate-200 bg-white py-12 sm:py-14"><div className="container"><div className="mb-7 flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-end"><div><p className="text-xs font-bold uppercase tracking-wider text-primary">Parts in this vehicle</p><h2 className="mt-2 text-2xl font-bold text-[#102b4c]">Available Parts</h2></div><div className="relative w-full max-w-sm"><Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-400"/><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search part number or name" className="h-11 w-full rounded-xl border border-slate-200 pl-11 pr-4 outline-none focus:border-primary focus:ring-2 focus:ring-primary/10"/></div></div><nav className="mb-8 flex flex-wrap gap-2">{["All",...categories].map(category=><button key={category} type="button" onClick={()=>setActive(category)} className={`rounded-md px-4 py-2 text-sm font-semibold transition ${active===category?"bg-primary text-white":"border border-slate-200 bg-white text-slate-600 hover:border-primary hover:text-primary"}`}>{category}{category==="All"?` (${parts.length})`:""}</button>)}</nav>{filtered.length?<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{filtered.map(part=>{const image=part.media[0]?.url;const partNumber=part.partNo??part.oemNo??"On request";return <article key={part.id} className="flex min-h-[360px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_18px_45px_rgba(16,43,76,0.1)]"><div className="relative flex h-48 items-center justify-center bg-slate-50 p-6">{image?<img src={getImageUrl(image)} alt={part.partName} className="h-full w-full object-contain"/>:<PackageSearch className="size-16 text-slate-300"/>}{part.partCategory?<span className="absolute left-4 top-4 rounded-full bg-primary px-3 py-1 text-xs font-bold text-white">{part.partCategory}</span>:null}</div><div className="flex flex-1 flex-col p-5"><p className="text-xs font-semibold uppercase tracking-wide text-primary">Part no. {partNumber}</p><h3 className="mt-2 text-lg font-bold text-slate-900">{part.partName}</h3><p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-500">{part.partDescription??part.partSubcategory??"Genuine approved spare part for your vehicle."}</p><div className="mt-auto flex items-center gap-3 pt-5"><button type="button" onClick={()=>addPart(part)} className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-bold text-white transition hover:bg-blue-800"><ShoppingCart className="size-4"/>{addedPart===part.id?"Added":"Add to cart"}</button>{addedPart===part.id?<Check className="size-5 text-emerald-600" aria-label="Added to cart"/>:null}</div></div></article>})}</div>:<div className="rounded-2xl border border-slate-200 bg-slate-50 p-12 text-center text-slate-500">No approved parts found for this vehicle.</div>}</div></section></main>}
+type Part = {
+  id: string;
+  partName: string;
+  partNo: string | null;
+  oemNo: string | null;
+  partDescription: string | null;
+  partCategory: string | null;
+  partSubcategory: string | null;
+  media: Array<{ url: string; kind: string }>;
+};
+export function VehicleCatalogue({
+  brand,
+  brandSlug,
+  vehicle,
+  vehicleSlug,
+  parts,
+  categories
+}: {
+  brand: string;
+  brandSlug: string;
+  vehicle: string;
+  vehicleSlug: string;
+  parts: Part[];
+  categories: string[];
+}) {
+  const [active, setActive] = useState("All");
+  const [q, setQ] = useState("");
+  const [addedPart, setAddedPart] = useState<string | null>(null);
+  const addItem = useCatalogueCartStore((s) => s.addItem);
+  const openCart = useCartStore((s) => s.openCart);
+  const filtered = useMemo(
+    () =>
+      parts.filter(
+        (p) =>
+          (active === "All" || p.partCategory === active) &&
+          (!q ||
+            `${p.partName} ${p.partNo ?? ""}`
+              .toLowerCase()
+              .includes(q.toLowerCase()))
+      ),
+    [active, parts, q]
+  );
+  function addPart(part: Part) {
+    addItem({
+      partNumber: part.partNo ?? part.oemNo ?? part.id,
+      description: part.partName,
+      productType: part.partCategory ?? "Spare part",
+      brand,
+      vehicle,
+      assemblyCode: "",
+      assemblyName: part.partSubcategory ?? "Vehicle parts"
+    });
+    setAddedPart(part.id);
+    openCart();
+  }
+  return (
+    <main className="bg-[#f6f9fc]">
+      <PartsSearchHero />
+      <section className="container py-12 mt-20">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-primary text-xs font-bold tracking-wider uppercase">
+              {brand} · Parts Catalogue
+            </p>
+            <h1 className="mt-3 text-3xl font-bold text-[#102b4c]">
+              {brand} {vehicle} Spare Parts
+            </h1>
+          </div>
+          <Link
+            href="/contact#enquiry-form"
+            className="bg-primary rounded-xl px-6 py-3 text-sm font-bold text-white"
+          >
+            Request Availability
+          </Link>
+        </div>
+      </section>
+      <section className="border-y border-slate-200 bg-white py-12">
+        <div className="container">
+          <div className="mb-7 flex items-end justify-between">
+            <div>
+              <p className="text-primary text-xs font-bold tracking-wider uppercase">
+                Parts in this vehicle
+              </p>
+              <h2 className="mt-2 text-2xl font-bold text-[#102b4c]">
+                Available Parts
+              </h2>
+            </div>
+            <div className="relative w-full max-w-sm">
+              <Search className="absolute top-1/2 left-4 size-4 -translate-y-1/2 text-slate-400" />
+              <input
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder="Search part number or name"
+                className="h-11 w-full rounded-xl border border-slate-200 pr-4 pl-11"
+              />
+            </div>
+          </div>
+          <nav className="mb-8 flex flex-wrap gap-2">
+            {["All", ...categories].map((category) => (
+              <button
+                key={category}
+                type="button"
+                onClick={() => setActive(category)}
+                className={`rounded-md px-4 py-2 text-sm font-semibold ${active === category ? "bg-primary text-white" : "border border-slate-200 text-slate-600"}`}
+              >
+                {category}
+              </button>
+            ))}
+          </nav>
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {filtered.map((part) => {
+              const image = part.media[0]?.url;
+              return (
+                <article
+                  key={part.id}
+                  className="flex min-h-[360px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                >
+                  <Link
+                    href={`/brands/${brandSlug}/vehicles/${vehicleSlug}/parts/${encodeURIComponent(part.id)}`}
+                  >
+                    <div className="relative flex h-48 items-center justify-center bg-slate-50 p-6">
+                      {image ? (
+                        <img
+                          src={getImageUrl(image)}
+                          alt={part.partName}
+                          className="h-full w-full object-contain"
+                        />
+                      ) : (
+                        <PackageSearch className="size-16 text-slate-300" />
+                      )}
+                    </div>
+                    <div className="p-5">
+                      <p className="text-primary text-xs font-semibold">
+                        Part no. {part.partNo ?? part.oemNo ?? "On request"}
+                      </p>
+                      <h3 className="mt-2 text-lg font-bold text-slate-900">
+                        {part.partName}
+                      </h3>
+                      <p className="mt-2 text-sm text-slate-500">
+                        {part.partDescription ??
+                          part.partSubcategory ??
+                          "Genuine approved spare part for your vehicle."}
+                      </p>
+                    </div>
+                  </Link>
+                  <div className="mt-auto p-5 pt-0">
+                    <button
+                      type="button"
+                      onClick={() => addPart(part)}
+                      className="bg-primary inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg text-sm font-bold text-white"
+                    >
+                      <ShoppingCart className="size-4" />
+                      {addedPart === part.id ? "Added" : "Add to cart"}
+                    </button>
+                    {addedPart === part.id ? (
+                      <Check className="mx-auto mt-2 size-5 text-emerald-600" />
+                    ) : null}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

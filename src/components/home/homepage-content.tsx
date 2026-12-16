@@ -24,7 +24,6 @@ export function HomepageContentProvider({
         console.error("Homepage content request failed", error)
       );
   }, []);
-  console.log("Homepage content", content);
   return (
     <HomepageContext.Provider value={content}>
       {children}
