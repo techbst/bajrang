@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { BrandCatalogue } from "@/components/catalogue/brand-catalogue";
-import { getBrandCatalogue, getCatalogueBrand } from "@/lib/catalogue-data";
+import { getCatalogueBrand } from "@/lib/catalogue-data";
 import { getCatalogueBrands, getCatalogueModels } from "@/lib/api/catalogue";
 import {
   assemblyCategoryForVehicleType,
@@ -39,32 +39,64 @@ export default async function BrandPage({
     : getCatalogueBrand(slug);
   if (!brand) notFound();
   const apiModels = apiBrand ? await getCatalogueModels(apiBrand.id) : [];
-  const catalogue = apiBrand
-    ? {
-        vehicleGroup:
-          brand.vehicleType === "four-wheeler"
-            ? "Cars"
-            : brand.vehicleType === "two-wheeler"
-              ? "Motorcycles"
-              : "Commercial Vehicles",
-        modelCount: apiModels.length,
-        variantCount: apiModels.length,
-        fastMovingPartCount: brand.parts,
-        partGroupCount: Math.max(1, apiModels.length),
-        description: `Browse ${brand.name} vehicle models and request the parts you need from our catalogue.`,
-        models: apiModels.map((model) => ({
-          name: model.name,
-          type:
-            brand.vehicleType === "four-wheeler"
-              ? "Cars"
-              : brand.vehicleType === "two-wheeler"
-                ? "Motorcycles"
-                : "Commercial Vehicles",
-          variantCount: 1,
-          variants: [model.name]
-        }))
+  const apiCatalogueModels = apiModels.reduce<
+    Array<{
+      name: string;
+      type: string;
+      variantCount: number;
+      variants: Array<{ name: string; slug: string }>;
+      image?: string;
+    }>
+  >((models, model) => {
+    const existing = models.find((item) => item.name === model.name);
+    const variantName = model.variant.trim() || model.name;
+    const variant = {
+      name: variantName,
+      slug: variantName
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "")
+    };
+
+    if (existing) {
+      if (!existing.variants.some((item) => item.name === variant.name)) {
+        existing.variants.push(variant);
+        existing.variantCount = existing.variants.length;
       }
-    : getBrandCatalogue(slug, brand);
+      return models;
+    }
+
+    models.push({
+      name: model.name,
+      type:
+        brand.vehicleType === "four-wheeler"
+          ? "Cars"
+          : brand.vehicleType === "two-wheeler"
+            ? "Motorcycles"
+            : "Commercial Vehicles",
+      variantCount: 1,
+      variants: [variant],
+      image: model.imageUrl ?? undefined
+    });
+    return models;
+  }, []);
+  const catalogue = {
+    vehicleGroup:
+      brand.vehicleType === "four-wheeler"
+        ? "Cars"
+        : brand.vehicleType === "two-wheeler"
+          ? "Motorcycles"
+          : "Commercial Vehicles",
+    modelCount: apiCatalogueModels.length,
+    variantCount: apiCatalogueModels.reduce(
+      (total, model) => total + model.variants.length,
+      0
+    ),
+    fastMovingPartCount: brand.parts,
+    partGroupCount: Math.max(1, apiCatalogueModels.length),
+    description: `Browse ${brand.name} vehicle models and request the parts you need from our catalogue.`,
+    models: apiCatalogueModels
+  };
   const category = assemblyCategoryForVehicleType(brand.vehicleType);
 
   return (

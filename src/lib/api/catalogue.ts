@@ -3,6 +3,7 @@ import { serverApiClient } from "@/lib/api/server";
 export type ApiVehicleBrand = {
   id: string;
   name: string;
+  variant: string;
   imageUrl: string | null;
   kind: "vehicle";
   vehicleType: "four_w" | "two_w" | "hcv";
@@ -13,9 +14,31 @@ export type ApiVehicleBrand = {
 export type ApiVehicleModel = {
   id: string;
   name: string;
+  variant: string;
   brandId: string;
   brandName: string;
   listingCount: number;
+  imageUrl: string | null;
+};
+
+export type ApiCataloguePart = {
+  id: string;
+  partName: string;
+  partNo: string | null;
+  oemNo: string | null;
+  partDescription: string | null;
+  vehicleBrand: string | null;
+  vehicleModel: string | null;
+  partCategory: string | null;
+  partSubcategory: string | null;
+  media: Array<{ url: string; kind: string }>;
+};
+
+export type ApiPartCategory = {
+  id: string;
+  name: string;
+  listingCount: number;
+  subcategories: Array<{ id: string; name: string; listingCount: number }>;
 };
 
 type ApiResponse<T> = { ok: true; data: T };
@@ -41,5 +64,20 @@ export async function getCatalogueModels(brandId: string) {
   >("/api/v1/models", {
     query: { brandId }
   });
+  return response.data.items;
+}
+
+export async function getCatalogueParts(modelId: string) {
+  const response = await serverApiClient.get<ApiResponse<{ items: ApiCataloguePart[] }>>(
+    "/api/v1/catalog",
+    { query: { modelId } }
+  );
+  return response.data.items;
+}
+
+export async function getCataloguePartCategories() {
+  const response = await serverApiClient.get<ApiResponse<{ items: ApiPartCategory[] }>>(
+    "/api/v1/categories"
+  );
   return response.data.items;
 }
