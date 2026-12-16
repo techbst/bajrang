@@ -41,7 +41,7 @@ export default function HeroSection() {
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-semibold text-blue-100">
             <BadgeCheck className="size-4" />
-            Bajrang Auto Part · B2B catalogue
+            Bajrang Auto Parts · B2B catalogue
           </span>
 
           <h1 className="mt-5 max-w-2xl text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">

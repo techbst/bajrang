@@ -16,7 +16,7 @@ export function CompanyCta({
   description,
   label,
   href = "/contact",
-  eyebrow = "Bajrang Auto Part",
+  eyebrow = "Bajrang Auto Parts",
   className = "",
 }: CompanyCtaProps) {
   return (

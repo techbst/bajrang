@@ -137,7 +137,7 @@ export function Hero() {
               </a>
             </div>
             <dl
-              aria-label="Bajrang Auto Part in numbers"
+              aria-label="Bajrang Auto Parts in numbers"
               className="mt-6 grid grid-cols-2 overflow-hidden rounded-xl border border-white/20 bg-slate-950/35 backdrop-blur-lg sm:mt-7 sm:w-fit sm:max-w-full sm:grid-cols-4"
             >
               {(editable?.stats ?? aboutData.facts.stats).map(

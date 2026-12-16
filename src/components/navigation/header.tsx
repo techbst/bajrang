@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -50,9 +49,7 @@ export function Header({
   isAuthenticated?: boolean;
   user?: { name: string; email: string };
 }) {
-  const isHome = usePathname() === "/";
-  const isCatalogue = usePathname() === "/catalogue";
-  const isBrands = usePathname() === "/brands";
+
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const menuCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isPinned, setIsPinned] = useState(false);
@@ -173,7 +170,7 @@ export function Header({
           </div>
 
           <div
-            className={`relative mx-auto flex h-(--store-nav-height) items-center justify-between gap-3 border-slate-200 bg-white py-2 shadow-md ${isPinned ? "w-full border-b px-6 sm:px-10 lg:px-12" : "max-w-[1920px] rounded-xl border px-3 sm:px-5 lg:px-7"}`}
+            className={`relative mx-auto flex h-(--store-nav-height) items-center justify-between gap-3 border-slate-200 bg-white py-2 shadow-md ${isPinned ? "w-full border-b px-6 sm:px-10 lg:px-12" : "max-w-[1920px] rounded-xl border px-3 sm:px-5 lg:px-3"}`}
           >
             <div className="flex min-w-0 flex-col items-start">
               <Link
@@ -243,42 +240,48 @@ export function Header({
               <Link
                 href="/contact"
                 onClick={() => setOpenMenu(null)}
-                className="site-action focus-visible:ring-ring bg-primary text-primary-foreground hover:bg-secondary-foreground ml-6 inline-flex h-12 items-center justify-center gap-2 rounded-lg px-6 text-sm font-semibold transition-[transform,box-shadow,color,background-color,border-color] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-md focus-visible:ring-2 focus-visible:outline-none active:translate-y-0 disabled:pointer-events-none disabled:opacity-50"
+                className={navigationItemClass}
               >
-                Contact Us
-                <ArrowRight aria-hidden="true" className="size-4" />
+                Contact
               </Link>
+              
               {isAuthenticated ? (
                 <UserMenu
                   user={user ?? { name: "My Account", email: "" }}
                   onLogout={handleLogout}
                 />
               ) : (
-                <></>
+                <Link
+                href="/contact"
+                onClick={() => setOpenMenu(null)}
+                className="site-action flex items-center gap-3 rounded-md border border-primary bg-white px-5 py-2 h-[49px] text-left transition text-primary font-semibold hover:border-black hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-primary"
+              >
+                Sign In
+                <LogIn aria-hidden="true" className="size-4" />
+              </Link>
               )}
 
               {cartItemCount > 0 ? <button
                 type="button"
                 onClick={openCart}
                 aria-label={`Open cart with ${cartItemCount} ${cartItemCount === 1 ? "part" : "parts"}`}
-                className="flex items-center gap-3 rounded-full border border-slate-200 bg-white px-3 py-2 text-left transition hover:border-blue-200 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-primary"
+                className="flex bg-primary rounded-md h-[49px] pl-3 pr-5 items-center"
               >
-                <div className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                  <ShoppingCart aria-hidden="true" size={21} strokeWidth={1.8} />
-
-                  <span className="absolute -top-1.5 -right-1.5 flex size-5 items-center justify-center rounded-full border-2 border-white bg-blue-600 text-[10px] font-bold text-white">
-                    {cartItemCount}
-                  </span>
+                <div className="relative flex size-9 items-center text-white">
+                  <ShoppingCart aria-hidden="true" size={21} strokeWidth={1.8} />               
                 </div>
 
                 <div className="flex flex-col">
-                  <span className="text-sm leading-5 font-semibold text-slate-800">
+                  <span className="text-sm leading-5 font-semibold  text-white">
                     Your Cart
                   </span>
-                  <span className="text-xs leading-4 text-slate-500">
+                  <span className="text-xs leading-4  text-white text-left">
                     {cartItemCount} {cartItemCount === 1 ? "Part" : "Parts"}
                   </span>
                 </div>
+                <span className="absolute -top-2 -right-3 flex size-6 items-center justify-center rounded-full border-2 border-white bg-black text-[10px] font-bold text-white">
+                    {cartItemCount}
+                  </span>
               </button> : null}
             </nav>
             <div className="shrink-0 xl:hidden">

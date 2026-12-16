@@ -222,7 +222,7 @@ const availableFilters = useMemo(
                 {brand} Genuine Spare Parts Catalogue
               </h2>
 
-              <p className="mt-6 text-base leading-8 text-slate-600">Bajrang Auto Part is a trusted supplier and exporter of genuine OEM Hyundai motorcycle and scooter spare parts from India, serving importers, distributors and workshops across 36+ countries. Our catalogue covers 6 Hyundai models across 6 catalogue variants, organised by assembly and featuring original Hyundai part numbers for accurate identification.</p>
+              <p className="mt-6 text-base leading-8 text-slate-600">Bajrang Auto Parts is a trusted supplier and exporter of genuine OEM Hyundai motorcycle and scooter spare parts from India, serving importers, distributors and workshops across 36+ countries. Our catalogue covers 6 Hyundai models across 6 catalogue variants, organised by assembly and featuring original Hyundai part numbers for accurate identification.</p>
 
               <p className="mt-4 max-w-3xl text-base leading-8 text-slate-600">Search parts by model, variant code or part number and submit your enquiry to request a competitive quote. Every order is carefully inspected for OEM specifications, securely packed for international delivery and dispatched from major Indian ports with complete export and customs documentation.
               </p>

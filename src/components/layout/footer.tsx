@@ -60,7 +60,7 @@ export function Footer() {
         <source src="/img/video/bg-1.mp4" type="video/mp4" />
       </video>
 
-      <section className="bg-[#171717] relative" aria-label="Why customers trust Bajrang Auto Part">
+      <section className="bg-[#171717] relative" aria-label="Why customers trust Bajrang Auto Parts">
         <div className="container grid sm:grid-cols-3 gap-8">
           {trustPoints.map((point) => (
             <div
@@ -93,7 +93,7 @@ export function Footer() {
             <BrandLogo inverse />
           </Link>
           <p className="mt-4 max-w-sm text-base text-white/90">
-            Bajrang Auto Part supplies genuine and aftermarket automotive parts from India to wholesalers and distributors in over 50 countries.
+            Bajrang Auto Parts supplies genuine and aftermarket automotive parts from India to wholesalers and distributors in over 50 countries.
           </p>
           <div className="mt-5 flex gap-5 text-base sm:text-lg">
             <MapPin aria-hidden="true" className="mt-1 size-6 shrink-0" />

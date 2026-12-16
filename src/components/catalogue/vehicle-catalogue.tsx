@@ -78,7 +78,7 @@ export function VehicleCatalogue({
                 Explore a wide range of genuine OEM Hyundai Aura spare parts, including essential components and replacement parts for different vehicle assemblies. Browse parts by category, assembly name or original Hyundai part number to find the right fit for your vehicle.
               </p>
 
-              <p>Select an assembly to view available Hyundai Aura parts, check part details and identify compatible components. Bajrang Auto Part helps importers, distributors and automotive businesses source quality genuine spare parts with reliable export support.</p>
+              <p>Select an assembly to view available Hyundai Aura parts, check part details and identify compatible components. Bajrang Auto Parts helps importers, distributors and automotive businesses source quality genuine spare parts with reliable export support.</p>
 
             </div>
 
