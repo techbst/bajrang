@@ -12,7 +12,7 @@ export function HomepageContentProvider({
     const backend =
       process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3000";
     fetch(`${backend.replace(/\/$/, "")}/api/v1/homepage`, {
-      cache: "no-store"
+      cache: "force-cache"
     })
       .then((response) => response.json())
       .then((result) => {

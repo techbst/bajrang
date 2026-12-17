@@ -115,18 +115,18 @@ export function VehicleCatalogue({
               </button>
             ))}
           </nav>
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4">
             {filtered.map((part) => {
               const image = part.media[0]?.url;
               return (
                 <article
                   key={part.id}
-                  className="flex min-h-[360px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+                  className="flex min-h-[360px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white"
                 >
                   <Link
                     href={`/brands/${brandSlug}/vehicles/${vehicleSlug}/parts/${encodeURIComponent(part.id)}`}
                   >
-                    <div className="relative flex h-48 items-center justify-center bg-slate-50 p-6">
+                    <div className="relative flex h-58 items-center justify-center bg-white p-6">
                       {image ? (
                         <img
                           src={getImageUrl(image)}
@@ -138,20 +138,26 @@ export function VehicleCatalogue({
                       )}
                     </div>
                     <div className="p-5">
-                      <p className="text-primary text-xs font-semibold">
-                        Part no. {part.partNo ?? part.oemNo ?? "On request"}
-                      </p>
-                      <h3 className="mt-2 text-lg font-bold text-slate-900">
-                        {part.partName}
+                      <h3 className="text-primary text-lg font-semibold">
+                        {part.partNo ?? part.oemNo ?? "On request"}
                       </h3>
-                      <p className="mt-2 text-sm text-slate-500">
+                      <div className="mt-2 text-sm font-regular text-slate-900 leading-6">
+                        {part.partName}
+                      </div>
+                      {/* <p className="mt-2 text-sm text-slate-500">
                         {part.partDescription ??
                           part.partSubcategory ??
                           "Genuine approved spare part for your vehicle."}
-                      </p>
+                      </p> */}
                     </div>
                   </Link>
-                  <div className="mt-auto p-5 pt-0">
+                  <div className="mt-auto p-5 pt-0 flex gap-2">
+                    <Link
+                      href={`/brands/${brandSlug}/vehicles/${vehicleSlug}/parts/${encodeURIComponent(part.id)}`}
+                      className="bg-white border border-primary inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg text-sm font-bold text-primary hover:bg-black hover:border-black hover:text-white"
+                    >
+                        View Details
+                    </Link>
                     <button
                       type="button"
                       onClick={() => addPart(part)}

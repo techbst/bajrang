@@ -26,7 +26,8 @@ export default async function VehiclePartPage({
       (item.variant && slugify(item.variant) === vehicle)
   );
   if (!model) notFound();
-  const part = (await getCatalogueParts(model.id)).find(
+  const parts = await getCatalogueParts(model.id);
+  const part = parts.find(
     (item) => item.id === decodeURIComponent(partId)
   );
   if (!part) notFound();
@@ -37,6 +38,7 @@ export default async function VehiclePartPage({
       vehicle={model.variant || model.name}
       vehicleSlug={vehicle}
       part={part}
+      relatedParts={parts.filter((item) => item.id !== part.id)}
     />
   );
 }

@@ -202,3 +202,15 @@ body {
   transform: none;
   translate: none;
 }
+.product_desc h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--accent-foreground);
+}
+.product_desc p {
+  font-size: 0.95rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+  color: var(--accent-foreground)/70;
+}
