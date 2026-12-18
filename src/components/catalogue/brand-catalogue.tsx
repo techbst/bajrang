@@ -15,7 +15,6 @@ import {
   Truck,
 } from "lucide-react";
 
-import { PartsFinder } from "@/components/catalogue/parts-finder";
 import { PartsSearchHero } from "./parts-search-hero";
 import HeroSection from "./hero-section-bottom";
 import { getImageUrl } from "@/lib/image-url";

@@ -5,7 +5,7 @@ import { Search } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/common/container";
 import { CountUp } from "@/components/common/count-up";
-import { PartsFinder } from "@/components/catalogue/parts-finder";
+import { SearchModule } from "@/components/catalogue/search-module";
 import { HeroBackground } from "@/components/home/hero-background";
 import { QuoteUpload } from "@/components/home/quote-upload";
 import { buttonVariants } from "@/components/ui/button";
@@ -188,7 +188,7 @@ export function Hero() {
       <div className="relative -mt-6 py-5 backdrop-blur-[6px] lg:mt-0 border border-t-1 border-white/10">
         <Container className="grid gap-3 xl:grid-cols-[11rem_minmax(0,1fr)] xl:items-center xl:gap-6">
           <h2 className="text-xl font-semibold">Find automotive parts</h2>
-          <PartsFinder
+          <SearchModule
             inputId="home-part-number"
             glass
             className="border-0 p-0 shadow-none sm:p-0"

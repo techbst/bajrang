@@ -1,10 +1,10 @@
 
 "use client";
 
-import { PartsFinder } from "@/components/catalogue/parts-finder";
+import { SearchModule } from "@/components/catalogue/search-module";
 import { Container } from "@/components/common/container";
 
-export function PartsSearchHero() {
+export function PartsSearchHero({ showSearch = true }: { showSearch?: boolean }) {
   return (
     <section className="relative isolate mt-[calc(-1*var(--store-header-height))]  bg-[#071f3d] pb-0 pt-(--store-header-height) text-white z-1">
 
@@ -36,13 +36,18 @@ export function PartsSearchHero() {
             <div className="mt-1 max-w-2xl text-xl leading-[1.18] font-extrabold tracking-tight text-white sm:text-4xl">Quickly search and explore our wide range of spare parts.</div>
           </div>
 
-          {/* Search Form */}
-          <div className="relative z-10 mt-8 mb-[-56px] w-full">
-            <PartsFinder />
-          </div>
-
         </div>
       </Container>
+
+    {showSearch ? <>
+    {/* Search Form */}
+          <div className="relative z-10 mt-8 w-full bg-white">
+            <div className="container">
+            <SearchModule />
+            </div>
+          </div>
+    </> : null}
+
     </section>
   );
 }

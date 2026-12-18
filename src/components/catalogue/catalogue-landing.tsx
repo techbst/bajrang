@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { brandGroups } from "@/components/navigation/navigation-data";
-import { PartsFinder } from "@/components/catalogue/parts-finder";
 import { CompanyCta } from "@/components/company/company-cta";
 import { SectionEyebrow } from "@/components/common/section-eyebrow";
 import { buttonVariants } from "@/components/ui/button";
@@ -236,7 +235,7 @@ export function CatalogueLanding({
               send it to our team.
             </p>
           </div>
-          <PartsFinder className="mt-5 border-0 p-0 shadow-none sm:p-0" />
+          <SearchModule className="mt-5 border-0 p-0 shadow-none sm:p-0" />
         </section>
 
         <section className="mt-10" aria-labelledby="browse-brand-title">

@@ -10,8 +10,11 @@ export const productQuerySchema = z.object({
 
 export type ProductQuery = z.infer<typeof productQuerySchema>;
 
-export async function getProducts(query: Partial<ProductQuery> = {}) {
-  return apiClient.get<Product[]>("/products", { query });
+export async function getProducts(
+  query: Partial<ProductQuery> = {},
+  options: { signal?: AbortSignal } = {}
+) {
+  return apiClient.get<Product[]>("/products", { query, signal: options.signal });
 }
 
 export async function getProduct(slug: string) {
