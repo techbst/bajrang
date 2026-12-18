@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
       }
     ]
   },
+  async redirects() {
+    return [
+      {
+        source: "/about/recognitions",
+        destination: "/recognitions",
+        statusCode: 301
+      }
+    ];
+  },
   async headers() {
     return [
       {

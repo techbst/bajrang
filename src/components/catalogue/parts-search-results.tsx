@@ -13,6 +13,7 @@ import { queryKeys } from "@/lib/api/query-keys";
 import { getImageUrl } from "@/lib/image-url";
 import type { Product } from "@/types/ecommerce";
 import type { Category } from "@/types/ecommerce";
+import { SearchModule } from "./search-module";
 
 type SearchBrand = { name: string; slug: string };
 
@@ -218,8 +219,10 @@ export function PartsSearchResults({
 
   return (
     <main className="min-h-[65vh]">
-      <PartsSearchHero showSearch={false} />
-      <div className="container-narrow container pt-28">
+      <PartsSearchHero showSearch={true} />
+      
+      
+      <div className="container-narrow container pt-20">
         <header className="text-center">
           <p className="text-primary text-xs font-bold tracking-[0.2em] uppercase">Parts catalogue</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Search Car, Bike, Tractor &amp; HCV Parts</h1>

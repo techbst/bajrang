@@ -10,7 +10,7 @@ import { ShieldCheck, Globe2, Handshake } from "lucide-react";
 const quickLinks = [
   { label: "About Us", href: "/about" },
   { label: "Who We Are", href: "/about/who-we-are" },
-  { label: "Our Recognitions", href: "/about/recognitions" },
+  { label: "Our Recognitions", href: "/recognitions" },
   { label: "Our Operations", href: "/about/hard-workship" },
   { label: "Contact Us", href: "/contact" },
   { label: "Car Spare Parts", href: "/catalogue?category=car" },

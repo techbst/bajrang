@@ -34,7 +34,7 @@ export function AboutOverviewPage() {
       title: "Recognitions",
       description:
         "Explore our certifications, memberships, and industry credentials.",
-      href: "/about/recognitions",
+      href: "/recognitions",
       label: "View credentials"
     },
     {

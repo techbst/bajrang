@@ -21,7 +21,7 @@ export type BrandItem = {
 
 export const aboutLinks = [
   { label: "Who We Are", href: "/about/who-we-are" },
-  { label: "Our Recognitions", href: "/about/recognitions" },
+  { label: "Our Recognitions", href: "/recognitions" },
   { label: "Our Operations", href: "/about/hard-workship" }
 ];
 
