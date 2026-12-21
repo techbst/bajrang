@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { BadgeCheck, Mail, MapPin, Phone } from "lucide-react";
@@ -6,6 +8,7 @@ import { BrandLogo } from "@/components/common/brand-logo";
 import { siteConfig } from "@/config/site";
 import { SocialIcons } from "@/components/common/socialmedia";
 import { CountryMarquee } from "@/components/home/country-marquee";
+import { useHomepageContent } from "@/components/home/homepage-content";
 import { ShieldCheck, Globe2, Handshake } from "lucide-react";
 const quickLinks = [
   { label: "About Us", href: "/about" },
@@ -45,6 +48,10 @@ const trustPoints = [
 ];
 
 export function Footer() {
+  const editable = useHomepageContent("footer", null) as any;
+  const links = editable?.quickLinks ?? quickLinks;
+  const policies = editable?.policyLinks ?? policyLinks;
+  const trusts = editable?.trustPoints ?? trustPoints;
   return (
     <footer className="bg-linear-to-b from-[#0066A8] to-[#004877] text-white relative overflow-hidden">
 
@@ -60,13 +67,13 @@ export function Footer() {
 
       <section className="bg-[#171717] relative" aria-label="Why customers trust Bajrang Auto Parts">
         <div className="container grid sm:grid-cols-3 gap-8">
-          {trustPoints.map((point) => (
+          {trusts.map((point: any, index: number) => (
             <div
-              key={point.title}
+              key={point.title ?? index}
               className="flex gap-4 py-8 lg:gap-5 last:border-r-0 border-r border-white/10"
             >
               <div className="bg-primary rounded-lg flex items-center justify-center min-w-[72px]">
-                <point.icon
+                <ShieldCheck
                   className="size-9 text-white"
                   strokeWidth={1.8}
                   aria-hidden="true"
@@ -88,14 +95,14 @@ export function Footer() {
       <Container className=" relative grid items-start gap-x-8 gap-y-9 py-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1.2fr)_minmax(0,0.85fr)_minmax(0,0.85fr)] lg:gap-x-10 lg:py-14">
         <div className="min-w-0">
           <Link href="/" aria-label={`${siteConfig.name} home`} className="inline-block max-w-full">
-            <BrandLogo inverse />
+            {editable?.footerLogo ? <Image src={editable.footerLogo} alt={siteConfig.name} width={560} height={160} className="h-auto w-[280px] max-w-full sm:w-[340px]" /> : <BrandLogo inverse />}
           </Link>
           <p className="mt-4 max-w-sm text-base text-white/90">
-            Bajrang Auto Parts supplies genuine and aftermarket automotive parts from India to wholesalers and distributors in over 50 countries.
+            {editable?.description ?? "Bajrang Auto Parts supplies genuine and aftermarket automotive parts from India to wholesalers and distributors in over 50 countries."}
           </p>
           <div className="mt-5 flex gap-5 text-base sm:text-lg">
             <MapPin aria-hidden="true" className="mt-1 size-6 shrink-0" />
-            <p>Khasra No. 579, 585, 588, 595, 600, 607, Near DJB Office, Kadipur Village, Delhi-110036, India</p>
+            <p>{editable?.address ?? "Khasra No. 579, 585, 588, 595, 600, 607, Near DJB Office, Kadipur Village, Delhi-110036, India"}</p>
           </div>
           <SocialIcons
             wrapperClassName="mt-5 flex-wrap gap-2"
@@ -105,35 +112,35 @@ export function Footer() {
         </div>
 
         <div className="min-w-0">
-          <h3 className="!text-xl font-bold ">Need Help? Contact Us</h3>
+          <h3 className="!text-xl font-bold ">{editable?.contactHeading ?? "Need Help? Contact Us"}</h3>
           <div className="mt-5 space-y-5 text-base">
             <div className="flex gap-4">
               <Phone aria-hidden="true" className="mt-1 size-6 shrink-0" />
-              <p className="font-light">Call Us Between 10 AM - 7 PM<br /><a className="mt-2 inline-block !text-xl font-bold " href="tel:+919718346347">+91-9718346347</a></p>
+              <p className="font-light">{editable?.contactHours ?? "Call Us Between 10 AM - 7 PM"}<br /><a className="mt-2 inline-block !text-xl font-bold " href={`tel:${editable?.phone ?? "+919718346347"}`}>{editable?.phone ?? "+91-9718346347"}</a></p>
             </div>
             <a href="https://wa.me/919810772076" className="group flex w-fit items-start gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
               <Image src="/img/whatsapp.svg" alt="" width={36} height={36} className="size-9 shrink-0" />
               <span>
                 <span className="block font-bold group-hover:underline">Chat with us on WhatsApp</span>
-                <span className="mt-1 block font-light">9810772076</span>
+                <span className="mt-1 block font-light">{editable?.whatsapp ?? "9810772076"}</span>
               </span>
             </a>
             <div className="flex gap-4">
               <Mail aria-hidden="true" className="mt-1 size-6 shrink-0" />
-              <p className="font-light"><span className="font-bold">Email</span><br /><a className="mt-1 inline-block break-all" href="mailto:exports@bajrangautoparts.in">exports@bajrangautoparts.in</a></p>
+            <p className="font-light"><span className="font-bold">Email</span><br /><a className="mt-1 inline-block break-all" href={`mailto:${editable?.email ?? "exports@bajrangautoparts.in"}`}>{editable?.email ?? "exports@bajrangautoparts.in"}</a></p>
             </div>
           </div>
         </div>
 
-        <FooterLinks title="Quick Links" links={quickLinks} />
-        <FooterLinks title="Policy" links={policyLinks} />
+        <FooterLinks title="Quick Links" links={links} />
+        <FooterLinks title="Policy" links={policies} />
       </Container>
 
       <CountryMarquee  variant="footer" />
 
       <div className="pb-5  relative">
         <div className="border-t border-white/20 pt-5 text-center text-md ">
-          &copy; Copyright {new Date().getFullYear()} | All Rights Reserved | Bajrang Auto Parts Pvt. Ltd.
+          &copy; {(editable?.copyright ?? "Copyright {year} | All Rights Reserved | Bajrang Auto Parts Pvt. Ltd.").replace("{year}", String(new Date().getFullYear()))}
         </div>
       </div>
     </footer>
