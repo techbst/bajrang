@@ -14,7 +14,7 @@ type TrustedSupplierProps = {
 
 export function TrustedSupplier({ data = trustedSupplierData }: TrustedSupplierProps) {
   const editable = useHomepageContent("trustedSupplier", null) as any;
-  const content = editable
+  const content: TrustedSupplierData & { eyebrow: string } = editable
     ? {
         ...data,
         eyebrow: editable.eyebrow ?? "GLOBAL AUTOMOTIVE PARTNER",
@@ -23,7 +23,7 @@ export function TrustedSupplier({ data = trustedSupplierData }: TrustedSupplierP
         ctaLabel: editable.buttonText ?? data.ctaLabel,
         ctaHref: editable.buttonHref ?? data.ctaHref,
       }
-    : data;
+    : { ...data, eyebrow: "GLOBAL AUTOMOTIVE PARTNER" };
 
   return (
     <section
