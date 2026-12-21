@@ -39,7 +39,7 @@ export function ContactCta() {
             variant="light"
             className="max-w-full gap-3 px-4 sm:gap-4 sm:px-4  z-1"
           >
-            <Link href="/contact">
+            <Link href={editable?.buttonHref ?? "/contact"}>
               {editable?.buttonText ?? "Send Requirement"}
               <ArrowRight
                 aria-hidden="true"
@@ -56,7 +56,7 @@ export function ContactCta() {
               {editable?.phone ?? "+91 971-8346-347"}
             </span>
             <span className="mt-2 block text-[12px] text-white/90 sm:text-sm">
-              Call us between 10 AM – 7 PM GMT (+05:30)
+              {editable?.phoneLine ?? "Call us between 10 AM – 7 PM GMT (+05:30)"}
             </span>
           </a>
         </div>

@@ -32,8 +32,8 @@ export function Certifications() {
                   <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span>ACHIEVEMENTS
                   <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#0760bc]"></span></p>
               </div>
-                <h2 className="text-3xl font-bold text-foreground uppercase sm:text-4xl">Recognized for Excellence. Trusted for Quality.</h2>
-                <p className="mx-auto mt-4 mb-10 max-w-3xl text-base text-muted-foreground sm:text-lg ">Recognized for our commitment to quality, excellence, and trusted business practices.</p>
+                <h2 id="certifications-title" className="text-3xl font-bold text-foreground uppercase sm:text-4xl">{heading}</h2>
+                <p className="mx-auto mt-4 mb-10 max-w-3xl text-base text-muted-foreground sm:text-lg ">{editable?.subheading ?? "Recognized for our commitment to quality, excellence, and trusted business practices."}</p>
               </div>
         </div>
         <div className="country-marquee-track flex w-max">

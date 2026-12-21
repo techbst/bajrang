@@ -25,7 +25,7 @@ export function About() {
     ...aboutData,
     eyebrow: editable.eyebrow ?? aboutData.eyebrow,
     title: editable.heading ?? aboutData.title,
-    subtitle: editable.subheading ?? aboutData.title,
+    subtitle: editable.subheading ?? "",
     description: editable.text ?? aboutData.description,
     buttonText: editable.buttonText ?? "Read More",
     highlights: editable.highlights ?? aboutData.highlights,

@@ -31,6 +31,7 @@ const partnerLogos = [
 
 export function Operations() {
   const editable = useHomepageContent("operations", null) as any;
+  const stepItems = editable?.steps ?? steps;
   const sectionRef = useRef<HTMLElement>(null);
   const [activeStep, setActiveStep] = useState(-1);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -52,7 +53,7 @@ export function Operations() {
 
         const progress = Math.max(0, Math.min(1, (window.innerHeight - bounds.top) / (bounds.height * 0.9)));
         setScrollProgress(progress);
-        setActiveStep(Math.min(steps.length - 1, Math.floor(progress * steps.length)));
+        setActiveStep(Math.min(stepItems.length - 1, Math.floor(progress * stepItems.length)));
       });
     };
 
@@ -64,7 +65,7 @@ export function Operations() {
       window.removeEventListener("scroll", updateActiveStep);
       window.removeEventListener("resize", updateActiveStep);
     };
-  }, []);
+  }, [stepItems.length]);
 
   return (
     <section ref={sectionRef} className="bg-primary/5 py-20" aria-labelledby="operations-title">
@@ -90,7 +91,7 @@ export function Operations() {
             className="absolute left-[8.333%] top-1/2 h-1 -translate-y-1/2 rounded-full bg-primary transition-[width] duration-500 ease-out"
             style={{ width: `${scrollProgress * 83.334}%` }}
           />
-          {steps.map(({ title }, index) => (
+          {stepItems.map(({ title }: { title: string }, index: number) => (
             <div key={title} className="relative flex justify-center">
               <span
                 className={`relative z-10 grid size-8 place-items-center rounded-full border-2 border-white text-[11px] font-bold transition-all duration-300 sm:size-9 sm:text-xs ${index <= activeStep ? "scale-105 bg-primary text-white shadow-[0_0_0_1px_#0760bc,0_4px_12px_rgba(7,96,188,0.25)]" : "bg-white text-[#7d8da3] shadow-[0_0_0_1px_#cbd8e6]"}`}
@@ -103,7 +104,10 @@ export function Operations() {
         </div>
 
         <ol className="mt-0 grid gap-x-4 gap-y-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 xl:gap-x-0">
-          {steps.map(({ title, description, icon: Icon }, index) => (
+          {stepItems.map(({ title, description }: { title: string; description: string }, index: number) => {
+            const icons = [ClipboardList, FileText, BadgeCheck, SearchCheck, PackageCheck, Truck];
+            const Icon = icons[index % icons.length];
+            return (
             <li
               key={title}
               aria-current={index === activeStep ? "step" : undefined}
@@ -125,7 +129,8 @@ export function Operations() {
                 <p className="mt-2 !text-md text-muted-foreground">{description}</p>
               </div>
             </li>
-          ))}
+            );
+          })}
         </ol>
           <ContactCta />
         {/* <div className="relative mt-12 flex min-w-0 flex-col items-center gap-5 overflow-hidden rounded-lg bg-white px-4 py-6 sm:mt-16 sm:gap-6 sm:px-9 lg:flex-row lg:gap-8">

@@ -29,6 +29,7 @@ const reasons = [
 
 export function WhyChoose() {
   const editable = useHomepageContent("whyChoose", null) as any;
+  const contentReasons = editable?.reasons ?? reasons;
   return (
     <section className="bg-white py-20" aria-labelledby="why-choose-title">
       <div className="container grid items-stretch gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12">
@@ -56,7 +57,10 @@ export function WhyChoose() {
             />
           </div>
           <ul className="mt-6 grid list-none gap-3 sm:grid-cols-2 sm:gap-4">
-            {reasons.map(({ title, description, icon: Icon }) => (
+            {contentReasons.map(({ title, description }: { title: string; description: string }, index: number) => {
+              const icons = [BadgeCheck, Tags, Handshake, Globe2];
+              const Icon = icons[index % icons.length];
+              return (
               <li
                 key={title}
                 className="h-full rounded-xl border border-border bg-white p-5"
@@ -71,7 +75,8 @@ export function WhyChoose() {
                   {description}
                 </p>
               </li>
-            ))}
+              );
+            })}
           </ul>
         </div>
       </div>
