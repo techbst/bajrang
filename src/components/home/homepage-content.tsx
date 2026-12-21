@@ -12,11 +12,13 @@ export function HomepageContentProvider({
     const backend =
       process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3000";
     fetch(`${backend.replace(/\/$/, "")}/api/v1/homepage`, {
-      cache: "force-cache"
+      cache: "no-store"
     })
       .then((response) => response.json())
       .then((result) => {
-        if (result?.data?.content) setContent(result.data.content);
+        if (result?.data?.content) {
+          setContent(result.data.content);
+        }
         else
           console.error("Homepage content was not returned by the API", result);
       })

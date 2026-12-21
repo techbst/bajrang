@@ -17,6 +17,7 @@ export function TrustedSupplier({ data = trustedSupplierData }: TrustedSupplierP
   const content = editable
     ? {
         ...data,
+        eyebrow: editable.eyebrow ?? "GLOBAL AUTOMOTIVE PARTNER",
         title: editable.heading ?? data.title,
         description: editable.text ?? data.description,
         ctaLabel: editable.buttonText ?? data.ctaLabel,
@@ -44,7 +45,7 @@ export function TrustedSupplier({ data = trustedSupplierData }: TrustedSupplierP
           <header className="max-w-2xl">
             <p className="mb-5 flex items-center gap-3 text-xs font-bold text-white uppercase">
               <span aria-hidden="true" className="h-px w-8 bg-[#fff]" />
-              GLOBAL AUTOMOTIVE PARTNER
+              {content.eyebrow}
             </p>
             <h2
               id="trusted-supplier-title"
@@ -56,7 +57,7 @@ export function TrustedSupplier({ data = trustedSupplierData }: TrustedSupplierP
               {content.description}
             </p>
             <Link
-              href="/contact"
+              href={content.ctaHref}
               className="group mt-8 inline-flex h-12 items-center gap-3 rounded-lg bg-[#fff] px-5 text-sm font-semibold text-primary shadow-[0_8px_20px_rgba(7,96,188,0.16)] transition-[transform,box-shadow,background-color] duration-300 hover:-translate-y-0.5 hover:bg-[#000] hover:text-white hover:shadow-[0_12px_26px_rgba(7,96,188,0.23)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#000] focus-visible:ring-offset-2"
             >
               {content.ctaLabel}

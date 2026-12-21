@@ -28,10 +28,18 @@ export function About() {
     subtitle: editable.subheading ?? aboutData.title,
     description: editable.text ?? aboutData.description,
     buttonText: editable.buttonText ?? "Read More",
+    highlights: editable.highlights ?? aboutData.highlights,
+    commitment: {
+      ...aboutData.commitment,
+      ...(editable.commitment ?? {}),
+      items: editable.commitment?.items ?? aboutData.commitment.items,
+    },
     visual: {
       ...aboutData.visual,
       image: editable.image ?? aboutData.visual.image,
+      overline: editable.imageOverline ?? aboutData.visual.overline,
       title: editable.imageTitle ?? aboutData.visual.title,
+      detail: editable.imageDetail ?? aboutData.visual.detail,
     },
   } : { ...aboutData, subtitle: "" };
   return (
@@ -67,7 +75,7 @@ export function About() {
         <AboutImage data={data} />
           </ScrollReveal>
           <ScrollReveal delay={0.18} className="grid min-w-0">
-            <CommitmentCard />
+            <CommitmentCard data={data} />
           </ScrollReveal>
         </div>
       </div>
@@ -85,7 +93,7 @@ function AboutIntroCard({ data }: { data: typeof aboutData & { buttonText?: stri
         {data.description}
       </p>
       <ul className="my-6 flex flex-wrap gap-2">
-        {aboutData.highlights.map(({ icon, value }) => {
+        {data.highlights.map(({ icon, value }) => {
           const Icon = highlightIcons[icon];
 
           return (
@@ -131,17 +139,22 @@ function AboutImage({ data }: { data: typeof aboutData }) {
         <p className="mt-2 text-xl font-semibold sm:text-2xl">
           {data.visual.title}
         </p>
+        {data.visual.detail && (
+          <p className="mt-2 text-sm text-white/75">
+            {data.visual.detail}
+          </p>
+        )}
       </div>
     </div>
   );
 }
 
-function CommitmentCard() {
+function CommitmentCard({ data }: { data: typeof aboutData }) {
   return (
     <article className="min-w-0 rounded-[20px] bg-white p-7 xl:p-9">
-      <SectionEyebrow>{aboutData.commitment.title}</SectionEyebrow>
+      <SectionEyebrow>{data.commitment.title}</SectionEyebrow>
       <ul className="mt-6 divide-y divide-slate-200">
-        {aboutData.commitment.items.map((item) => (
+        {data.commitment.items.map((item) => (
           <li
             key={item.number}
             className="group grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-3 py-4 first:pt-0 last:pb-0 sm:gap-4 sm:py-5"

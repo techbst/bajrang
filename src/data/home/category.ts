@@ -6,42 +6,42 @@ export const categoryData = {
   cards: [
     {
       title: "Body",
-      icon: "body",
+      image: "/img/home/categories/body.webp",
       href: "#",
     },
     {
       title: "Engine",
-      icon: "engine",
+      image: "/img/home/categories/engine.webp",
       href: "#",
     },
     {
       title: "Suspension",
-      icon: "suspension",
+      image: "/img/home/categories/suspension.webp",
       href: "#",
     },
     {
       title: "Braking",
-      icon: "braking",
+      image: "/img/home/categories/breaking.webp",
       href: "#",
     },
     {
       title: "Electrical Components",
-      icon: "electrical",
+      image: "/img/home/categories/electric.webp",
       href: "#",
     },
     {
       title: "Cooling Systems",
-      icon: "cooling",
+      image: "/img/home/categories/cooling.webp",
       href: "#",
     },
     {
       title: "Transmission",
-      icon: "transmission",
+      image: "/img/home/categories/transmission.webp",
       href: "#",
     },
     {
       title: "Accessories",
-      icon: "accessories",
+      image: "/img/home/categories/accessories.webp",
       href: "#",
     },
   ],
