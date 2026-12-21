@@ -16,10 +16,12 @@ const slugify = (value: string) =>
 
 export default async function VehiclePage({
   params
+  ,searchParams
 }: {
   params: Promise<{ slug: string; vehicle: string }>;
+  searchParams: Promise<{ category?: string }>;
 }) {
-  const { slug, vehicle: vehicleSlug } = await params;
+  const [{ slug, vehicle: vehicleSlug }, { category: selectedCategory }] = await Promise.all([params, searchParams]);
   const apiBrand = (await getCatalogueBrands("all")).find(
     (item) => slugify(item.name) === slug
   );
@@ -63,6 +65,7 @@ export default async function VehiclePage({
       vehicleSlug={vehicleSlug}
       parts={parts}
       categories={categories}
+      initialCategory={selectedCategory}
     />
   );
 }

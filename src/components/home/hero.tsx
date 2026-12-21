@@ -126,7 +126,7 @@ export function Hero() {
             <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap">
               <QuoteUpload buttonText={editable?.primaryButtonText} />
               <a
-                href="#home-part-number"
+                href="/search"
                 className={buttonVariants({
                   variant: "light",
                   className: "px-3 text-center sm:px-5"

@@ -24,26 +24,12 @@ export function AboutOverviewPage() {
   const about = companyPages.about;
   const destinations = [
     {
-      title: "Who we are",
-      description:
-        "Learn about our journey, product range, and B2B export focus.",
-      href: "/about/who-we-are",
-      label: "Our company"
-    },
-    {
       title: "Recognitions",
       description:
         "Explore our certifications, memberships, and industry credentials.",
       href: "/recognitions",
       label: "View credentials"
     },
-    {
-      title: "Our operations",
-      description:
-        "See how we coordinate sourcing, checks, packing, and dispatch.",
-      href: "/about/hard-workship",
-      label: "How we work"
-    }
   ];
   return (
     <main className="bg-[#f6f9fc] pb-16 sm:pb-20">

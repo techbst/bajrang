@@ -1,17 +1,11 @@
 import Image from "next/image";
 import {
-  Award,
   ArrowRight,
   BadgeCheck,
-  Building2,
   Globe2,
   Handshake,
   HeartHandshake,
-  Landmark,
-  Newspaper,
   Scale,
-  ShieldCheck,
-  Sparkles
 } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { SectionEyebrow } from "@/components/common/section-eyebrow";
@@ -24,7 +18,7 @@ const achievements = [
     category: "Government Recognition",
     description:
       "Authorised Economic Operator (AEO) is a programme under the aegis of the World Customs Organization (WCO) SAFE Framework of Standards to secure and facilitate global trade. We are proud to announce that we are an AEO T-1 accredited entity by Indian Customs, giving us major benefits in customs clearance of our factory-stuffed containers and more.",
-    logo: "/img/home/cert-4.webp",
+    logo: "/img/recognitions/aeo.webp",
     logoAlt: "AEO, Indian Customs",
     icon: Globe2
   },
@@ -33,59 +27,61 @@ const achievements = [
     category: "Government Recognition",
     description:
       "Star Export House status is awarded to exporters who excel in international trade and successfully achieve the prescribed minimum export performance over a qualifying period. Receiving Star Export House accreditation from the Government of India in 2018 was a significant milestone in our journey.",
-    icon: Award
+    logo: "/img/recognitions/DGFT.webp",
+    logoAlt: "AEO, Indian Customs",
   },
   {
     title: "ISO 9001:2015 Certified",
     category: "Quality Certification",
     description:
       "In a global marketplace, checks and balances are essential. Quality certification helps buyers identify suppliers committed to quality management standards. We are an ISO 9001:2015 certified company by International Accreditation Service (IAS).",
-    icon: ShieldCheck
+    logo: "/img/recognitions/iso.webp",
+    logoAlt: "AEO, Indian Customs",
   },
   {
     title: "FIEO Associate Member",
     category: "Industry Membership",
     description:
       "The Federation of Indian Export Organisations (FIEO) is the apex trade promotion organisation set up by the Ministry of Commerce, Government of India. We are proud to be an Associate Member of FIEO.",
-    logo: "/img/home/cert-5.webp",
+    logo: "/img/recognitions/fieo.webp",
     logoAlt: "Federation of Indian Export Organisations",
-    icon: Building2
+    
   },
   {
     title: "MSME Registered Member",
     category: "Government Registration",
     description:
       "The Ministry of Micro, Small and Medium Enterprises (MSME) is a Government of India body supporting the growth and development of micro, small, and medium enterprises. We are registered as a member of MSME.",
-    logo: "/img/home/cert-6.webp",
+    logo: "/img/recognitions/msme.webp",
     logoAlt: "Ministry of Micro, Small and Medium Enterprises",
-    icon: Landmark
+
   },
   {
     title: "Indian Industries Association (IIA)",
     category: "Industry Membership",
     description:
       "Indian Industries Association (IIA) is a representative body of MSMEs and a reputed chamber of commerce that supports businesses, including exporters, with various industry-related services. We are proud members of the Indian Industries Association.",
-    logo: "/img/home/cert-7.webp",
+    logo: "/img/recognitions/iia.webp",
     logoAlt: "Indian Industries Association",
-    icon: Handshake
+
   },
   {
     title: "Registered Intellectual Property",
     category: "Intellectual Property",
     description:
       "Our company has registered the Intellectual Property (IP) of its logo to establish a distinctive brand identity and protect our name from unauthorised use and misuse.",
-    logo: "/img/home/cert-2.webp",
+    logo: "/img/recognitions/affe.webp",
     logoAlt: "Intellectual Property India",
-    icon: Scale
+
   },
   {
     title: "Featured by INFOMEDIA 18",
     category: "Media Recognition",
     description:
       "INFOMEDIA 18 is a large media and publishing house in India with a magazine named Aftermarket. We are delighted that they selected our company to feature our journey of success and recognise our reputation for ethical business practices.",
-    logo: "/img/home/cert-8.webp",
+    logo: "/img/recognitions/infomedia.webp",
     logoAlt: "Infomedia 18",
-    icon: Newspaper
+
   }
 ];
 
@@ -128,60 +124,16 @@ export function RecognitionsPage() {
               spare parts export sector.
             </p>
             <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-black">
-              <Sparkles className="size-4 text-primary" /> Milestones built
-              through trust, professional practice, and partnership.
+              Milestones built through trust, professional practice, and partnership.
             </p>
           </AboutReveal>
 
           <AboutReveal
             delay={0.12}
-            className="relative mx-auto w-full max-w-xl"
+            className="relative mx-auto w-full"
           >
-            <div
-              className="absolute -top-5 right-4 size-32 rounded-full border border-blue-300/20 sm:right-8 sm:size-44"
-              aria-hidden="true"
-            />
-            <div className="relative grid grid-cols-2 gap-3 sm:gap-4">
-              <div className="flex min-h-32 items-center justify-center bg-white p-5 sm:min-h-40 sm:p-7">
-                <Image
-                  src="/img/home/cert-4.webp"
-                  alt="AEO, Indian Customs"
-                  width={280}
-                  height={150}
-                  className="max-h-16 w-full object-contain sm:max-h-20"
-                />
-              </div>
-              <div className="mt-8 flex min-h-32 items-center justify-center bg-white p-5 sm:mt-10 sm:min-h-40 sm:p-7">
-                <Image
-                  src="/img/home/cert-5.webp"
-                  alt="Federation of Indian Export Organisations"
-                  width={280}
-                  height={150}
-                  className="max-h-16 w-full object-contain sm:max-h-20"
-                />
-              </div>
-              <div className="-mt-8 flex min-h-32 items-center justify-center bg-white p-5 sm:-mt-10 sm:min-h-40 sm:p-7">
-                <Image
-                  src="/img/home/cert-6.webp"
-                  alt="Ministry of Micro, Small and Medium Enterprises"
-                  width={280}
-                  height={150}
-                  className="max-h-16 w-full object-contain sm:max-h-20"
-                />
-              </div>
-              <div className="flex min-h-32 items-center justify-center bg-white p-5 sm:min-h-40 sm:p-7">
-                <Image
-                  src="/img/home/cert-7.webp"
-                  alt="Indian Industries Association"
-                  width={280}
-                  height={150}
-                  className="max-h-16 w-full object-contain sm:max-h-20"
-                />
-              </div>
-            </div>
-            <p className="mt-4 text-right text-xs font-semibold tracking-[0.14em] text-blue-200 uppercase">
-              Credentials &amp; industry affiliations
-            </p>
+           <Image src="/img/recognitions/award.webp" alt="Awards" width={800} height={800} className="rounded-lg"/>
+            
           </AboutReveal>
         </Container>
       </section>
@@ -258,35 +210,27 @@ export function RecognitionsPage() {
             </p>
           </AboutReveal>
 
-          <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-12">
+          <div className="mt-9 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:mt-12 lg:grid-cols-4">
             {achievements.map((item, index) => {
               const Icon = item.icon;
-              const span =
-                index === 0
-                  ? "sm:col-span-2 lg:col-span-6"
-                  : index === 7
-                    ? "sm:col-span-2 lg:col-span-6"
-                    : "lg:col-span-3";
+              
               return (
                 <AboutReveal
                   key={item.title}
                   delay={(index % 4) * 0.055}
-                  className={span}
+                
                 >
-                  <article className="group hover:border-primary/40 flex h-full flex-col border border-slate-200 bg-white p-5 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(7,36,70,0.10)] sm:p-6">
+                  <article className="group hover:border-primary/40 flex h-full flex-col border border-slate-200 bg-white p-5 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(7,36,70,0.10)] sm:p-6 rounded-lg">
                     <div className="flex min-h-24 items-center justify-between gap-4 border-b border-slate-100 pb-4 sm:min-h-28">
-                      <span className="text-primary group-hover:bg-primary grid size-11 shrink-0 place-items-center bg-blue-50 transition-colors group-hover:text-white">
-                        <Icon className="size-5" strokeWidth={1.8} />
-                      </span>
+                     
                       {item.logo ? (
-                        <div className="flex h-16 min-w-0 flex-1 items-center justify-end sm:h-20">
+                        <div className="flex flex-1">
                           <Image
                             src={item.logo}
                             alt={item.logoAlt || ""}
                             width={260}
                             height={140}
-                            sizes="(min-width: 1024px) 18vw, 40vw"
-                            className="max-h-full max-w-[72%] object-contain"
+                            className="object-contain  max-h-[60px] !w-auto"
                           />
                         </div>
                       ) : (
@@ -300,10 +244,10 @@ export function RecognitionsPage() {
                     <p className="text-primary mt-4 text-[11px] font-bold tracking-[0.15em] uppercase">
                       {item.category}
                     </p>
-                    <h3 className="mt-2 text-lg leading-snug font-bold text-slate-950 sm:text-xl">
+                    <h3 className="mt-2 text-md leading-snug font-bold text-slate-950 sm:text-lg">
                       {item.title}
                     </h3>
-                    <p className="mt-3 flex-1 text-sm leading-6 text-slate-600">
+                    <p className="mt-3 flex-1 text-[15px] leading-6 text-slate-600">
                       {item.description}
                     </p>
                   </article>

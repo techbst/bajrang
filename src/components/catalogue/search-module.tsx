@@ -1,25 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { Check, ChevronDown, Search } from "lucide-react";
-import brandVehicles from "@/data/catalogue/brand-vehicles.json";
-import searchProducts from "@/data/catalogue/static-search-products.json";
-import { brandGroups } from "@/components/navigation/navigation-data";
+import { getClientCatalogueBrands, getClientCatalogueCategories, getClientCatalogueModels, getClientCatalogueParts } from "@/lib/api/catalogue-client";
+import { slugifyCatalogueName } from "@/lib/catalogue-slugs";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
-
-export type StaticSearchProduct = (typeof searchProducts)[number];
-
-const vehicleTypeLabels = {
-  car: "Cars",
-  motorcycle: "Motorcycles",
-  tractor: "Trucks, HCVs & tractors"
-} as const;
-
-const categories = ["Body Parts", "Engine"] as const;
-const years = Array.from({ length: 11 }, (_, index) => String(2026 - index));
 
 type SearchOption = { value: string; label: string; group?: string };
 
@@ -93,7 +82,7 @@ function SearchableSelect({
         <div className="max-h-60 overflow-y-auto p-1" role="listbox">
           {filteredOptions.length ? groups.map((group) => (
             <div key={group || "options"}>
-              {group ? <p className="px-2 py-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400">{group}</p> : null}
+              {group ? <p className="px-2 py-2 text-[11px] font-bold uppercase tracking-wide text-white bg-primary">{group}</p> : null}
               {filteredOptions.filter((option) => (option.group ?? "") === group).map((option) => (
                 <button
                   key={option.value}
@@ -136,37 +125,48 @@ export function SearchModule({
   const [year, setYear] = useState("");
   const [category, setCategory] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const brandsQuery = useQuery({ queryKey: ["catalogue", "brands"], queryFn: ({ signal }) => getClientCatalogueBrands(signal), staleTime: 300_000 });
+  const categoriesQuery = useQuery({ queryKey: ["catalogue", "categories"], queryFn: ({ signal }) => getClientCatalogueCategories(signal), staleTime: 300_000 });
+  const selectedBrand = brandsQuery.data?.find((item) => item.id === brand);
+  const modelsQuery = useQuery({ queryKey: ["catalogue", "models", brand], queryFn: ({ signal }) => getClientCatalogueModels(brand, signal), enabled: Boolean(brand), staleTime: 300_000 });
+  const selectedModel = modelsQuery.data?.find((item) => item.id === model);
+  const partsQuery = useQuery({ queryKey: ["catalogue", "parts", model], queryFn: ({ signal }) => getClientCatalogueParts(model, signal), enabled: Boolean(model), staleTime: 60_000 });
+  const parts = partsQuery.data ?? [];
+  const brandOptions = (brandsQuery.data ?? []).map((item) => ({ value: item.id, label: item.name, group: item.vehicleType === "four_w" ? "Cars" : item.vehicleType === "two_w" ? "Motorcycles" : "Trucks, HCVs & tractors" }));
+  const groupedModels = Array.from((modelsQuery.data ?? []).reduce((groups, item) => {
+    const key = item.name.trim().toLocaleLowerCase();
+    const group = groups.get(key) ?? { name: item.name, ids: [] as string[] };
+    group.ids.push(item.id);
+    groups.set(key, group);
+    return groups;
+  }, new Map<string, { name: string; ids: string[] }>()).values());
+  const modelOptions = groupedModels.map((item) => ({ value: item.ids.join(","), label: item.name }));
+  const years = Array.from(new Set(parts.map((part) => part.vehicleModelVariant).filter((value): value is string => Boolean(value)))).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
+  const categoryOptions = (categoriesQuery.data ?? []).map((item) => ({ value: item.id, label: item.name }));
+  const matchingPart = parts.find((part) => part.vehicleModelVariant === year && part.partCategoryId === category);
+  const selectedCategory = categoriesQuery.data?.find((item) => item.id === category);
 
-  const models = brandVehicles[brand as keyof typeof brandVehicles] ?? [];
-  const brandOptions = Object.entries(vehicleTypeLabels).flatMap(([group, label]) =>
-    brandGroups[group].map(({ name, slug }) => ({ value: slug, label: name, group: label }))
-  );
-  const matchingProduct = useMemo(
-    () =>
-      searchProducts.find(
-        (product) =>
-          product.brandSlug === brand &&
-          product.model === model &&
-          product.year === Number(year) &&
-          product.category === category
-      ),
-    [brand, category, model, year]
-  );
+  function openVehicleCatalogue() {
+    if (!selectedBrand || !year) return;
+    const params = new URLSearchParams();
+    if (selectedCategory) params.set("category", selectedCategory.name);
+    router.push(`/brands/${slugifyCatalogueName(selectedBrand.name)}/vehicles/${slugifyCatalogueName(year)}${params.size ? `?${params}` : ""}`);
+  }
 
   useEffect(() => {
     if (brand && model && year && category) {
-      if (matchingProduct) {
-        router.push(`/search/product/${matchingProduct.id}`);
+      if (matchingPart && selectedBrand) {
+        openVehicleCatalogue();
       } else {
         setSubmitted(true);
       }
     }
-  }, [brand, category, matchingProduct, model, router, year]);
+  }, [brand, category, matchingPart, model, router, selectedBrand, year]);
 
   function submitSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
-    if (matchingProduct) router.push(`/search/product/${matchingProduct.id}`);
+    if (matchingPart && selectedBrand) openVehicleCatalogue();
   }
 
   const labelClass = cn(
@@ -195,6 +195,7 @@ export function SearchModule({
             onChange={(value) => {
               setBrand(value);
               setModel("");
+              setYear("");
               setCategory("");
               setSubmitted(false);
             }}
@@ -204,9 +205,9 @@ export function SearchModule({
         <label className={labelClass}>
           <SearchableSelect
             value={model}
-            options={models.map((name) => ({ value: name, label: name }))}
+            options={modelOptions}
             placeholder={brand ? "Select a Model" : "Select a Brand First"}
-            disabled={!models.length}
+            disabled={!modelOptions.length}
             glass={glass}
             onChange={(value) => {
               setModel(value);
@@ -232,9 +233,9 @@ export function SearchModule({
         <label className={labelClass}>
           <SearchableSelect
             value={category}
-            options={categories.map((value) => ({ value, label: value }))}
+            options={categoryOptions}
             placeholder="Select Category"
-            disabled={!year}
+            disabled={!year || categoriesQuery.isLoading}
             glass={glass}
             onChange={(value) => {
               setCategory(value);
@@ -247,9 +248,9 @@ export function SearchModule({
           <Search aria-hidden="true" className="size-4" /> Search
         </Button>
       </div>
-      {submitted && !matchingProduct ? (
+      {submitted && !matchingPart ? (
         <p className="mt-3 text-left text-sm font-medium text-slate-600" role="status">
-          No static listing matches this vehicle, year, and category yet. Try another selection.
+        No catalogue listing matches this vehicle, year, and category yet. Try another selection.
         </p>
       ) : null}
     </form>

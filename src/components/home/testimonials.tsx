@@ -2,55 +2,15 @@
 
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Heading from "@/components/ui/heading";
 import { useHomepageContent } from "./homepage-content";
-
-const testimonials = [
-  {
-    flagCode: "us",
-    role: "Operations Manager",
-    country: "USA",
-    quote: "I believe that a satisfied customer is the best business strategy for a long relationship and successful business. You have proved it with your hard work and efforts. May God give you success by leaps and bounds.",
-    rating: 4,
-  },
-  {
-    flagCode: "eg",
-    role: "Purchase Manager",
-    country: "Egypt",
-    quote: "Your innovative ideas to handle packaging of metal body parts and bumpers are very important. They helped us make damage-free deliveries to our customers and resulted in high sales and satisfaction.",
-    rating: 4,
-  },
-  {
-    flagCode: "vn",
-    role: "Purchase Manager",
-    country: "Vietnam",
-    quote: "I am proud to say that I have been a happy Bajrang Auto Parts customer for more than 8 years. Your prompt response, export-worthy packaging, and quick delivery are valuable to our business.",
-    rating: 3,
-  },
-  {
-    flagCode: "ae",
-    role: "Automotive Parts Distributor",
-    country: "UAE",
-    quote: "Consistently reliable supplier. Genuine parts, competitive pricing, and always delivered on time. Highly recommended for bulk imports.",
-    rating: 4,
-  },
-  {
-    flagCode: "br",
-    role: "Wholesale Dealer",
-    country: "Brazil",
-    quote: "Great experience working with Bajrang Auto Parts. Communication is smooth and orders arrive exactly as promised.",
-    rating: 3,
-  },
-  {
-    flagCode: "om",
-    role: "Spare Parts Trader",
-    country: "Oman",
-    quote: "Very competitive pricing and genuine products. Their team is responsive and easy to work with.",
-    rating: 4,
-  },
-];
+import { getTestimonials } from "@/lib/api/catalogue-client";
+import { getImageUrl } from "@/lib/image-url";
 
 export function Testimonials() {
+  const testimonialsQuery = useQuery({ queryKey: ["testimonials"], queryFn: ({ signal }) => getTestimonials(signal), staleTime: 300_000 });
+  const testimonials = testimonialsQuery.data ?? [];
   const editable = useHomepageContent("testimonials", null) as any;
   const heading = editable?.heading ?? "What Our Customers Think";
   const subtitle = editable?.subheading ?? "Excellent 4.91 based on 225,181 reviews";
@@ -96,32 +56,25 @@ export function Testimonials() {
           >
             {testimonials.map((testimonial) => (
               <li
-                key={`${testimonial.country}-${testimonial.role}`}
+                  key={testimonial.id}
                 className="flex min-h-[260px] shrink-0 basis-full snap-start flex-col rounded-xl border border-border bg-white p-5 sm:basis-[calc((100%-1rem)/2)] sm:p-6 xl:basis-[calc((100%-2rem)/3)]"
               >
                 <div className="flex items-start gap-4">
-                  <img
-                    src={`https://flagcdn.com/w80/${testimonial.flagCode}.png`}
-                    alt={`${testimonial.country} flag`}
-                    width={64}
-                    height={64}
-                    className="size-12 shrink-0 rounded-full object-cover"
-                  />
+                  {testimonial.imageUrl ? <img src={getImageUrl(testimonial.imageUrl)} alt={testimonial.name} width={64} height={64} className="size-12 shrink-0 rounded-full object-cover" /> : <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-full bg-blue-50 text-sm font-bold text-primary">{testimonial.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase()}</span>}
                   <div className="min-w-0">
-                    <h3 className="text-base font-bold text-foreground uppercase sm:text-lg">
-                      {testimonial.role}
-                    </h3>
+                    <h3 className="text-base font-bold text-foreground sm:text-lg">{testimonial.name}</h3>
+                    {/* <p className="mt-1 text-sm text-muted-foreground">{testimonial.designation}</p> */}
                     <p className="mt-1 text-sm text-muted-foreground sm:text-base">{testimonial.country}</p>
                   </div>
                 </div>
 
                 <p className="mt-6 flex-1 text-base text-muted-foreground">
-                  {testimonial.quote}
+                  {testimonial.description}
                 </p>
 
-                <div className="mt-2 flex gap-1 text-2xl text-[#f59e0b]" aria-label={`${testimonial.rating} out of 5 stars`}>
+                <div className="mt-2 flex gap-1 text-2xl text-[#f59e0b]" aria-label={`${testimonial.stars} out of 5 stars`}>
                   {Array.from({ length: 5 }, (_, index) => (
-                    <Star key={index} aria-hidden="true" className={`size-5 ${index < testimonial.rating ? "fill-current" : ""}`} />
+                    <Star key={index} aria-hidden="true" className={`size-5 ${index < testimonial.stars ? "fill-current" : ""}`} />
                   ))}
                 </div>
               </li>

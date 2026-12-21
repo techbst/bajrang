@@ -29,9 +29,14 @@ export type ApiCataloguePart = {
   partDescription: string | null;
   vehicleBrand: string | null;
   vehicleModel: string | null;
+  vehicleModelVariant?: string | null;
   partCategory: string | null;
   partSubcategory: string | null;
   vehicleCompatibility?: string | null;
+  vehicleBrandId?: string | null;
+  vehicleModelId?: string | null;
+  productBrandId?: string | null;
+  partCategoryId?: string | null;
   productBrand?: string | null;
   makeType?: string | null;
   partMeasurement?: string | null;

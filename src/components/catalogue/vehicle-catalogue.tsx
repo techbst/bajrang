@@ -23,6 +23,7 @@ export function VehicleCatalogue({
   vehicleSlug,
   parts,
   categories
+  ,initialCategory
 }: {
   brand: string;
   brandSlug: string;
@@ -30,8 +31,9 @@ export function VehicleCatalogue({
   vehicleSlug: string;
   parts: Part[];
   categories: string[];
+  initialCategory?: string;
 }) {
-  const [active, setActive] = useState("All");
+  const [active, setActive] = useState(() => categories.find((category) => category.toLocaleLowerCase() === initialCategory?.toLocaleLowerCase()) ?? "All");
   const [q, setQ] = useState("");
   const [addedPart, setAddedPart] = useState<string | null>(null);
   const addItem = useCatalogueCartStore((s) => s.addItem);

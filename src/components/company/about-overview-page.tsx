@@ -188,21 +188,30 @@ export function AboutOverviewPage() {
       </section>
 
       <section
-        className="bg-slate-950 py-16 text-white sm:py-20 lg:py-24"
+        className="bg-primary py-16 text-white sm:py-20 lg:py-24 relative"
         aria-labelledby="journey-title"
       >
-        <Container>
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover absolute top-0 left-0 opacity-[0.2] z-1"
+        >
+          <source src="/img/video/bg-1.mp4" type="video/mp4" />
+        </video>
+        <Container className="relative z-1">
           <AboutReveal className="max-w-3xl">
-            <SectionEyebrow className="text-blue-300">
+            <SectionEyebrow className="text-white">
               Our Journey
             </SectionEyebrow>
             <h2
-              id="journey-title"
-              className="mt-4 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl"
+              
+              className="mt-4 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl text-white"
             >
               From 100 Sq. M. to 165,000 Sq. Ft.
             </h2>
-            <p className="mt-5 text-base leading-7 text-slate-300">
+            <p className="mt-5 text-base leading-7 text-white/90">
               Our journey began in a modest 100-square-metre space in Delhi.
               Today, we have grown to a 165,000-square-foot warehouse facility,
               reflecting our commitment to expanding our operations and
@@ -223,11 +232,11 @@ export function AboutOverviewPage() {
               </p>
               <p className="mt-4 text-5xl leading-none font-bold tracking-tight tabular-nums sm:text-6xl lg:text-7xl">
                 100{" "}
-                <span className="text-2xl text-slate-400 sm:text-3xl">
+                <span className="text-2xl text-white/90 sm:text-3xl">
                   Sq. M.
                 </span>
               </p>
-              <p className="mt-4 max-w-sm text-md leading-6 text-slate-300">
+              <p className="mt-4 max-w-sm text-md leading-6 text-white/90">
                 A modest starting space and a commitment to serve automotive
                 businesses.
               </p>
@@ -241,11 +250,11 @@ export function AboutOverviewPage() {
               </p>
               <p className="mt-4 text-5xl leading-none font-bold tracking-tight tabular-nums sm:text-6xl lg:text-7xl">
                 165,000{" "}
-                <span className="text-2xl text-slate-400 sm:text-3xl">
+                <span className="text-2xl text-white/90 sm:text-3xl">
                   Sq. Ft.
                 </span>
               </p>
-              <p className="mt-4 max-w-sm text-md leading-6 text-slate-300">
+              <p className="mt-4 max-w-sm text-md leading-6 text-white/90">
                 A larger operation built to support the evolving needs of global
                 trade partners.
               </p>
@@ -253,16 +262,14 @@ export function AboutOverviewPage() {
           </div>
           <AboutReveal className="relative mt-12 h-52 overflow-hidden sm:h-72 lg:mt-16 lg:h-[26rem]">
             <Image
-              src="/img/home/why-choose.webp"
+              src="/img/about/warehouse.webp"
               alt="Warehouse storage and automotive order handling"
               fill
               sizes="100vw"
-              className="object-cover"
+              className="object-cover rounded-lg"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-transparent to-transparent" />
-            <p className="absolute right-5 bottom-5 left-5 text-sm font-semibold text-white sm:right-8 sm:bottom-8 sm:left-8 sm:text-lg">
-              A growing facility for a broader range of business sourcing needs.
-            </p>
+         
+           
           </AboutReveal>
         </Container>
       </section>
@@ -278,17 +285,14 @@ export function AboutOverviewPage() {
             <div className="mx-auto grid w-full max-w-[1920px] overflow-hidden bg-[#fff]  lg:min-h-[350px] lg:grid-cols-2">
               <div className="relative min-h-[220px] overflow-hidden sm:min-h-[280px] lg:min-h-[350px]">
                 <Image
-                  src="/img/home/main_bannernew.webp"
-                  alt="Automotive spare parts including filters, suspension, brakes, and wheels"
+                  src="/img/about/our-commitment.webp"
+                  alt="Built Around Your Business Requirements"
                   fill
                   sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="object-cover object-[78%_center]"
+                  className="object-cover object-[78%_center] rounded-lg"
                 />
                 
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-y-0 right-0 z-10 w-16 bg-primary/80 [clip-path:polygon(58%_0,100%_0,100%_100%,0_100%)] sm:w-24"
-                />
+             
               </div>
 
               <div className="flex flex-col justify-center px-6 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10 xl:px-14">
@@ -338,7 +342,7 @@ export function AboutOverviewPage() {
       >
         <Container>
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-0">
-            <AboutReveal className="relative overflow-hidden border border-slate-200 bg-slate-50 p-7  sm:p-10 lg:p-12">
+            <AboutReveal className="relative overflow-hidden border border-slate-200 bg-slate-200 p-7  sm:p-10 lg:p-12 rounded-l-lg">
               <Target className="size-7 text-primary" />
               <SectionEyebrow className="mt-6 text-primary">
                 Our Mission
@@ -361,7 +365,7 @@ export function AboutOverviewPage() {
             </AboutReveal>
             <AboutReveal
               delay={0.1}
-              className="relative overflow-hidden border border-slate-200 bg-slate-950 p-7 sm:p-10 lg:p-12"
+              className="relative overflow-hidden border border-slate-200 bg-slate-950 p-7 sm:p-10 lg:p-12  rounded-r-lg"
             >
               <Eye className="text-primary size-7" />
               <SectionEyebrow className="mt-6">Our Vision</SectionEyebrow>
@@ -439,7 +443,7 @@ export function AboutOverviewPage() {
               greater confidence in working with us.
             </p>
           </AboutReveal>
-          <ul className="mt-9 grid grid-cols-2 items-center gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+          <ul className="mt-9 grid grid-cols-2 items-center gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 lg:gap-4">
             {credentials.map((credential, index) => (
               <li
                 key={credential.src}

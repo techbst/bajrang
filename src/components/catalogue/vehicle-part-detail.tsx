@@ -127,7 +127,7 @@ export function VehiclePartDetail({
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] xl:gap-10">
           <section
             aria-label="Part image gallery"
-            className="sticky top-[calc(var(--store-header-height)+0rem)] self-start overflow-hidden rounded-2xl border border-slate-200 bg-white"
+            className="relative lg:sticky lg:top-[calc(var(--store-header-height)+0rem)] self-start overflow-hidden rounded-2xl border border-slate-200 bg-white"
           >
             <div className="relative grid min-h-[400px] place-items-center sm:max-h-[460px] w-full">
               {images[activeImage] ? (
@@ -190,7 +190,7 @@ export function VehiclePartDetail({
             <div className="border-primary bg-primary flex items-center justify-between border-b px-5 py-5 text-white sm:px-7">
               <div>
                 <h1 className="text-[30px] font-semibold">{part.partNo}</h1>
-                <p className="mt-1 text-sm text-white/90">{part.partName}</p>
+                
               </div>
               <button
             type="button"
@@ -211,8 +211,8 @@ export function VehiclePartDetail({
               </span>
             </div>
             <div className="p-5 sm:p-7">
-              <div className="grid gap-3 border-b border-slate-100 px-0 py-4 sm:grid-cols-1">
-             
+              <div className="grid gap-3 border-b border-slate-100 px-0 py-1 sm:grid-cols-1">
+              <p className="text-lg text-black font-semibold">{part.partName}</p>
                 <div
                   className="text-sm leading-6 text-slate-600 product_desc"
                   dangerouslySetInnerHTML={{
