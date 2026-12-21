@@ -8,8 +8,8 @@ import { BrandLogo } from "@/components/common/brand-logo";
 import { siteConfig } from "@/config/site";
 import { SocialIcons } from "@/components/common/socialmedia";
 import { CountryMarquee } from "@/components/home/country-marquee";
-import { useHomepageContent } from "@/components/home/homepage-content";
 import { ShieldCheck, Globe2, Handshake } from "lucide-react";
+import { useEffect, useState } from "react";
 const quickLinks = [
   { label: "About Us", href: "/about" },
   { label: "Our Recognitions", href: "/recognitions" },
@@ -48,7 +48,16 @@ const trustPoints = [
 ];
 
 export function Footer() {
-  const editable = useHomepageContent("footer", null) as any;
+  const [editable, setEditable] = useState<any>(null);
+  useEffect(() => {
+    const backend = process.env.NEXT_PUBLIC_BACKEND_URL || "http://localhost:3000";
+    fetch(`${backend.replace(/\/$/, "")}/api/v1/footer`, { cache: "no-store" })
+      .then((response) => response.json())
+      .then((result) => {
+        if (result?.data?.footer) setEditable(result.data.footer);
+      })
+      .catch((error) => console.error("Footer content request failed", error));
+  }, []);
   const links = editable?.quickLinks ?? quickLinks;
   const policies = editable?.policyLinks ?? policyLinks;
   const trusts = editable?.trustPoints ?? trustPoints;
@@ -118,7 +127,7 @@ export function Footer() {
               <Phone aria-hidden="true" className="mt-1 size-6 shrink-0" />
               <p className="font-light">{editable?.contactHours ?? "Call Us Between 10 AM - 7 PM"}<br /><a className="mt-2 inline-block !text-xl font-bold " href={`tel:${editable?.phone ?? "+919718346347"}`}>{editable?.phone ?? "+91-9718346347"}</a></p>
             </div>
-            <a href="https://wa.me/919810772076" className="group flex w-fit items-start gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            <a href={`https://wa.me/${String(editable?.whatsapp ?? "9810772076").replace(/\D/g, "")}`} className="group flex w-fit items-start gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
               <Image src="/img/whatsapp.svg" alt="" width={36} height={36} className="size-9 shrink-0" />
               <span>
                 <span className="block font-bold group-hover:underline">Chat with us on WhatsApp</span>
