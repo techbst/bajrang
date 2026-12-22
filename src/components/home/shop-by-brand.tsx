@@ -65,7 +65,7 @@ export default function ShopByBrand({ brands: apiBrands, genuineBrandIds, limit,
               className="group flex min-h-32 w-[calc(50%-8px)] flex-col rounded-lg border border-border bg-card pt-5 px-0 transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_45px_rgba(7,96,188,0.12)] sm:w-[calc(33.333%-11px)] lg:w-[calc(16.666%-14px)]"
             >
               <div className="relative mx-auto h-20 w-full max-w-26 flex items-center justify-center">
-                {typeof brand.logo === "string" ? (
+                {typeof brand.logo === "string" && brand.logo.trim() ? (
                   <img
                     src={brand.logo}
                     alt={`${brand.name} logo`}

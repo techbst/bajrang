@@ -79,11 +79,11 @@ export function AftermarketPartners({ brands: apiBrands, aftermarketBrandIds, li
             >
               <Link href={`/brands/${aftermarketSlug(partner.name, partner.vehicleType)}`} aria-label={`Browse ${partner.name} parts`} className="flex min-h-30 flex-col rounded-lg pt-5 focus-visible:outline-none">
                 <div className="relative mx-auto h-20 w-full max-w-32 sm:h-20 flex items-center justify-center">
-                  <img
-                    src={partner.logo ?? ""}
+                  {partner.logo ? <img
+                    src={partner.logo}
                     alt={`${partner.name} logo`}
                     className="inset-0 object-contain max-h-17"
-                  />
+                  /> : <span className="text-center text-xl font-bold text-primary">{partner.name}</span>}
                 </div>
                 <div className="mt-5 flex items-center justify-center gap-3 bg-primary/5 py-2 text-center text-sm text-muted-foreground transition-colors group-hover:bg-primary/10">
                   <span>

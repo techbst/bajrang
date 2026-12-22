@@ -1,6 +1,7 @@
 import Heading from "@/components/ui/heading";
+import type { CountryOption } from "@/data/countries";
 
-const countries = [
+export const defaultCountries: CountryOption[] = [
   { name: "Italy", code: "IT" },
   { name: "Sri Lanka", code: "LK" },
   { name: "Indonesia", code: "ID" },
@@ -19,7 +20,7 @@ const countries = [
   { name: "Germany", code: "DE" },
 ];
 
-function FlagTrack({ reverse = false, duplicate = false, compact = false }: { reverse?: boolean; duplicate?: boolean; compact?: boolean }) {
+function FlagTrack({ reverse = false, duplicate = false, compact = false, countries = defaultCountries }: { reverse?: boolean; duplicate?: boolean; compact?: boolean; countries?: CountryOption[] }) {
   return (
     <div className={`country-marquee-track flex w-max items-center ${reverse ? "country-marquee-track-reverse" : ""} ${compact ? "group-focus-within:[animation-play-state:paused]" : ""}`} aria-hidden={duplicate}>
       {[0, 1].map((copy) => (
@@ -42,7 +43,7 @@ function FlagTrack({ reverse = false, duplicate = false, compact = false }: { re
   );
 }
 
-export function CountryMarquee({ variant = "section" }: { variant?: "section" | "footer" }) {
+export function CountryMarquee({ variant = "section", countries = defaultCountries }: { variant?: "section" | "footer"; countries?: CountryOption[] }) {
   if (variant === "footer") {
     return (
       <section className="border-t border-white/25  py-5" aria-labelledby="footer-global-reach">
@@ -50,7 +51,7 @@ export function CountryMarquee({ variant = "section" }: { variant?: "section" | 
           Trusted Across 36+ Countries Worldwide
         </h2>
         <div tabIndex={0} role="region" aria-label="Countries we serve" className="country-marquee group mt-4 w-full overflow-hidden py-1 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white motion-reduce:overflow-x-auto">
-          <FlagTrack compact />
+          <FlagTrack compact countries={countries} />
         </div>
       </section>
     );
