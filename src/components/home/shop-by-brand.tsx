@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRightIcon, Bike, CarFront, Truck } from "lucide-react";
 import Heading from "@/components/ui/heading";
 import { shopByBrandData } from "@/data/home/shop-by-brand";
+import type { ApiPartnerBrand } from "@/lib/api/catalogue";
 import { Button } from "../ui/button";
 import { useHomepageContent } from "./homepage-content";
 
@@ -14,15 +15,23 @@ const vehicleIcons = {
   truck: Truck,
 };
 
-export default function ShopByBrand() {
+export default function ShopByBrand({ brands: apiBrands, genuineBrandIds, limit, showViewAll = true, initialVehicleType }: { brands: ApiPartnerBrand[]; genuineBrandIds: string[]; limit?: number; showViewAll?: boolean; initialVehicleType?: string | null }) {
   const editable = useHomepageContent("shopByBrand", null) as any;
   const { eyebrow, title, subtitle, vehicleTypes, brands, viewAllHref } = { ...shopByBrandData, ...(editable ? { eyebrow: editable.eyebrow, title: editable.heading, subtitle: editable.subheading } : {}) };
-  const [activeVehicleType, setActiveVehicleType] = useState(0);
+  const [activeVehicleType, setActiveVehicleType] = useState(() => Math.max(0, vehicleTypes.findIndex((type) => type.id === initialVehicleType)));
   const activeVehicle = vehicleTypes[activeVehicleType];
-  const activeBrands = brands.filter((brand) => brand.vehicleType === activeVehicle.id);
+  const typeMap: Record<string, string> = { "four-wheeler": "four_w", "two-wheeler": "two_w", "hvc-wheeler": "hcv" };
+  const genuineIds = new Set(genuineBrandIds);
+  const activeBrands = apiBrands.filter((brand) => genuineIds.has(brand.id) && brand.vehicleType === typeMap[activeVehicle.id]).map((brand) => ({
+    name: brand.name,
+    logo: brand.imageUrl ? (brand.imageUrl.startsWith("http") ? brand.imageUrl : `${process.env.NEXT_PUBLIC_BACKEND_URL || "https://bajrang.teamwebdevelopers.com"}${brand.imageUrl}`) : null,
+    parts: brand.listingCount,
+    href: `/brands/${brand.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`
+  }));
+  const visibleBrands = limit ? activeBrands.slice(0, limit) : activeBrands;
 
   return (
-    <section className="relative py-20" aria-labelledby="shop-by-brand-title">
+    <section id="oem" className="relative py-20" aria-labelledby="shop-by-brand-title">
       <div className="container">
         <Heading eyebrow={eyebrow} title={title} subtitle={subtitle} />
 
@@ -49,7 +58,7 @@ export default function ShopByBrand() {
         </div>
 
         <div className="flex flex-wrap justify-center gap-4 four-wheeler">
-          {activeBrands.map((brand) => (
+          {visibleBrands.map((brand) => (
             <Link
               key={brand.name}
               href={brand.href}
@@ -81,15 +90,15 @@ export default function ShopByBrand() {
           ))}
         </div>
 
-        <div className="mt-9 flex justify-center">
+        {showViewAll ? <div className="mt-9 flex justify-center">
           <Button
             asChild
           >
-            <Link href="/search">
+            <Link href={`/brands?section=oem&vehicle=${activeVehicle.id}#oem`}>
               View All Brands <ArrowRightIcon className="size-4" />
             </Link>
           </Button>
-        </div>
+        </div> : null}
       </div>
       {/* <img src="/img/home/left.webp" alt="" className="absolute bottom-0 left-0 pointer-events-none select-none max-w-[280px] -z-1" /> */}
     </section>

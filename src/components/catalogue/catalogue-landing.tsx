@@ -4,22 +4,16 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
-  BadgeCheck,
-  Boxes,
   CarFront,
   Truck,
   Wrench
 } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { brandGroups } from "@/components/navigation/navigation-data";
-import { CompanyCta } from "@/components/company/company-cta";
-import { SectionEyebrow } from "@/components/common/section-eyebrow";
-import { buttonVariants } from "@/components/ui/button";
 import type { ApiVehicleBrand } from "@/lib/api/catalogue";
 import BrandImage from "../common/brand-image";
 import { PartsSearchHero } from "./parts-search-hero";
 import HeroSection from "./hero-section-bottom";
-import { getImageUrl } from "@/lib/image-url";
 
 type CategoryKey = "car" | "motorcycle" | "truck";
 const categories: Record<
@@ -86,7 +80,7 @@ export function CatalogueLanding({
       <PartsSearchHero />
 
 
-      <section className="bg-[#f6f9fc] pt-30 pb-7 sm:pt-30 lg:pt-30">
+      <section className="bg-[#f6f9fc] pt-20 pb-7">
         <Container>
           <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div className="max-w-3xl">
@@ -180,7 +174,7 @@ export function CatalogueLanding({
                   No brands found
                 </h3>
                 <p className="mt-2 text-sm text-slate-500">
-                  No brands match "{brandSearch}". Try another brand name.
+                  No brands match {brandSearch}. Try another brand name.
                 </p>
                 <button
                   type="button"
@@ -201,7 +195,7 @@ export function CatalogueLanding({
             <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-44 size-96 rounded-full border border-white/15 shadow-[0_0_0_35px_rgba(193,224,250,0.035),0_0_0_75px_rgba(193,224,250,0.025)]" />
             <div className="relative">
               <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.14em] text-blue-200">NEED HELP SOURCING THE RIGHT PART?</p>
-              <h2 className="text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">Looking for a Part That's Not in Our Catalogue?</h2>
+              <h2 className="text-3xl leading-tight font-extrabold tracking-tight sm:text-4xl">Looking for a Part That is Not in Our Catalogue?</h2>
               {/* <h3 className="mt-3 text-base font-semibold text-blue-100 sm:text-lg">Send us a part number or vehicle detail</h3> */}
               <p className="mt-2 max-w-3xl text-sm leading-6 text-blue-100/85">Share your part number, OEM reference, or vehicle details. Our team will help you explore reliable OEM and aftermarket sourcing options to meet your business requirements.</p>
             </div>

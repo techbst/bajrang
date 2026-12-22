@@ -32,7 +32,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <div className="flex items-start justify-between gap-3">
           <div>
             <Badge variant="secondary">{product.status}</Badge>
-            <h3 className="mt-2 line-clamp-2 font-medium">{product.name}</h3>
+            <h3 className="mt-2 line-clamp-2 font-medium">{product.vehicleModelVariant}</h3>
           </div>
           <Button variant="ghost" size="icon" aria-label="Save to wishlist">
             <Heart className="size-4" aria-hidden="true" />

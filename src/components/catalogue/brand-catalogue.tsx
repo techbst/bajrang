@@ -306,7 +306,7 @@ const availableFilters = useMemo(
               </span>
             </div>
 
-            <div className="flex flex-wrap gap-2">
+            {/* <div className="flex flex-wrap gap-2">
               {availableFilters.map((filter) => (
                 <button
                   key={filter.value}
@@ -321,7 +321,7 @@ const availableFilters = useMemo(
                   {filter.label}
                 </button>
               ))}
-            </div>
+            </div> */}
           </div>
 
           {/* MODEL CARDS */}

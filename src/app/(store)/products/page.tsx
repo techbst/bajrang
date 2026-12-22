@@ -1,23 +1,13 @@
-import { PageHeader } from "@/components/common/page-header";
-import { ProductGridSkeleton } from "@/components/skeletons/product-grid-skeleton";
+import { Suspense } from "react";
+import { ProductsListing } from "@/components/product/products-listing";
 import { createMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createMetadata({
-  title: "Products",
-  description: "Browse products once the catalog API is connected.",
+  title: "Automotive Spare Parts",
+  description: "Browse genuine, OEM and aftermarket automotive spare parts.",
   path: "/products"
 });
 
 export default function ProductsPage() {
-  return (
-    <>
-      <PageHeader
-        title="Products"
-        description="Catalog page placeholder prepared for server-rendered product listings."
-      />
-      <div className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6 lg:px-8">
-        <ProductGridSkeleton />
-      </div>
-    </>
-  );
+  return <Suspense fallback={<div className="container py-20 text-center text-sm text-slate-500">Loading products…</div>}><ProductsListing /></Suspense>;
 }

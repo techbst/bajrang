@@ -3,10 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Bike, CarFront, Truck } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import Heading from "@/components/ui/heading";
 import { aftermarketPartnersData } from "@/data/home/aftermarket-partners";
 import { aftermarketSlug } from "@/lib/catalogue-slugs";
+import type { ApiPartnerBrand } from "@/lib/api/catalogue";
 import { useHomepageContent } from "./homepage-content";
+import { Button } from "../ui/button";
 
 const vehicleIcons = {
   car: CarFront,
@@ -14,15 +17,23 @@ const vehicleIcons = {
   truck: Truck,
 };
 
-export function AftermarketPartners() {
+export function AftermarketPartners({ brands: apiBrands, aftermarketBrandIds, limit, showViewAll = false, initialVehicleType }: { brands: ApiPartnerBrand[]; aftermarketBrandIds: string[]; limit?: number; showViewAll?: boolean; initialVehicleType?: string | null }) {
   const editable = useHomepageContent("aftermarketPartners", null) as any;
   const { title, subtitle, vehicleTypes, partners } = { ...aftermarketPartnersData, ...(editable ? { title: editable.heading, subtitle: editable.subheading } : {}) };
-  const [activeVehicleType, setActiveVehicleType] = useState(0);
+  const [activeVehicleType, setActiveVehicleType] = useState(() => Math.max(0, vehicleTypes.findIndex((type) => type.id === initialVehicleType)));
   const activeVehicle = vehicleTypes[activeVehicleType];
-  const activePartners = partners.filter((partner) => partner.vehicleType === activeVehicle.id);
+  const typeMap: Record<string, string> = { cars: "four_w", motorcycles: "two_w", tractors: "hcv" };
+  const aftermarketIds = new Set(aftermarketBrandIds);
+  const activePartners = apiBrands.filter((brand) => aftermarketIds.has(brand.id) && brand.vehicleType === typeMap[activeVehicle.id]).map((brand) => ({
+    name: brand.name,
+    vehicleType: activeVehicle.id,
+    logo: brand.imageUrl ? (brand.imageUrl.startsWith("http") ? brand.imageUrl : `${process.env.NEXT_PUBLIC_BACKEND_URL || "https://bajrang.teamwebdevelopers.com"}${brand.imageUrl}`) : null,
+    parts: brand.listingCount
+  }));
+  const visiblePartners = limit ? activePartners.slice(0, limit) : activePartners;
 
   return (
-    <section className="relative bg-primary/5 py-20" aria-labelledby="aftermarket-partners-title">
+    <section id="aftermarket" className="relative bg-primary/5 py-20" aria-labelledby="aftermarket-partners-title">
       <div className="container">
         <div id="aftermarket-partners-title">
           <Heading
@@ -61,7 +72,7 @@ export function AftermarketPartners() {
           aria-labelledby={`aftermarket-tab-${activeVehicle.id}`}
           className="flex flex-wrap justify-center gap-4"
         >
-          {activePartners.map((partner) => (
+          {visiblePartners.map((partner) => (
             <li
               key={partner.name}
               className="group min-h-30 w-[calc(50%-8px)] rounded-lg border border-border bg-card px-0 transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_45px_rgba(7,96,188,0.12)] focus-within:border-primary/40 focus-within:ring-2 focus-within:ring-primary/20 sm:w-[calc(33.333%-11px)] lg:w-[calc(16.666%-14px)]"
@@ -69,7 +80,7 @@ export function AftermarketPartners() {
               <Link href={`/brands/${aftermarketSlug(partner.name, partner.vehicleType)}`} aria-label={`Browse ${partner.name} parts`} className="flex min-h-30 flex-col rounded-lg pt-5 focus-visible:outline-none">
                 <div className="relative mx-auto h-20 w-full max-w-32 sm:h-20 flex items-center justify-center">
                   <img
-                    src={partner.logo}
+                    src={partner.logo ?? ""}
                     alt={`${partner.name} logo`}
                     className="inset-0 object-contain max-h-17"
                   />
@@ -83,6 +94,11 @@ export function AftermarketPartners() {
             </li>
           ))}
         </ul>
+        {showViewAll ? <div className="mt-9 flex justify-center">
+          <Button asChild>
+            <Link href={`/brands?section=aftermarket&vehicle=${activeVehicle.id}#aftermarket`}>View All Brands <ArrowRightIcon className="size-4" /></Link>
+          </Button>
+        </div> : null}
       </div>
     </section>
   );

@@ -67,7 +67,7 @@ export default function Category() {
               </p>
               <Button asChild className="group">
                 <Link
-                  href={exploreContent.href}
+                  href="/categories"
                   className="!text-primary mt-6 bg-white transition-colors group-hover:!text-white hover:!text-white"
                 >
                   {exploreContent.linkText ?? "View All"}{" "}

@@ -14,6 +14,7 @@ type Part = {
   partDescription: string | null;
   partCategory: string | null;
   partSubcategory: string | null;
+  makeType?: string | null;
   media: Array<{ url: string; kind: string }>;
 };
 export function VehicleCatalogue({
@@ -35,6 +36,7 @@ export function VehicleCatalogue({
 }) {
   const [active, setActive] = useState(() => categories.find((category) => category.toLocaleLowerCase() === initialCategory?.toLocaleLowerCase()) ?? "All");
   const [q, setQ] = useState("");
+  const [activeMakeType, setActiveMakeType] = useState<"all" | "genuine" | "aftermarket">("all");
   const [addedPart, setAddedPart] = useState<string | null>(null);
   const addItem = useCatalogueCartStore((s) => s.addItem);
   const openCart = useCartStore((s) => s.openCart);
@@ -43,12 +45,13 @@ export function VehicleCatalogue({
       parts.filter(
         (p) =>
           (active === "All" || p.partCategory === active) &&
+          (activeMakeType === "all" || p.makeType?.trim().toLowerCase() === activeMakeType) &&
           (!q ||
             `${p.partName} ${p.partNo ?? ""}`
               .toLowerCase()
               .includes(q.toLowerCase()))
       ),
-    [active, parts, q]
+    [active, activeMakeType, parts, q]
   );
   function addPart(part: Part) {
     addItem({
@@ -114,6 +117,23 @@ export function VehicleCatalogue({
                 className={`rounded-md px-4 py-2 text-sm font-semibold ${active === category ? "bg-primary text-white" : "border border-slate-200 text-slate-600"}`}
               >
                 {category}
+              </button>
+            ))}
+          </nav>
+          <nav className="mb-8 flex flex-wrap gap-2 border-b -mb-[2px] border-slate-300" aria-label="Part type">
+            {([
+              ["all", "All Types"],
+              ["genuine", "OEM"],
+              ["aftermarket", "Aftermarket"]
+            ] as const).map(([type, label]) => (
+              <button
+                key={type}
+                type="button"
+                aria-pressed={activeMakeType === type}
+                onClick={() => setActiveMakeType(type)}
+                className={`px-4 py-2 text-sm font-semibold ${activeMakeType === type ? "border-primary border-b text-primary" : "border-b border-transparent text-slate-600"}`}
+              >
+                {label}
               </button>
             ))}
           </nav>

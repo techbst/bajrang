@@ -11,6 +11,15 @@ export type ApiVehicleBrand = {
   listingCount: number;
 };
 
+export type ApiPartnerBrand = {
+  id: string;
+  name: string;
+  imageUrl: string | null;
+  vehicleType: "four_w" | "two_w" | "hcv";
+  kind?: string;
+  listingCount: number;
+};
+
 export type ApiVehicleModel = {
   id: string;
   name: string;
@@ -35,6 +44,7 @@ export type ApiCataloguePart = {
   vehicleCompatibility?: string | null;
   vehicleBrandId?: string | null;
   vehicleModelId?: string | null;
+  partSubcategoryId?: string | null;
   productBrandId?: string | null;
   partCategoryId?: string | null;
   productBrand?: string | null;
@@ -46,6 +56,7 @@ export type ApiCataloguePart = {
   boxWidthCm?: string | number | null;
   boxHeightCm?: string | number | null;
   brandCategory?: string | null;
+  createdAt?: string | null;
   media: Array<{ url: string; kind: string }>;
 };
 
@@ -71,6 +82,47 @@ export async function getCatalogueBrands(category: string) {
     query
   });
   return response.data.items;
+}
+
+export async function getHomepageBrands() {
+  const response = await serverApiClient.get<
+    ApiResponse<{ items: ApiPartnerBrand[] }>
+  >("/api/v1/brands");
+  return response.data.items;
+}
+
+export async function getHomepageBrandIdsByMakeType() {
+  const result: Record<"genuine" | "aftermarket", string[]> = {
+    genuine: [],
+    aftermarket: []
+  };
+
+  await Promise.all((Object.keys(result) as Array<keyof typeof result>).map(async (makeType) => {
+    const ids = new Set<string>();
+    let page = 1;
+    let pageCount = 1;
+
+    do {
+      const response = await serverApiClient.get<{
+        data: { items: ApiCataloguePart[] };
+        pagination?: { pageCount?: number; total?: number };
+        meta?: { pagination?: { pageCount?: number } };
+      }>("/api/v1/catalog", { query: { makeType, page, limit: 100 } });
+      for (const part of response.data.items) {
+        // The catalog endpoint may ignore or normalize the makeType query,
+        // so only include records whose returned makeType matches this section.
+        if (part.makeType?.trim().toLowerCase() === makeType && part.vehicleBrandId) {
+          ids.add(part.vehicleBrandId);
+        }
+      }
+      pageCount = response.pagination?.pageCount ?? response.meta?.pagination?.pageCount ?? page;
+      page += 1;
+    } while (page <= pageCount);
+
+    result[makeType] = [...ids];
+  }));
+
+  return result;
 }
 
 export async function getCatalogueModels(brandId: string) {

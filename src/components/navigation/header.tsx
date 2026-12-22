@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -49,7 +50,7 @@ export function Header({
   isAuthenticated?: boolean;
   user?: { name: string; email: string };
 }) {
-
+  const router = useRouter();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const menuCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isPinned, setIsPinned] = useState(false);
@@ -212,6 +213,7 @@ export function Header({
                   <button
                     type="button"
                     aria-expanded={openMenu === "parts"}
+                    onClick={() => router.push("/products")}
                     className={navigationItemClass}
                   >
                     Products
@@ -252,7 +254,7 @@ export function Header({
                 />
               ) : (
                 <Link
-                href="/contact"
+                href="/login"
                 onClick={() => setOpenMenu(null)}
                 className="site-action flex items-center gap-3 rounded-md border border-primary bg-white px-5 py-2 h-[49px] text-left transition text-primary font-semibold hover:border-black hover:bg-black hover:text-white focus-visible:outline-2 focus-visible:outline-primary"
               >
@@ -523,6 +525,9 @@ function MobileNavigation({ isAuthenticated }: { isAuthenticated: boolean }) {
         </button>
         {expanded === "products" ? (
           <div className="border-l-2 border-[#0760BC] pl-4">
+            <SheetClose asChild>
+              <Link href="/products" className="block py-2 text-sm font-semibold text-[#0760BC]">Browse all products</Link>
+            </SheetClose>
             {megaMenuConfig.map((item) => (
               <SheetClose key={item.key} asChild>
                 <Link
