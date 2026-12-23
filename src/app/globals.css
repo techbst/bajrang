@@ -27,6 +27,13 @@
 .sonner-toast-progress:focus-within::after {
   animation-play-state: paused;
 }
+
+.cms-page-content {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: 0;
+}
 @import "../styles/tokens.css";
 
 .container {
