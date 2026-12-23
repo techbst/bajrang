@@ -21,7 +21,6 @@ async function getCmsPage(slug: string): Promise<CmsPage | null> {
   );
   if (!response.ok) return null;
   const result = (await response.json()) as { data?: CmsPage };
-  console.log("rsdhfksdhkf", result);
   return result.data ?? null;
 }
 
