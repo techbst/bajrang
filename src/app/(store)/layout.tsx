@@ -2,6 +2,15 @@ import { StoreShell } from "@/components/layout/store-shell";
 import { cookies } from "next/headers";
 import { serverEnv } from "@/config/env";
 import { DEFAULT_SITE_SETTINGS } from "@/components/navigation/site-settings";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await fetch(`${serverEnv.NEXT_PUBLIC_API_URL || serverEnv.SERVER_API_URL || "http://localhost:3000"}/api/v1/settings`, { cache: "no-store" })
+    .then((response) => response.ok ? response.json() : null)
+    .then((result) => result?.data ?? DEFAULT_SITE_SETTINGS)
+    .catch(() => DEFAULT_SITE_SETTINGS);
+  return { title: settings.metaTitle, description: settings.metaDescription };
+}
 
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();

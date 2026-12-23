@@ -29,7 +29,7 @@ export function AboutOverviewPage() {
         "Explore our certifications, memberships, and industry credentials.",
       href: "/recognitions",
       label: "View credentials"
-    },
+    }
   ];
   return (
     <main className="bg-[#f6f9fc] pb-16 sm:pb-20">
@@ -342,10 +342,10 @@ export function ContactPage({
       <section className="border-b border-blue-100">
         <Container className="pt-28 pb-10 text-center">
           <SectionEyebrow>{page.eyebrow}</SectionEyebrow>
-          <h1 className="mt-2  text-2xl leading-tight font-bold tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
+          <h1 className="mt-2 text-2xl leading-tight font-bold tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
             {page.title}
           </h1>
-          <p className="mt-3  text-base leading-7 text-slate-600">
+          <p className="mt-3 text-base leading-7 text-slate-600">
             {page.intro}
           </p>
         </Container>
@@ -436,7 +436,7 @@ function ContactCard({
 }) {
   return (
     <article className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-[0_8px_20px_rgba(16,36,74,0.045)] transition-shadow hover:shadow-[0_14px_28px_rgba(16,36,74,0.08)] sm:gap-4 sm:p-5">
-      <span className="text-white grid size-10 shrink-0 place-items-center rounded-lg bg-primary sm:size-11">
+      <span className="bg-primary grid size-10 shrink-0 place-items-center rounded-lg text-white sm:size-11">
         {icon}
       </span>
       <div className="min-w-0">
