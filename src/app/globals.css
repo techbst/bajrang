@@ -5,7 +5,9 @@
   from { transform: scaleX(1); }
   to { transform: scaleX(0); }
 }
-
+p:not(:last-child) {
+  margin-bottom: 15px;
+}
 .sonner-toast-progress {
   position: relative;
   overflow: hidden;

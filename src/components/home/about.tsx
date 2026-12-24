@@ -106,7 +106,7 @@ function AboutIntroCard({ data }: { data: typeof aboutData & { buttonText?: stri
       </ul>
 
       <a
-        href="/who-we-are"
+        href={"/about"}
         className="mt-auto inline-flex w-fit items-center gap-3 pt-7 text-sm font-bold text-foreground transition hover:text-[#0760BC]"
       >
         {data.buttonText ?? "Read More"}
