@@ -289,6 +289,7 @@ export function VehiclePartDetail({
                         ["Car Make", "Hyundai"],
                         ["Car Model", "Swift, Celerio, Wagon R"],
                         ["Parts Origin", "Aftermarket"],
+                        ["Parts Brand", "OSRAM, WIX, MAHLE"],
                         ["Net Quantity", "1 Pc."],
                         ["Country Of Origin", "India"],
                         ["Compatible Part Number", "255002B000"],
