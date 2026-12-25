@@ -3,6 +3,10 @@ type CsvCartItem = {
   description: string;
   productType?: string;
   brand: string;
+  carMake?: string;
+  partsOrigin?: string;
+  partsCategory?: string;
+  partsSubCategory?: string;
   vehicle: string;
   assemblyCode: string;
   assemblyName: string;
@@ -16,6 +20,10 @@ export function catalogueCartCsv(items: CsvCartItem[]) {
       "Description",
       "Product Type",
       "Brand",
+      "Car Make",
+      "Parts Origin",
+      "Parts Category",
+      "Sub Category",
       "Vehicle",
       "Assembly",
       "Quantity"
@@ -25,6 +33,10 @@ export function catalogueCartCsv(items: CsvCartItem[]) {
       item.description,
       item.productType ?? "",
       item.brand,
+      item.carMake ?? item.vehicle,
+      item.partsOrigin ?? "",
+      item.partsCategory ?? item.productType ?? "",
+      item.partsSubCategory ?? "",
       item.vehicle,
       `${item.assemblyCode} ${item.assemblyName}`.trim(),
       String(item.quantity)

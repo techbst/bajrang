@@ -44,7 +44,7 @@ export function AssemblyDetail({
   const visibleParts = parts.filter((part) => productFilter === "All" || part.productType === productFilter);
 
   function addPart(part: AssemblyPart, quantity = quantities[part.partNumber] ?? part.quantity) {
-    addItem({ partNumber: part.partNumber, description: part.name, productType: part.productType, brand, vehicle, assemblyCode, assemblyName }, quantity);
+    addItem({ partNumber: part.partNumber, description: part.name, productType: part.productType, brand, carMake: vehicle, partsOrigin: part.productType, partsCategory: assemblyName, partsSubCategory: part.productType, vehicle, assemblyCode, assemblyName }, quantity);
     setAdded(true);
     openCart();
   }

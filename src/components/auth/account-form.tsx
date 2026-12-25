@@ -58,7 +58,7 @@ export function AccountForm({ mode }: { mode: "login" | "register" }) {
     <main className="bg-slate-50 ">
     {/* <PartsSearchHero /> */}
 
-      <div className="container grid max-w-[1200px] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(340px,0.78fr)] lg:items-stretch pt-28 pb-20">
+      <div className="container grid max-w-[1200px] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(340px,0.78fr)] lg:items-stretch pt-12 pb-12">
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9 lg:p-11">
           <div className="mb-8">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Bajrang Auto Parts · Trade Account</p>

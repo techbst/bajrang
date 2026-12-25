@@ -340,7 +340,7 @@ export function ContactPage({
     <main className="bg-[#f6f9fc] pb-12 sm:pb-16">
       {/* <PartsSearchHero /> */}
       <section className="border-b border-blue-100">
-        <Container className="pt-28 pb-10 text-center">
+        <Container className="pt-12 pb-12 text-center">
           <SectionEyebrow>{page.eyebrow}</SectionEyebrow>
           <h1 className="mt-2 text-2xl leading-tight font-bold tracking-tight text-slate-950 sm:text-3xl lg:text-4xl">
             {page.title}

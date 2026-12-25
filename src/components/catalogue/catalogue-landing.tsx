@@ -77,7 +77,7 @@ export function CatalogueLanding({
     <main className="bg-[#f6f9fc]">
 
       {/* TOP SEARCH HERO */}
-      <PartsSearchHero />
+      {/* <PartsSearchHero /> */}
 
 
       <section className="bg-[#f6f9fc] pt-20 pb-7">

@@ -48,7 +48,7 @@ export function UserMenu({ user, onLogout }: {
               <UserRound size={20} />
             </div>
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-slate-900">
+              <p className="truncate text-sm font-semibold text-slate-900 !mb-0">
                 {user.name}
               </p>
               <p className="truncate text-xs text-slate-500">

@@ -57,6 +57,10 @@ export function PartDetail({
         description: part.name,
         productType: part.productType,
         brand,
+        carMake: vehicle,
+        partsOrigin: part.productType,
+        partsCategory: details?.category ?? "",
+        partsSubCategory: details?.subcategory ?? "",
         vehicle,
         assemblyCode,
         assemblyName
@@ -77,6 +81,10 @@ export function PartDetail({
             description: relatedPart.name,
             productType: relatedPart.productType,
             brand,
+            carMake: vehicle,
+            partsOrigin: relatedPart.productType,
+            partsCategory: relatedPart.details?.category ?? "",
+            partsSubCategory: relatedPart.details?.subcategory ?? "",
             vehicle,
             assemblyCode,
             assemblyName

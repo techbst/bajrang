@@ -9,6 +9,10 @@ export type CatalogueCartItem = {
   description: string;
   productType: string;
   brand: string;
+  carMake?: string;
+  partsOrigin?: string;
+  partsCategory?: string;
+  partsSubCategory?: string;
   vehicle: string;
   assemblyCode: string;
   assemblyName: string;
@@ -49,6 +53,10 @@ export const useCatalogueCartStore = create<CatalogueCartState>()(
             description: existing?.description || item.description,
             productType: "",
             brand: "",
+            carMake: "",
+            partsOrigin: "",
+            partsCategory: "",
+            partsSubCategory: "",
             vehicle: "",
             assemblyCode: "",
             assemblyName: "",

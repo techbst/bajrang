@@ -97,6 +97,10 @@ export function VehiclePartDetail({
       description: part.partName,
       productType: part.partCategory ?? "Spare part",
       brand,
+      carMake: part.vehicleBrand || brand,
+      partsOrigin: part.makeType ?? "",
+      partsCategory: part.partCategory ?? "",
+      partsSubCategory: part.partSubcategory ?? "",
       vehicle,
       assemblyCode: "",
       assemblyName: part.partSubcategory ?? "Vehicle parts"
@@ -150,12 +154,12 @@ export function VehiclePartDetail({
                 ></span>
               </p>
               <h1 className="mt-3 text-3xl font-bold text-[#fff]">
-                {brand} {part.partCategory} Spare Parts
+                {brand} {part.partName}
               </h1>
 
               <div className="brand_desc mt-2 text-base leading-8 text-white/70">
-                {descriptionExpanded ? (
-                  <>
+             
+                  
                     <p>
                       Explore a wide range of Hyundai 2021 spare parts,
                       including genuine, OEM, and aftermarket components for
@@ -163,39 +167,17 @@ export function VehiclePartDetail({
                       parts, brakes, suspension components, filters, electrical
                       parts, and body parts.
                     </p>
-                    <p className="mt-2">
-                      Bajrang Auto Parts helps importers, wholesalers, and
-                      distributors source quality Hyundai spare parts from India
-                      with bulk supply options and reliable export support.
-                    </p>
-                    <button
+        
+                    
+                  <a
                       type="button"
-                      onClick={() => setDescriptionExpanded(false)}
+                      href={'#overview'}
                       aria-expanded="true"
                       className="mt-1 font-semibold text-[#0760bc] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0760bc]"
                     >
-                      Read less
-                    </button>
-                  </>
-                ) : (
-                  <div>
-                    <p className="line-clamp-2">
-                      Explore a wide range of Hyundai 2021 spare parts,
-                      including genuine, OEM, and aftermarket components for
-                      different vehicle models. Our catalogue covers engine
-                      parts, brakes, suspension components, filters, electrical
-                      parts, and body parts.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setDescriptionExpanded(true)}
-                      aria-expanded="false"
-                      className="inline-block font-semibold text-[#0760bc] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0760bc]"
-                    >
-                      … Read more
-                    </button>
-                  </div>
-                )}
+                      Read More
+                    </a>
+               
               </div>
             </div>
           </div>
@@ -207,6 +189,7 @@ export function VehiclePartDetail({
           <section
             aria-label="Part image gallery"
             className="relative self-start overflow-hidden rounded-2xl border border-slate-200 bg-white lg:sticky lg:top-[calc(var(--store-header-height)+0rem)]"
+            id="overview"
           >
             <div className="relative grid min-h-[400px] w-full place-items-center sm:max-h-[460px]">
               {images[activeImage] ? (
@@ -266,8 +249,13 @@ export function VehiclePartDetail({
           </section>
           <div>
 
-            <h3 className="text-[2rem] font-bold">{part.partName}</h3>
-            <p className="text-md mt-2 text-slate-500">Part Number: {part.partNo}</p>
+            <h3 className="text-[2rem] font-bold mb-6">{part.partName}</h3>
+            <p className="text-md mt-2 text-slate-500 flex items-center gap-2">Part Number:  
+              <span className="flex items-center gap-2">
+              <span className="px-3 py-2 bg-white border border-primary rounded-md text-sm font-medium text-primary">{part.partNo}</span>
+              <span className="px-3 py-2 bg-white border border-primary rounded-md text-sm font-medium text-primary">09471M12061</span>
+              </span>
+            </p>
             <p>Illuminate the road ahead with genuine Head Lamps, Fog lamps and Bulbs. Always insist on buying Maruti Suzuki Genuine Parts</p>
 
             <section className="mt-8" aria-label="Part information">
@@ -342,16 +330,16 @@ export function VehiclePartDetail({
                   <table className="w-full border-collapse text-left text-sm">
                     <thead className="bg-slate-50 text-slate-700">
                       <tr>
-                        {["Model", "Compatibility", "Net Weight", "Dimensions (L×B×H)"].map((label) => (
+                        {["Model", "Compatibility", "Manufacturer", "Weight", "Dimensions (L×B×H)"].map((label) => (
                           <th key={label} scope="col" className="border-b border-slate-200 px-4 py-3 font-semibold">{label}</th>
                         ))}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200 text-slate-600">
                       {[
-                        ["Swift", "2011-2017, H4 halogen", "0.0229 kg", "4.7 × 4.7 × 7.0"],
-                        ["Celerio", "2015-2021, H4 halogen", "0.0229 kg", "4.7 × 4.7 × 7.1"],
-                        ["Wagon R", "2015-2021, H4 halogen", "0.0229 kg", "4.7 × 4.7 × 7.1"]
+                        ["Swift", "2011-2017, H4 halogen", "64193", "0.0229 kg", "4.7 × 4.7 × 7.0 cm"],
+                        ["Celerio", "2015-2021, H4 halogen", "64193ULT", "0.0229 kg", "4.7 × 4.7 × 7.1 cm"],
+                        ["Wagon R", "2015-2021, H4 halogen", "64193NL", "0.0229 kg", "4.7 × 4.7 × 7.1 cm"]
                       ].map((row) => (
                         <tr key={row[0]}>
                           {row.map((value, index) => <td key={index} className="whitespace-nowrap px-4 py-3">{value}</td>)}
@@ -516,6 +504,15 @@ export function VehiclePartDetail({
                 </p>
               )}
             </section>
+
+              <section className="pt-3">
+                <div className="flex gap-3 items-center">
+                    Tags :
+                    <div className="px-3 py-2 bg-white border border-slate-200 rounded-md text-sm font-medium text-slate-500">H4 Ultra Life Headlight Bulb</div>
+                    <div className="px-3 py-2 bg-white border border-slate-200 rounded-md text-sm font-medium text-slate-500">H4 Night Breaker Laser Headlight Bulb</div>
+                </div>
+              </section>
+
           </div>
         </div>
       </div>

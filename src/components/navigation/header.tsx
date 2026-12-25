@@ -197,7 +197,7 @@ export function Header({
           </div>
           <div className={`border-t border-slate-200 ${isPinned ? "shadow-xl" : ""}`}>
             <div
-              className={`relative mx-auto flex h-(--store-nav-height) container items-center justify-between gap-3 bg-white px-3 py-2 sm:px-5 lg:px-3`}
+              className={`relative mx-auto flex h-(--store-nav-height) container items-center justify-between gap-3 bg-white px-3 py-2 sm:px-5 lg:px-3 ${isHome ? "" : "border-b border-slate-200"}`}
             >
               <div className="flex min-w-0 flex-col items-start">
                 <Link
@@ -414,6 +414,12 @@ function CartDrawerContents({
                     </div>
                     <p className="mt-1 text-sm text-slate-700">
                       {item.description}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      Brand: {item.brand || "—"} · Car Make: {item.carMake || item.vehicle || "—"} · Origin: {item.partsOrigin || "—"}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      Category: {item.partsCategory || item.productType || "—"} · Sub Category: {item.partsSubCategory || item.assemblyName || "—"}
                     </p>
                     {item.source !== "bom" && (
                       <p className="mt-1 truncate text-xs text-slate-500">

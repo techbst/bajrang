@@ -317,7 +317,7 @@ export function PartsSearchResults({
 
   return (
     <main className="min-h-[65vh]">
-      <PartsSearchHero showSearch={true} />
+      {/* <PartsSearchHero showSearch={true} /> */}
 
       <div className="container-narrow container py-20">
         <header className="text-center">

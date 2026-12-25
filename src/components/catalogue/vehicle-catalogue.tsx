@@ -70,6 +70,10 @@ export function VehicleCatalogue({
       description: part.partName,
       productType: part.partCategory ?? "Spare part",
       brand,
+      carMake: brand,
+      partsOrigin: part.makeType ?? "",
+      partsCategory: part.partCategory ?? "",
+      partsSubCategory: part.partSubcategory ?? "",
       vehicle,
       assemblyCode: "",
       assemblyName: part.partSubcategory ?? "Vehicle parts"

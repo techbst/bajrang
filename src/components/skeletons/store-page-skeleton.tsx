@@ -47,7 +47,7 @@ export function StorePageSkeleton({ variant = "catalogue" }: { variant?: "home" 
         </>
       ) : variant === "checkout" || variant === "cart" ? (
         <>
-        <PartsSearchHeroSkeleton />
+        {/* <PartsSearchHeroSkeleton /> */}
         <div className="container space-y-3 pt-10">
           <Skeleton className="h-3 w-28" />
           <Skeleton className="h-9 w-64 max-w-full" />

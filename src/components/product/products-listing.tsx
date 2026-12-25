@@ -685,7 +685,7 @@ export function ProductsListing() {
 
   return (
     <main className="min-h-[70vh] bg-[#f7f9fc]">
-      <PartsSearchHero />
+      {/* <PartsSearchHero /> */}
       <div className="container py-8 sm:py-12">
         <header className="mb-8">
           <p className="text-primary text-center text-xs font-bold tracking-[0.18em] uppercase">

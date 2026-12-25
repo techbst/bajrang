@@ -55,11 +55,10 @@ export function AccountDashboard() {
   return (
     <main className="min-h-[65vh] bg-slate-50 pb-14">
       {/* <PartsSearchHero /> */}
-      <div className="container pt-28">
+      <div className="container pt-12">
         <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Bajrang Auto Parts</p>
-            <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">My Account</h1>
+            <h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">My Account</h1>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Manage your business profile and keep track of your quote requests.</p>
           </div>
           <Button type="button" variant="outline" onClick={handleLogout} disabled={loggingOut} className="w-full gap-2 border-slate-300 bg-white text-slate-700 hover:border-primary hover:bg-primary hover:text-white sm:w-auto">
