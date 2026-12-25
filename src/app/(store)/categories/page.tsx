@@ -24,7 +24,7 @@ export default async function CategoriesPage({ searchParams }: { searchParams: P
   const brands = await getCatalogueBrands(active);
 
   return <main className="min-h-[65vh] bg-[#f6f9fc]">
-    <PartsSearchHero />
+    {/* <PartsSearchHero /> */}
     <section className="container py-12 sm:py-16">
       <header className="mx-auto max-w-3xl text-center">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-primary">Explore More Categories</p>

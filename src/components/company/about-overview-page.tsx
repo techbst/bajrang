@@ -113,12 +113,47 @@ const credentials = [
 export function AboutOverviewPage() {
   return (
     <>
-      <PartsSearchHero showSearch={true} />
+      <section className="relative isolate min-h-[290px] bg-[#071f3d] py-12">
+        <Image
+          width="1920"
+          height="300"
+          alt="bg"
+          src="/img/home/hero.webp"
+          className="absolute inset-0 -z-20 size-full object-cover object-[center_40%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(2,10,25,0.98)_0%,rgba(2,10,25,0.88)_42%,rgba(2,10,25,0.3)_100%)]"
+        />
+        <div className="container">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_300px] lg:gap-16">
+            <div>
+              <p className="text-primary inline-flex items-center gap-3 text-xs font-bold uppercase">
+                Bajrang Auto Parts
+                <span
+                  aria-hidden="true"
+                  className="h-px w-8 shrink-0 bg-[#0760bc]"
+                ></span>
+              </p>
 
-      <section
-        className="py-16"
-        aria-labelledby="about-intro-title"
-      >
+              <h1 className="mt-1 text-2xl leading-tight font-bold tracking-tight text-white sm:text-4xl lg:text-4xl">
+                Your Trusted Global Spare Parts Export Partner
+              </h1>
+              <div className="brand_desc mt-2 text-base leading-8 text-white/70">
+                <p>
+                  Bajrang Auto Parts Pvt. Ltd. is an India-based B2B exporter
+                  supplying Genuine, OEM, and aftermarket automotive spare
+                  parts, lubricants, tyres, and batteries to international
+                  importers, wholesalers, distributors, and automotive
+                  businesses.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16" aria-labelledby="about-intro-title">
         <Container className="grid items-center gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-16">
           <AboutReveal>
             <SectionEyebrow>About Bajrang Auto Parts</SectionEyebrow>
@@ -157,7 +192,7 @@ export function AboutOverviewPage() {
             </div>
           </AboutReveal>
           <AboutReveal delay={0.12} className="relative lg:pl-5">
-            <div className="relative aspect-[1.12/1] min-h-[340px] overflow-hidden bg-slate-100 sm:aspect-[1.18/1] rounded-lg">
+            <div className="relative aspect-[1.12/1] min-h-[340px] overflow-hidden rounded-lg bg-slate-100 sm:aspect-[1.18/1]">
               <Image
                 src="/img/home/why-choose.webp"
                 alt="Warehouse team coordinating automotive parts for export"
@@ -176,7 +211,7 @@ export function AboutOverviewPage() {
               </div>
             </div>
             <div className="absolute -right-2 -bottom-5 hidden items-center gap-3 bg-white px-5 py-4 shadow-lg ring-1 ring-slate-200 sm:flex lg:right-0">
-              <span className="text-white grid size-10 place-items-center bg-primary rounded-md">
+              <span className="bg-primary grid size-10 place-items-center rounded-md text-white">
                 <Truck className="size-5" />
               </span>
               <span className="text-sm font-bold tracking-wide text-slate-800">
@@ -188,7 +223,7 @@ export function AboutOverviewPage() {
       </section>
 
       <section
-        className="bg-primary py-16 text-white sm:py-20 lg:py-24 relative"
+        className="bg-primary relative py-16 text-white sm:py-20 lg:py-24"
         aria-labelledby="journey-title"
       >
         <video
@@ -196,19 +231,14 @@ export function AboutOverviewPage() {
           muted
           loop
           playsInline
-          className="w-full h-full object-cover absolute top-0 left-0 opacity-[0.2] z-1"
+          className="absolute top-0 left-0 z-1 h-full w-full object-cover opacity-[0.2]"
         >
           <source src="/img/video/bg-1.mp4" type="video/mp4" />
         </video>
         <Container className="relative z-1">
           <AboutReveal className="max-w-3xl">
-            <SectionEyebrow className="text-white">
-              Our Journey
-            </SectionEyebrow>
-            <h2
-              
-              className="mt-4 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl text-white"
-            >
+            <SectionEyebrow className="text-white">Our Journey</SectionEyebrow>
+            <h2 className="mt-4 text-3xl leading-tight font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
               From 100 Sq. M. to 165,000 Sq. Ft.
             </h2>
             <p className="mt-5 text-base leading-7 text-white/90">
@@ -236,7 +266,7 @@ export function AboutOverviewPage() {
                   Sq. M.
                 </span>
               </p>
-              <p className="mt-4 max-w-sm text-md leading-6 text-white/90">
+              <p className="text-md mt-4 max-w-sm leading-6 text-white/90">
                 A modest starting space and a commitment to serve automotive
                 businesses.
               </p>
@@ -254,7 +284,7 @@ export function AboutOverviewPage() {
                   Sq. Ft.
                 </span>
               </p>
-              <p className="mt-4 max-w-sm text-md leading-6 text-white/90">
+              <p className="text-md mt-4 max-w-sm leading-6 text-white/90">
                 A larger operation built to support the evolving needs of global
                 trade partners.
               </p>
@@ -266,33 +296,24 @@ export function AboutOverviewPage() {
               alt="Warehouse storage and automotive order handling"
               fill
               sizes="100vw"
-              className="object-cover rounded-lg"
+              className="rounded-lg object-cover"
             />
-         
-           
           </AboutReveal>
         </Container>
       </section>
 
-      
-
-      <section
-        className="pt-20"
-        aria-labelledby="commitment-title"
-      >
+      <section className="pt-20" aria-labelledby="commitment-title">
         <Container>
           <AboutReveal>
-            <div className="mx-auto grid w-full max-w-[1920px] overflow-hidden bg-[#fff]  lg:min-h-[350px] lg:grid-cols-2">
+            <div className="mx-auto grid w-full max-w-[1920px] overflow-hidden bg-[#fff] lg:min-h-[350px] lg:grid-cols-2">
               <div className="relative min-h-[220px] overflow-hidden sm:min-h-[280px] lg:min-h-[350px]">
                 <Image
                   src="/img/about/our-commitment.webp"
                   alt="Built Around Your Business Requirements"
                   fill
                   sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="object-cover object-[78%_center] rounded-lg"
+                  className="rounded-lg object-cover object-[78%_center]"
                 />
-                
-             
               </div>
 
               <div className="flex flex-col justify-center px-6 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10 xl:px-14">
@@ -306,22 +327,23 @@ export function AboutOverviewPage() {
                   Built Around Your Business Requirements
                 </h2>
                 <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-                  We understand the importance of dependable sourcing, consistent
-                  product specifications, efficient order coordination, and clear
-                  communication in international B2B trade. Our goal is to build
-                  long-term partnerships by understanding our customers&apos; business
-                  requirements and supporting their supply needs.
+                  We understand the importance of dependable sourcing,
+                  consistent product specifications, efficient order
+                  coordination, and clear communication in international B2B
+                  trade. Our goal is to build long-term partnerships by
+                  understanding our customers&apos; business requirements and
+                  supporting their supply needs.
                 </p>
 
                 <ul className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-2">
                   {principles.map(({ title, icon: Icon }, index) => (
                     <li
                       key={title}
-                      className={`flex min-w-0 items-center gap-2.5 sm:gap-3 `}
+                      className={`flex min-w-0 items-center gap-2.5 sm:gap-3`}
                     >
                       <Icon
                         aria-hidden="true"
-                        className="size-6 shrink-0 text-primary sm:size-7"
+                        className="text-primary size-6 shrink-0 sm:size-7"
                         strokeWidth={1.8}
                       />
                       <span className="text-xs leading-snug font-semibold text-black sm:text-sm">
@@ -336,21 +358,18 @@ export function AboutOverviewPage() {
         </Container>
       </section>
 
-      <section
-        className="pt-10"
-        aria-label="Mission and vision"
-      >
+      <section className="pt-10" aria-label="Mission and vision">
         <Container>
           <div className="grid gap-6 lg:grid-cols-2 lg:gap-0">
-            <AboutReveal className="relative overflow-hidden border border-slate-200 bg-slate-200 p-7  sm:p-10 lg:p-12 rounded-l-lg">
-              <Target className="size-7 text-primary" />
-              <SectionEyebrow className="mt-6 text-primary">
+            <AboutReveal className="relative overflow-hidden rounded-l-lg border border-slate-200 bg-slate-200 p-7 sm:p-10 lg:p-12">
+              <Target className="text-primary size-7" />
+              <SectionEyebrow className="text-primary mt-6">
                 Our Mission
               </SectionEyebrow>
               <h2 className="mt-3 text-2xl leading-tight font-bold sm:text-3xl">
                 Supporting Global Automotive Businesses
               </h2>
-              <p className="mt-4 max-w-xl text-sm leading-7 sm:text-base text-slate-600">
+              <p className="mt-4 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
                 To supply global automotive businesses with a comprehensive
                 range of automotive spare parts and related products through
                 quality-focused sourcing, dependable service, and efficient
@@ -365,7 +384,7 @@ export function AboutOverviewPage() {
             </AboutReveal>
             <AboutReveal
               delay={0.1}
-              className="relative overflow-hidden border border-slate-200 bg-slate-950 p-7 sm:p-10 lg:p-12  rounded-r-lg"
+              className="relative overflow-hidden rounded-r-lg border border-slate-200 bg-slate-950 p-7 sm:p-10 lg:p-12"
             >
               <Eye className="text-primary size-7" />
               <SectionEyebrow className="mt-6">Our Vision</SectionEyebrow>
@@ -390,7 +409,7 @@ export function AboutOverviewPage() {
       </section>
 
       <section
-        className=" bg-white py-16 sm:py-20 lg:py-24"
+        className="bg-white py-16 sm:py-20 lg:py-24"
         aria-labelledby="values-title"
       >
         <Container>
@@ -410,20 +429,23 @@ export function AboutOverviewPage() {
                 delay={index * 0.055}
                 className="border-b border-slate-200 py-5 sm:py-6"
               >
-                <div className="size-14 flex items-center justify-center bg-primary rounded-lg">
-                <Icon className="text-white size-8" strokeWidth={1.7} />
+                <div className="bg-primary flex size-14 items-center justify-center rounded-lg">
+                  <Icon className="size-8 text-white" strokeWidth={1.7} />
                 </div>
                 <h3 className="mt-5 text-lg leading-snug font-semibold text-slate-900">
                   {title}
                 </h3>
-                <p className="mt-2 text-md leading-6 text-slate-600">{text}</p>
+                <p className="text-md mt-2 leading-6 text-slate-600">{text}</p>
               </AboutReveal>
             ))}
           </div>
         </Container>
       </section>
 
-      <section className="py-16 sm:py-20 bg-primary/10" aria-labelledby="credentials-title">
+      <section
+        className="bg-primary/10 py-16 sm:py-20"
+        aria-labelledby="credentials-title"
+      >
         <Container>
           <AboutReveal className="mx-auto max-w-3xl text-center">
             <SectionEyebrow align="center">

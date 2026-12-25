@@ -242,9 +242,9 @@ export function BrandCatalogue({
                 ></span>
               </p>
 
-              <h2 className="mt-1 text-2xl leading-tight font-bold tracking-tight text-white sm:text-4xl lg:text-4xl">
+              <h1 className="mt-1 text-2xl leading-tight font-bold tracking-tight text-white sm:text-4xl lg:text-4xl">
                 {brand} Genuine Spare Parts Catalogue
-              </h2>
+              </h1>
               <div className="brand_desc mt-2 text-base leading-8 text-white/70">
                 {descriptionExpanded ? (
                   <>

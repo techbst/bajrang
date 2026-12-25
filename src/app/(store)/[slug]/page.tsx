@@ -46,7 +46,7 @@ export default async function CmsPage({
       <article className="m-0 w-full p-0">
         <h1 className="sr-only">{page.metaTitle}</h1>
         {/* { (await params).slug === "test" && <PartsSearchHero showSearch={true} /> } */}
-        <PartsSearchHero showSearch={true} />
+        {/* <PartsSearchHero showSearch={true} /> */}
         <div className="cms-page-content m-0 w-full p-0" dangerouslySetInnerHTML={{ __html: page.content }} />
       </article>
     </main>

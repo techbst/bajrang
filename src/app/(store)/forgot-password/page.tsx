@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <main className="bg-slate-50">
-      <PartsSearchHero />
+      {/* <PartsSearchHero /> */}
 
       <div className="container grid max-w-[1200px] gap-8 pt-28 pb-20 lg:grid-cols-[minmax(0,1fr)_minmax(340px,0.78fr)] lg:items-stretch">
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9 lg:p-11">

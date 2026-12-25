@@ -5,7 +5,7 @@ import {
   Globe2,
   Handshake,
   HeartHandshake,
-  Scale,
+  Scale
 } from "lucide-react";
 import { Container } from "@/components/common/container";
 import { SectionEyebrow } from "@/components/common/section-eyebrow";
@@ -28,7 +28,7 @@ const achievements = [
     description:
       "Star Export House status is awarded to exporters who excel in international trade and successfully achieve the prescribed minimum export performance over a qualifying period. Receiving Star Export House accreditation from the Government of India in 2018 was a significant milestone in our journey.",
     logo: "/img/recognitions/DGFT.webp",
-    logoAlt: "AEO, Indian Customs",
+    logoAlt: "AEO, Indian Customs"
   },
   {
     title: "ISO 9001:2015 Certified",
@@ -36,7 +36,7 @@ const achievements = [
     description:
       "In a global marketplace, checks and balances are essential. Quality certification helps buyers identify suppliers committed to quality management standards. We are an ISO 9001:2015 certified company by International Accreditation Service (IAS).",
     logo: "/img/recognitions/iso.webp",
-    logoAlt: "AEO, Indian Customs",
+    logoAlt: "AEO, Indian Customs"
   },
   {
     title: "FIEO Associate Member",
@@ -44,8 +44,7 @@ const achievements = [
     description:
       "The Federation of Indian Export Organisations (FIEO) is the apex trade promotion organisation set up by the Ministry of Commerce, Government of India. We are proud to be an Associate Member of FIEO.",
     logo: "/img/recognitions/fieo.webp",
-    logoAlt: "Federation of Indian Export Organisations",
-    
+    logoAlt: "Federation of Indian Export Organisations"
   },
   {
     title: "MSME Registered Member",
@@ -53,8 +52,7 @@ const achievements = [
     description:
       "The Ministry of Micro, Small and Medium Enterprises (MSME) is a Government of India body supporting the growth and development of micro, small, and medium enterprises. We are registered as a member of MSME.",
     logo: "/img/recognitions/msme.webp",
-    logoAlt: "Ministry of Micro, Small and Medium Enterprises",
-
+    logoAlt: "Ministry of Micro, Small and Medium Enterprises"
   },
   {
     title: "Indian Industries Association (IIA)",
@@ -62,8 +60,7 @@ const achievements = [
     description:
       "Indian Industries Association (IIA) is a representative body of MSMEs and a reputed chamber of commerce that supports businesses, including exporters, with various industry-related services. We are proud members of the Indian Industries Association.",
     logo: "/img/recognitions/iia.webp",
-    logoAlt: "Indian Industries Association",
-
+    logoAlt: "Indian Industries Association"
   },
   {
     title: "Registered Intellectual Property",
@@ -71,8 +68,7 @@ const achievements = [
     description:
       "Our company has registered the Intellectual Property (IP) of its logo to establish a distinctive brand identity and protect our name from unauthorised use and misuse.",
     logo: "/img/recognitions/affe.webp",
-    logoAlt: "Intellectual Property India",
-
+    logoAlt: "Intellectual Property India"
   },
   {
     title: "Featured by INFOMEDIA 18",
@@ -80,8 +76,7 @@ const achievements = [
     description:
       "INFOMEDIA 18 is a large media and publishing house in India with a magazine named Aftermarket. We are delighted that they selected our company to feature our journey of success and recognise our reputation for ethical business practices.",
     logo: "/img/recognitions/infomedia.webp",
-    logoAlt: "Infomedia 18",
-
+    logoAlt: "Infomedia 18"
   }
 ];
 
@@ -95,9 +90,41 @@ const principles = [
 export function RecognitionsPage() {
   return (
     <main className="bg-white">
-      <PartsSearchHero showSearch={true} />
+      <section className="relative isolate min-h-[290px] bg-[#071f3d] py-12">
+        <Image
+          width="1920"
+          height="300"
+          alt="bg"
+          src="/img/home/hero.webp"
+          className="absolute inset-0 -z-20 size-full object-cover object-[center_40%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(2,10,25,0.98)_0%,rgba(2,10,25,0.88)_42%,rgba(2,10,25,0.3)_100%)]"
+        />
+        <div className="container">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_300px] lg:gap-16">
+            <div>
+              <p className="text-primary inline-flex items-center gap-3 text-xs font-bold uppercase">
+                Bajrang Auto Parts
+                <span
+                  aria-hidden="true"
+                  className="h-px w-8 shrink-0 bg-[#0760bc]"
+                ></span>
+              </p>
+
+              <h1 className="mt-1 text-2xl leading-tight font-bold tracking-tight text-white sm:text-4xl lg:text-4xl">
+                Recognised for Excellence. Built on Trust.
+              </h1>
+              <div className="brand_desc mt-2 text-base leading-8 text-white/70">
+                <p>Our achievements reflect our commitment to professional business practices, trusted partnerships, and excellence in global automotive spare parts exports. These recognitions mark important milestones in our journey and continued growth.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       <section
-        className="relative isolate overflow-hidden bg-[#fff] border-b border-slate-200"
+        className="relative isolate overflow-hidden border-b border-slate-200 bg-[#fff]"
         aria-labelledby="recognitions-hero-title"
       >
         {/* <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(7,96,188,0.38),transparent_55%)]" /> */}
@@ -106,10 +133,7 @@ export function RecognitionsPage() {
             <SectionEyebrow className="text-primary">
               Our Recognitions
             </SectionEyebrow>
-            <h1
-              
-              className="mt-4 max-w-3xl text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl"
-            >
+            <h1 className="mt-4 max-w-3xl text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
               Recognised for Our Commitment. Trusted for Our Excellence.
             </h1>
             <p className="mt-4 text-base leading-7 font-semibold text-slate-600 sm:text-lg">
@@ -124,16 +148,19 @@ export function RecognitionsPage() {
               spare parts export sector.
             </p>
             <p className="mt-5 flex items-center gap-2 text-sm font-semibold text-black">
-              Milestones built through trust, professional practice, and partnership.
+              Milestones built through trust, professional practice, and
+              partnership.
             </p>
           </AboutReveal>
 
-          <AboutReveal
-            delay={0.12}
-            className="relative mx-auto w-full"
-          >
-           <Image src="/img/recognitions/award.webp" alt="Awards" width={800} height={800} className="rounded-lg"/>
-            
+          <AboutReveal delay={0.12} className="relative mx-auto w-full">
+            <Image
+              src="/img/recognitions/award.webp"
+              alt="Awards"
+              width={800}
+              height={800}
+              className="rounded-lg"
+            />
           </AboutReveal>
         </Container>
       </section>
@@ -213,16 +240,11 @@ export function RecognitionsPage() {
           <div className="mt-9 grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:mt-12 lg:grid-cols-4">
             {achievements.map((item, index) => {
               const Icon = item.icon;
-              
+
               return (
-                <AboutReveal
-                  key={item.title}
-                  delay={(index % 4) * 0.055}
-                
-                >
-                  <article className="group hover:border-primary/40 flex h-full flex-col border border-slate-200 bg-white p-5 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(7,36,70,0.10)] sm:p-6 rounded-lg">
+                <AboutReveal key={item.title} delay={(index % 4) * 0.055}>
+                  <article className="group hover:border-primary/40 flex h-full flex-col rounded-lg border border-slate-200 bg-white p-5 transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(7,36,70,0.10)] sm:p-6">
                     <div className="flex min-h-24 items-center justify-between gap-4 border-b border-slate-100 pb-4 sm:min-h-28">
-                     
                       {item.logo ? (
                         <div className="flex flex-1">
                           <Image
@@ -230,7 +252,7 @@ export function RecognitionsPage() {
                             alt={item.logoAlt || ""}
                             width={260}
                             height={140}
-                            className="object-contain  max-h-[60px] !w-auto"
+                            className="max-h-[60px] !w-auto object-contain"
                           />
                         </div>
                       ) : (
@@ -241,10 +263,10 @@ export function RecognitionsPage() {
                         </span>
                       )}
                     </div>
-                    <p className="text-primary mt-4 text-[11px] font-bold tracking-[0.15em] uppercase">
+                    {/* <p className="text-primary mt-4 text-[11px] font-bold tracking-[0.15em] uppercase">
                       {item.category}
-                    </p>
-                    <h3 className="mt-2 text-md leading-snug font-bold text-slate-950 sm:text-lg">
+                    </p> */}
+                    <h3 className="text-md mt-2 leading-snug font-bold text-slate-950 sm:text-lg">
                       {item.title}
                     </h3>
                     <p className="mt-3 flex-1 text-[15px] leading-6 text-slate-600">

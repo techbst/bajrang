@@ -55,7 +55,8 @@ export function AssemblyDetail({
 
   return (
     <main className="min-h-[70vh] bg-slate-50">
-   <PartsSearchHero /> {/*
+   {/* <PartsSearchHero />  */}
+   {/*
    <Breadcrumbs brand={brand} brandSlug={brandSlug} vehicle={vehicle} vehicleSlug={vehicleSlug} assembly={assemblyCode} /> */} <div className="container pt-28 pb-20">
      <div className="mb-8">
        <section className="">

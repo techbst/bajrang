@@ -31,7 +31,7 @@ export default function BrandsPage() {
 
   return (
     <HomepageContentProvider>
-      <PartsSearchHero />
+      {/* <PartsSearchHero /> */}
       <ShopByBrand brands={data.brands} genuineBrandIds={data.brandIdsByMakeType.genuine} showViewAll={false} initialVehicleType={section === "oem" ? vehicle : null} />
       <AftermarketPartners brands={data.brands} aftermarketBrandIds={data.brandIdsByMakeType.aftermarket} initialVehicleType={section === "aftermarket" ? vehicle : null} />
     </HomepageContentProvider>

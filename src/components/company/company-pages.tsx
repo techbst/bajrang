@@ -338,7 +338,7 @@ export function ContactPage({
   const page = companyPages.contact;
   return (
     <main className="bg-[#f6f9fc] pb-12 sm:pb-16">
-      <PartsSearchHero />
+      {/* <PartsSearchHero /> */}
       <section className="border-b border-blue-100">
         <Container className="pt-28 pb-10 text-center">
           <SectionEyebrow>{page.eyebrow}</SectionEyebrow>

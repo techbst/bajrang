@@ -54,7 +54,7 @@ export function AccountDashboard() {
 
   return (
     <main className="min-h-[65vh] bg-slate-50 pb-14">
-      <PartsSearchHero />
+      {/* <PartsSearchHero /> */}
       <div className="container pt-28">
         <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
           <div>

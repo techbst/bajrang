@@ -19,7 +19,7 @@ export default async function StaticSearchProductPage({ params }: PageProps) {
 
   return (
     <main className="min-h-[70vh] bg-slate-50">
-      <PartsSearchHero />
+      {/* <PartsSearchHero /> */}
       <div className="container grid gap-8 py-16 lg:grid-cols-2">
         <div className="relative aspect-square overflow-hidden rounded-2xl border border-slate-200 bg-white p-8">
           <Image src={product.image} alt={product.name} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-contain p-8" priority />
