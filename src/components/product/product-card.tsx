@@ -45,7 +45,7 @@ export function ProductCard({ product }: ProductCardProps) {
           }).format(product.price.amount)}
         </p>
         <Button className="w-full" type="button">
-          Add to cart
+          Add to Quote
         </Button>
       </div>
     </article>

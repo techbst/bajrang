@@ -70,7 +70,7 @@ export function AssemblyDetail({
            <Link href="/contact" className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-white">Request Availability</Link>)}
          </div> {added ? <div role="status" className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
            <span className="inline-flex items-center gap-2">
-             <Check className="size-4" /> Parts added to your cart.
+             <Check className="size-4" /> Parts added to your enquiry cart.
            </span>
            <Link href="/cart" className="font-bold underline underline-offset-2">View cart</Link>
          </div> : null}

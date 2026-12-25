@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -55,6 +55,7 @@ export function Header({
   settings?: SiteSettings;
 }) {
   const router = useRouter();
+  const isHome = usePathname() === "/";
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const menuCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isPinned, setIsPinned] = useState(false);
@@ -146,188 +147,201 @@ export function Header({
         open={isCartOpen}
         onOpenChange={(open) => (open ? openCart() : closeCart())}
       >
-        <div
-          className={`pb-(--store-header-padding) ${isPinned ? "" : "px-3 sm:px-5 lg:px-6"}`}
-        >
+        <div>
           <div
             ref={topBarRef}
-            className="mx-auto flex h-(--store-top-bar-height) max-w-[1920px] items-center justify-between gap-2 px-2 py-3 text-slate-100 sm:px-4"
+            className="mx-auto max-w-[1920px] text-slate-100"
           >
-            <p className="flex min-w-0 items-center gap-2 text-xs font-semibold">
-              <Globe2
-                aria-hidden="true"
-                className="size-3.5 shrink-0 text-blue-300"
-              />
-              {settings.wholesaleText}
-              <span className="hidden opacity-80 sm:inline">
-                · Genuine Parts
-              </span>
-            </p>
-            <div className="flex shrink-0 items-center gap-3 text-xs sm:gap-5">
-              <a
-                href={`tel:${settings.phone.replace(/\s|-/g, "")}`}
-                aria-label="Call +91 971-8346-347"
-                className="inline-flex items-center gap-1.5"
-              >
-                <Phone aria-hidden="true" className="size-3.5 text-blue-300" />
-                <span>{settings.phone}</span>
-              </a>
-              <a
-                href={`mailto:${settings.email}`}
-                aria-label="Email info@bajrangautoparts.com"
-                className="inline-flex items-center gap-1.5"
-              >
-                <Mail aria-hidden="true" className="size-3.5 text-blue-300" />
-                <span>{settings.email}</span>
-              </a>
+            <div className={`pb-(--store-header-padding) container flex items-center justify-between gap-2 ${isPinned ? "py-0" : "pt-2 pb-2"}`}>
+
+              <p className="flex min-w-0 items-center gap-2 text-xs font-semibold !mb-0">
+                <Globe2
+                  aria-hidden="true"
+                  // className="size-3.5 shrink-0 text-blue-300"
+                  className={`size-3.5 shrink-0 ${isHome ? "text-blue-300" : "text-primary"}`}
+                />
+                <span className={`${isHome ? "text-white" : "text-black"}`}>
+                  {settings.wholesaleText}
+                </span>
+                <span
+                  className={`hidden opacity-80 sm:inline ${isHome ? "text-white" : "text-black"}`}
+                >
+                  · Genuine Parts
+                </span>
+              </p>
+              <div className="flex shrink-0 items-center gap-3 text-xs sm:gap-5">
+                <a
+                  href={`tel:${settings.phone.replace(/\s|-/g, "")}`}
+                  aria-label="Call +91 971-8346-347"
+                  className={`inline-flex items-center gap-1.5 ${isHome ? "text-white" : "text-black"}`}
+                >
+                  <Phone
+                    aria-hidden="true"
+                    className={`size-3.5 ${isHome ? "text-blue-300" : "text-primary"}`}
+                  />
+                  <span>{settings.phone}</span>
+                </a>
+                <a
+                  href={`mailto:${settings.email}`}
+                  aria-label="Email info@bajrangautoparts.com"
+                  className={`inline-flex items-center gap-1.5 ${isHome ? "text-white" : "text-black"}`}
+                >
+                  <Mail
+                    aria-hidden="true"
+                    className={`size-3.5 ${isHome ? "text-blue-300" : "text-primary"}`}
+                  />
+                  <span>{settings.email}</span>
+                </a>
+              </div>
             </div>
           </div>
-
-          <div
-            className={`relative mx-auto flex h-(--store-nav-height) items-center justify-between gap-3 border-slate-200 bg-white py-2 shadow-md ${isPinned ? "w-full border-b px-6 sm:px-10 lg:px-12" : "max-w-[1920px] rounded-xl border px-3 sm:px-5 lg:px-3"}`}
-          >
-            <div className="flex min-w-0 flex-col items-start">
-              <Link
-                href="/"
-                className="flex min-w-0 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0760BC]"
-                aria-label={`${siteConfig.name} home`}
-              >
-                <img
-                  src={settings.logoUrl}
-                  alt={siteConfig.name}
-                  className="h-auto w-60 max-w-full sm:w-72 2xl:w-80"
-                />
-              </Link>
-            </div>
-            <nav
-              className="ml-auto hidden shrink-0 items-center gap-1 xl:flex"
-              aria-label="Primary navigation"
+          <div className={`border-t border-slate-200 ${isPinned ? "shadow-xl" : ""}`}>
+            <div
+              className={`relative mx-auto flex h-(--store-nav-height) container items-center justify-between gap-3 bg-white px-3 py-2 sm:px-5 lg:px-3`}
             >
-              {navItemsBeforeProducts.map((item) => (
+              <div className="flex min-w-0 flex-col items-start">
                 <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpenMenu(null)}
-                  className={navigationItemClass}
+                  href="/"
+                  className="flex min-w-0 items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0760BC]"
+                  aria-label={`${siteConfig.name} home`}
                 >
-                  {item.name}
+                  <img
+                    src={settings.logoUrl}
+                    alt={siteConfig.name}
+                    className="h-auto w-60 max-w-full sm:w-72 2xl:w-80"
+                  />
                 </Link>
-              ))}
-              <div
-                onMouseEnter={keepProductsOpen}
-                onMouseLeave={delayProductsClose}
-                onBlur={(event) => {
-                  if (!event.currentTarget.contains(event.relatedTarget)) {
-                    setOpenMenu(null);
-                  }
-                }}
+              </div>
+              <nav
+                className="ml-auto hidden shrink-0 items-center gap-1 xl:flex"
+                aria-label="Primary navigation"
               >
-                <div>
-                  <button
-                    type="button"
-                    aria-expanded={openMenu === "parts"}
-                    onClick={() => router.push("/products")}
+                {navItemsBeforeProducts.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setOpenMenu(null)}
                     className={navigationItemClass}
                   >
-                    {settings.productLabel}
-                    <ChevronDown
-                      aria-hidden="true"
-                      className={`size-3.5 transition ${openMenu === "parts" ? "rotate-180" : ""}`}
-                    />
-                  </button>
-                  {openMenu === "parts" ? (
-                    <MegaMenu
-                      onNavigate={() => setOpenMenu(null)}
-                      onMouseEnter={keepProductsOpen}
-                      onMouseLeave={delayProductsClose}
-                    />
-                  ) : null}
+                    {item.name}
+                  </Link>
+                ))}
+                <div
+                  onMouseEnter={keepProductsOpen}
+                  onMouseLeave={delayProductsClose}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
+                      setOpenMenu(null);
+                    }
+                  }}
+                >
+                  <div>
+                    <button
+                      type="button"
+                      aria-expanded={openMenu === "parts"}
+                      onClick={() => router.push("/products")}
+                      className={navigationItemClass}
+                    >
+                      {settings.productLabel}
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`size-3.5 transition ${openMenu === "parts" ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    {openMenu === "parts" ? (
+                      <MegaMenu
+                        onNavigate={() => setOpenMenu(null)}
+                        onMouseEnter={keepProductsOpen}
+                        onMouseLeave={delayProductsClose}
+                      />
+                    ) : null}
+                  </div>
+                  <AnimatePresence>{null}</AnimatePresence>
                 </div>
-                <AnimatePresence>{null}</AnimatePresence>
-              </div>
-              {navItemsAfterProducts.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpenMenu(null)}
-                  className={navigationItemClass}
-                >
-                  {item.name}
-                </Link>
-              ))}
-              {isAuthenticated ? (
-                <UserMenu
-                  user={user ?? { name: "My Account", email: "" }}
-                  onLogout={handleLogout}
-                />
-              ) : (
-                <Link
-                  href="/login"
-                  onClick={() => setOpenMenu(null)}
-                  className="site-action border-primary text-primary focus-visible:outline-primary flex h-[49px] items-center gap-3 rounded-md border bg-white px-5 py-2 text-left font-semibold transition hover:border-black hover:bg-black hover:text-white focus-visible:outline-2"
-                >
-                  {settings.signInText}
-                  <LogIn aria-hidden="true" className="size-4" />
-                </Link>
-              )}
+                {navItemsAfterProducts.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setOpenMenu(null)}
+                    className={navigationItemClass}
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+                {isAuthenticated ? (
+                  <UserMenu
+                    user={user ?? { name: "My Account", email: "" }}
+                    onLogout={handleLogout}
+                  />
+                ) : (
+                  <Link
+                    href="/login"
+                    onClick={() => setOpenMenu(null)}
+                    className="site-action border-primary text-primary focus-visible:outline-primary flex h-[49px] items-center gap-3 rounded-md border bg-white px-5 py-2 text-left font-semibold transition hover:border-black hover:bg-black hover:text-white focus-visible:outline-2"
+                  >
+                    {settings.signInText}
+                    <LogIn aria-hidden="true" className="size-4" />
+                  </Link>
+                )}
 
-              {cartItemCount > 0 ? (
-                <button
-                  type="button"
-                  onClick={openCart}
-                  aria-label={`Open cart with ${cartItemCount} ${cartItemCount === 1 ? "part" : "parts"}`}
-                  className="bg-primary flex h-[49px] items-center rounded-md pr-5 pl-3"
-                >
-                  <div className="relative flex size-9 items-center text-white">
-                    <ShoppingCart
-                      aria-hidden="true"
-                      size={21}
-                      strokeWidth={1.8}
-                    />
-                  </div>
-
-                  <div className="flex flex-col">
-                    <span className="text-sm leading-5 font-semibold text-white">
-                      {settings.cartText}
-                    </span>
-                    <span className="text-left text-xs leading-4 text-white">
-                      {cartItemCount} {cartItemCount === 1 ? "Part" : "Parts"}
-                    </span>
-                  </div>
-                  <span className="absolute -top-2 -right-3 flex size-6 items-center justify-center rounded-full border-2 border-white bg-black text-[10px] font-bold text-white">
-                    {cartItemCount}
-                  </span>
-                </button>
-              ) : null}
-            </nav>
-            <div className="shrink-0 xl:hidden">
-              <Sheet>
-                <SheetTrigger asChild>
+                {cartItemCount > 0 ? (
                   <button
                     type="button"
-                    aria-label="Open navigation"
-                    className={headerIconButtonClass}
+                    onClick={openCart}
+                    aria-label={`Open cart with ${cartItemCount} ${cartItemCount === 1 ? "part" : "parts"}`}
+                    className="bg-primary flex h-[49px] items-center rounded-md pr-5 pl-3"
                   >
-                    <Menu aria-hidden="true" className="size-[18px]" />
+                    <div className="relative flex size-9 items-center text-white">
+                      <ShoppingCart
+                        aria-hidden="true"
+                        size={21}
+                        strokeWidth={1.8}
+                      />
+                    </div>
+
+                    <div className="flex flex-col">
+                      <span className="text-sm leading-5 font-semibold text-white">
+                        {settings.cartText}
+                      </span>
+                      <span className="text-left text-xs leading-4 text-white">
+                        {cartItemCount} {cartItemCount === 1 ? "Part" : "Parts"}
+                      </span>
+                    </div>
+                    <span className="absolute -top-2 -right-3 flex size-6 items-center justify-center rounded-full border-2 border-white bg-black text-[10px] font-bold text-white">
+                      {cartItemCount}
+                    </span>
                   </button>
-                </SheetTrigger>
-                <SheetContent className="overflow-y-auto p-0">
-                  <div className="p-6">
-                    <SheetHeader>
-                      <SheetTitle className="text-left text-xl">
-                        BAJRANG<span className="text-[#0760BC]">.</span>
-                      </SheetTitle>
-                      <SheetDescription className="text-left">
-                        Genuine parts. Global supply.
-                      </SheetDescription>
-                    </SheetHeader>
-                    <MobileNavigation
-                      isAuthenticated={isAuthenticated}
-                      settings={settings}
-                    />
-                  </div>
-                </SheetContent>
-              </Sheet>
+                ) : null}
+              </nav>
+              <div className="shrink-0 xl:hidden">
+                <Sheet>
+                  <SheetTrigger asChild>
+                    <button
+                      type="button"
+                      aria-label="Open navigation"
+                      className={headerIconButtonClass}
+                    >
+                      <Menu aria-hidden="true" className="size-[18px]" />
+                    </button>
+                  </SheetTrigger>
+                  <SheetContent className="overflow-y-auto p-0">
+                    <div className="p-6">
+                      <SheetHeader>
+                        <SheetTitle className="text-left text-xl">
+                          BAJRANG<span className="text-[#0760BC]">.</span>
+                        </SheetTitle>
+                        <SheetDescription className="text-left">
+                          Genuine parts. Global supply.
+                        </SheetDescription>
+                      </SheetHeader>
+                      <MobileNavigation
+                        isAuthenticated={isAuthenticated}
+                        settings={settings}
+                      />
+                    </div>
+                  </SheetContent>
+                </Sheet>
+              </div>
             </div>
           </div>
         </div>
@@ -372,7 +386,9 @@ function CartDrawerContents({
           <span className="grid size-14 place-items-center rounded-full bg-slate-100 text-slate-400">
             <ShoppingBag className="size-6" />
           </span>
-          <p className="mt-4 font-bold text-slate-900">Your cart is empty</p>
+          <p className="mt-4 font-bold text-slate-900">
+            Your enquiry cart is empty
+          </p>
           <p className="mt-1 max-w-xs text-sm leading-5 text-slate-500">
             Add parts from a vehicle assembly to build your enquiry list.
           </p>

@@ -6,6 +6,7 @@ import { PartsSearchHero } from "@/components/catalogue/parts-search-hero";
 import { getImageUrl } from "@/lib/image-url";
 import { useCatalogueCartStore } from "@/stores/catalogue-cart-store";
 import { useCartStore } from "@/stores/cart-store";
+import Image from "next/image";
 type Part = {
   id: string;
   partName: string;
@@ -23,8 +24,8 @@ export function VehicleCatalogue({
   vehicle,
   vehicleSlug,
   parts,
-  categories
-  ,initialCategory
+  categories,
+  initialCategory
 }: {
   brand: string;
   brandSlug: string;
@@ -34,18 +35,28 @@ export function VehicleCatalogue({
   categories: string[];
   initialCategory?: string;
 }) {
-  const [active, setActive] = useState(() => categories.find((category) => category.toLocaleLowerCase() === initialCategory?.toLocaleLowerCase()) ?? "All");
+  const [active, setActive] = useState(
+    () =>
+      categories.find(
+        (category) =>
+          category.toLocaleLowerCase() === initialCategory?.toLocaleLowerCase()
+      ) ?? "All"
+  );
   const [q, setQ] = useState("");
-  const [activeMakeType, setActiveMakeType] = useState<"all" | "genuine" | "aftermarket">("all");
+  const [activeMakeType, setActiveMakeType] = useState<
+    "all" | "genuine" | "aftermarket"
+  >("all");
   const [addedPart, setAddedPart] = useState<string | null>(null);
   const addItem = useCatalogueCartStore((s) => s.addItem);
   const openCart = useCartStore((s) => s.openCart);
+  const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const filtered = useMemo(
     () =>
       parts.filter(
         (p) =>
           (active === "All" || p.partCategory === active) &&
-          (activeMakeType === "all" || p.makeType?.trim().toLowerCase() === activeMakeType) &&
+          (activeMakeType === "all" ||
+            p.makeType?.trim().toLowerCase() === activeMakeType) &&
           (!q ||
             `${p.partName} ${p.partNo ?? ""}`
               .toLowerCase()
@@ -68,33 +79,86 @@ export function VehicleCatalogue({
   }
   return (
     <main className="bg-[#f6f9fc]">
-      <PartsSearchHero />
-      <section className="container py-12 mt-20">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-primary text-xs font-bold tracking-wider uppercase">
-              {brand} · Parts Catalogue
-            </p>
-            <h1 className="mt-3 text-3xl font-bold text-[#102b4c]">
-              {brand} {vehicle} Spare Parts
-            </h1>
+      {/* <PartsSearchHero /> */}
+      <section className="relative isolate min-h-[290px] bg-[#071f3d] py-12">
+        <Image
+          width="1920"
+          height="300"
+          alt="bg"
+          src="/img/home/hero.webp"
+          className="absolute inset-0 -z-20 size-full object-cover object-[center_40%]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(2,10,25,0.98)_0%,rgba(2,10,25,0.88)_42%,rgba(2,10,25,0.3)_100%)]"
+        />
+        <div className="container flex items-center justify-between">
+          <div className="grid items-center gap-10 lg:grid-cols-[1fr_300px] lg:gap-16">
+            <div>
+              <p className="text-primary inline-flex items-center gap-3 text-xs font-bold uppercase">
+                {brand} · Parts Catalogue
+                <span
+                  aria-hidden="true"
+                  className="h-px w-8 shrink-0 bg-[#0760bc]"
+                ></span>
+              </p>
+              <h1 className="mt-3 text-3xl font-bold text-[#fff]">
+                {brand} {vehicle} Spare Parts
+              </h1>
+
+              <div className="brand_desc mt-2 text-base leading-8 text-white/70">
+                {descriptionExpanded ? (
+                  <>
+                    <p>
+                      Explore a wide range of Hyundai 2021 spare parts,
+                      including genuine, OEM, and aftermarket components for
+                      different vehicle models. Our catalogue covers engine
+                      parts, brakes, suspension components, filters, electrical
+                      parts, and body parts.
+                    </p>
+                    <p className="mt-2">
+                      Bajrang Auto Parts helps importers, wholesalers, and
+                      distributors source quality Hyundai spare parts from India
+                      with bulk supply options and reliable export support.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setDescriptionExpanded(false)}
+                      aria-expanded="true"
+                      className="mt-1 font-semibold text-[#0760bc] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0760bc]"
+                    >
+                      Read less
+                    </button>
+                  </>
+                ) : (
+                  <div>
+                    <p className="line-clamp-2">
+                      Explore a wide range of Hyundai 2021 spare parts,
+                      including genuine, OEM, and aftermarket components for
+                      different vehicle models. Our catalogue covers engine
+                      parts, brakes, suspension components, filters, electrical
+                      parts, and body parts.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setDescriptionExpanded(true)}
+                      aria-expanded="false"
+                      className="inline-block font-semibold text-[#0760bc] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0760bc]"
+                    >
+                      … Read more
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
           </div>
-          <Link
-            href="/contact#enquiry-form"
-            className="bg-primary rounded-xl px-6 py-3 text-sm font-bold text-white"
-          >
-            Request Availability
-          </Link>
         </div>
       </section>
       <section className="border-y border-slate-200 bg-white py-12">
         <div className="container">
-          <div className="mb-7 flex items-end justify-between">
+          <div className="mb-3 flex items-start justify-between">
             <div>
-              <p className="text-primary text-xs font-bold tracking-wider uppercase">
-                Parts in this vehicle
-              </p>
-              <h2 className="mt-2 text-2xl font-bold text-[#102b4c]">
+              <h2 className="text-2xl font-bold text-[#102b4c]">
                 Available Parts
               </h2>
             </div>
@@ -120,18 +184,23 @@ export function VehicleCatalogue({
               </button>
             ))}
           </nav>
-          <nav className="mb-8 flex flex-wrap gap-2 border-b -mb-[2px] border-slate-300" aria-label="Part type">
-            {([
-              ["all", "All Types"],
-              ["genuine", "OEM"],
-              ["aftermarket", "Aftermarket"]
-            ] as const).map(([type, label]) => (
+          <nav
+            className="-mb-[2px] mb-8 flex flex-wrap gap-2 border-b border-slate-300"
+            aria-label="Part type"
+          >
+            {(
+              [
+                ["all", "All Types"],
+                ["genuine", "OEM"],
+                ["aftermarket", "Aftermarket"]
+              ] as const
+            ).map(([type, label]) => (
               <button
                 key={type}
                 type="button"
                 aria-pressed={activeMakeType === type}
                 onClick={() => setActiveMakeType(type)}
-                className={`px-4 py-2 text-sm font-semibold ${activeMakeType === type ? "border-primary border-b text-primary" : "border-b border-transparent text-slate-600"}`}
+                className={`px-4 py-2 text-sm font-semibold ${activeMakeType === type ? "border-primary text-primary border-b" : "border-b border-transparent text-slate-600"}`}
               >
                 {label}
               </button>
@@ -161,10 +230,10 @@ export function VehicleCatalogue({
                     </div>
                     <div className="p-5">
                       <h3 className="text-primary text-lg font-semibold">
-                        {part.partNo ?? part.oemNo ?? "On request"}
-                      </h3>
-                      <div className="mt-2 text-sm font-regular text-slate-900 leading-6">
                         {part.partName}
+                      </h3>
+                      <div className="font-regular mt-2 text-sm leading-6 text-slate-900">
+                        {part.partNo ?? part.oemNo ?? "On request"}
                       </div>
                       {/* <p className="mt-2 text-sm text-slate-500">
                         {part.partDescription ??
@@ -173,12 +242,12 @@ export function VehicleCatalogue({
                       </p> */}
                     </div>
                   </Link>
-                  <div className="mt-auto p-5 pt-0 flex gap-2">
+                  <div className="mt-auto flex gap-2 p-5 pt-0">
                     <Link
                       href={`/brands/${brandSlug}/vehicles/${vehicleSlug}/parts/${encodeURIComponent(part.id)}`}
-                      className="bg-white border border-primary inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg text-sm font-bold text-primary hover:bg-black hover:border-black hover:text-white"
+                      className="border-primary text-primary inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border bg-white text-sm font-bold hover:border-black hover:bg-black hover:text-white"
                     >
-                        View Details
+                      View Details
                     </Link>
                     <button
                       type="button"
@@ -186,7 +255,7 @@ export function VehicleCatalogue({
                       className="bg-primary inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg text-sm font-bold text-white"
                     >
                       <ShoppingCart className="size-4" />
-                      {addedPart === part.id ? "Added" : "Add to cart"}
+                      {addedPart === part.id ? "Added" : "Add to Quote"}
                     </button>
                     {addedPart === part.id ? (
                       <Check className="mx-auto mt-2 size-5 text-emerald-600" />

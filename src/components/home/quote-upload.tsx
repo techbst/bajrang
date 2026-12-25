@@ -201,14 +201,14 @@ function QuoteUploadForm({
           Request a quote
         </p>
         <DialogTitle className="text-2xl font-semibold sm:text-3xl">
-          {cartItems ? "Send your cart." : "Drop your parts list."}
+          {cartItems ? "Send your enquiry cart." : "Drop your parts list."}
           <span className="mt-3 block text-[clamp(1.75rem,3.7vw,2.75rem)] font-bold text-balance text-blue-300">
             We’ll price it in 24 hours.
           </span>
         </DialogTitle>
         <DialogDescription className="mt-4 max-w-sm text-sm text-slate-200 sm:text-base">
           {cartItems
-            ? "Share your contact details to send the parts in your cart to Bajrang Auto Parts."
+            ? "Share your contact details to send the parts in your enquiry cart to Bajrang Auto Parts."
             : "Upload your BOM to Bajrang Auto Parts for an export quote with pricing, weights, and freight estimates."}
         </DialogDescription>
         <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-white">
@@ -270,7 +270,7 @@ function QuoteUploadForm({
           {cartItems ? (
             <p className="border border-[#006b0c]/20 bg-[#006b0c]/15 rounded-xl px-4 py-3 text-sm font-medium">
               <span className="bg-[#006b0c] text-white px-2 rounded-[4px] mr-1">{cartItems.length} {cartItems.length === 1 ? "part" : "parts"}{" "} </span>
-              from your cart will be attached to the quote request.
+              from your enquiry cart will be attached to the quote request.
             </p>
           ) : (
             <label
