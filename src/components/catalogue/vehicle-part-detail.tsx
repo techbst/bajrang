@@ -21,8 +21,13 @@ type Part = {
   id: string;
   partName: string;
   partNo: string | null;
+  alternatePartNo?: string | null;
   oemNo: string | null;
+  manufacturerNo?: string | null;
   partDescription: string | null;
+  partSpecification?: string | null;
+  netWeight?: string | number | null;
+  grossWeight?: string | number | null;
   vehicleBrand: string | null;
   vehicleModel: string | null;
   partCategory: string | null;
@@ -252,11 +257,11 @@ export function VehiclePartDetail({
             <h3 className="text-[2rem] font-bold mb-6">{part.partName}</h3>
             <p className="text-md mt-2 text-slate-500 flex items-center gap-2">Part Number:  
               <span className="flex items-center gap-2">
-              <span className="px-3 py-2 bg-white border border-primary rounded-md text-sm font-medium text-primary">{part.partNo}</span>
-              <span className="px-3 py-2 bg-white border border-primary rounded-md text-sm font-medium text-primary">09471M12061</span>
+              <span className="px-3 py-2 bg-white border border-primary rounded-md text-sm font-medium text-primary">{part.partNo ?? part.oemNo ?? "On request"}</span>
+              <span className="px-3 py-2 bg-white border border-primary rounded-md text-sm font-medium text-primary">{part.alternatePartNo ?? "09471M12061"}</span>
               </span>
             </p>
-            <p>Illuminate the road ahead with genuine Head Lamps, Fog lamps and Bulbs. Always insist on buying Maruti Suzuki Genuine Parts</p>
+            <p>{part.partDescription || "Illuminate the road ahead with genuine Head Lamps, Fog lamps and Bulbs. Always insist on buying Maruti Suzuki Genuine Parts"}</p>
 
             <section className="mt-8" aria-label="Part information">
               <nav
@@ -285,15 +290,15 @@ export function VehiclePartDetail({
                   <table className="w-full min-w-[420px] border-collapse text-left text-sm">
                     <tbody className="divide-y divide-slate-200">
                       {[
-                        ["Brand", "Maruti Suzuki"],
-                        ["Car Make", "Hyundai"],
-                        ["Car Model", "Swift, Celerio, Wagon R"],
-                        ["Parts Origin", "Aftermarket"],
-                        ["Parts Brand", "OSRAM, WIX, MAHLE"],
+                        ["Brand", part.productBrand || part.vehicleBrand || brand],
+                        ["Car Make", part.vehicleBrand || brand],
+                        ["Car Model", part.vehicleModel || vehicle],
+                        ["Parts Origin", part.makeType || "Aftermarket"],
+                        ["Parts Brand", part.productBrand || "OSRAM, WIX, MAHLE"],
                         ["Net Quantity", "1 Pc."],
                         ["Country Of Origin", "India"],
-                        ["Compatible Part Number", "255002B000"],
-                        ["Parts Category", "Lighting · Head Light"]
+                        ["Compatible Part Number", part.alternatePartNo || part.oemNo || "255002B000"],
+                        ["Parts Category", [part.partCategory, part.partSubcategory].filter(Boolean).join(" · ") || "Lighting · Head Light"]
                       ].map(([label, value]) => (
                         <tr key={label}>
                           <th scope="row" className="w-2/5 bg-slate-50 px-4 py-3 font-semibold text-slate-700">{label}</th>
@@ -312,9 +317,10 @@ export function VehiclePartDetail({
                     <table className="w-full min-w-[420px] border-collapse text-left text-sm">
                       <tbody className="divide-y divide-slate-200">
                         {[
-                          ["Product Name", "H4 Original Headlight Bulb"],
-                          ["Part Number", "09471M12060"],
-                          ["OEM No.", "09471M12060"],
+                          ["Product Name", part.partName],
+                          ["Part Number", part.partNo || "09471M12060"],
+                          ["Alternate Part Number", part.alternatePartNo || "09471M12061"],
+                          ["OEM No.", part.oemNo || "09471M12060"],
                          
                         ].map(([label, value]) => (
                           <tr key={label}>
@@ -338,9 +344,7 @@ export function VehiclePartDetail({
                     </thead>
                     <tbody className="divide-y divide-slate-200 text-slate-600">
                       {[
-                        ["Swift", "2011-2017, H4 halogen", "64193", "0.0229 kg", "4.7 × 4.7 × 7.0 cm"],
-                        ["Celerio", "2015-2021, H4 halogen", "64193ULT", "0.0229 kg", "4.7 × 4.7 × 7.1 cm"],
-                        ["Wagon R", "2015-2021, H4 halogen", "64193NL", "0.0229 kg", "4.7 × 4.7 × 7.1 cm"]
+                        [part.vehicleModel || vehicle, part.vehicleCompatibility || "Compatible vehicle application", part.manufacturerNo || part.oemNo || "64193", part.partWeight ? `${part.partWeight} kg` : "0.0229 kg", [part.boxLengthCm, part.boxWidthCm, part.boxHeightCm].every(Boolean) ? `${part.boxLengthCm} × ${part.boxWidthCm} × ${part.boxHeightCm} cm` : "4.7 × 4.7 × 7.0 cm"]
                       ].map((row) => (
                         <tr key={row[0]}>
                           {row.map((value, index) => <td key={index} className="whitespace-nowrap px-4 py-3">{value}</td>)}
