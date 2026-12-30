@@ -14,7 +14,12 @@ import { useCartStore } from "@/stores/cart-store";
 import { PartsSearchHero } from "./parts-search-hero";
 import { WhyChoose } from "../home/why-choose";
 import Image from "next/image";
-import { FaFacebookF, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaWhatsapp
+} from "react-icons/fa6";
 import { Mail, Share2 } from "lucide-react";
 
 type Part = {
@@ -33,7 +38,9 @@ type Part = {
   partCategory: string | null;
   partSubcategory: string | null;
   vehicleCompatibility?: string | null;
+  compatibleModels?: Array<{ id: string; name: string; variant: string }>;
   productBrand?: string | null;
+  productBrands?: string[];
   makeType?: string | null;
   brandCategory?: string | null;
   partMeasurement?: string | number | null;
@@ -60,7 +67,9 @@ export function VehiclePartDetail({
   part: Part;
   relatedParts: Part[];
 }) {
-  const [activeDetailTab, setActiveDetailTab] = useState<"specification" | "description" | "compatibility">("specification");
+  const [activeDetailTab, setActiveDetailTab] = useState<
+    "specification" | "description" | "compatibility"
+  >("specification");
   const [activeImage, setActiveImage] = useState(0);
   const add = useCatalogueCartStore((state) => state.addItem);
   const openCart = useCartStore((state) => state.openCart);
@@ -113,7 +122,9 @@ export function VehiclePartDetail({
     openCart();
   }
 
-  function sharePart(platform: "facebook" | "instagram" | "linkedin" | "email" | "whatsapp") {
+  function sharePart(
+    platform: "facebook" | "instagram" | "linkedin" | "email" | "whatsapp"
+  ) {
     const url = window.location.href;
     const text = `${part.partName} - ${part.partNo ?? part.oemNo ?? "Genuine spare part"}`;
     const encodedUrl = encodeURIComponent(url);
@@ -133,6 +144,7 @@ export function VehiclePartDetail({
 
     window.open(shareUrls[platform], "_blank", "noopener,noreferrer");
   }
+  console.log("part", part);
 
   return (
     <main className="min-h-[70vh] bg-slate-50">
@@ -163,26 +175,21 @@ export function VehiclePartDetail({
               </h1>
 
               <div className="brand_desc mt-2 text-base leading-8 text-white/70">
-             
-                  
-                    <p>
-                      Explore a wide range of Hyundai 2021 spare parts,
-                      including genuine, OEM, and aftermarket components for
-                      different vehicle models. Our catalogue covers engine
-                      parts, brakes, suspension components, filters, electrical
-                      parts, and body parts.
-                    </p>
-        
-                    
-                  <a
-                      type="button"
-                      href={'#overview'}
-                      aria-expanded="true"
-                      className="mt-1 font-semibold text-[#0760bc] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0760bc]"
-                    >
-                      Read More
-                    </a>
-               
+                <p>
+                  Explore a wide range of Hyundai 2021 spare parts, including
+                  genuine, OEM, and aftermarket components for different vehicle
+                  models. Our catalogue covers engine parts, brakes, suspension
+                  components, filters, electrical parts, and body parts.
+                </p>
+
+                <a
+                  type="button"
+                  href={"#overview"}
+                  aria-expanded="true"
+                  className="mt-1 font-semibold text-[#0760bc] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0760bc]"
+                >
+                  Read More
+                </a>
               </div>
             </div>
           </div>
@@ -253,26 +260,35 @@ export function VehiclePartDetail({
             ) : null}
           </section>
           <div>
-
-            <h3 className="text-[2rem] font-bold mb-6">{part.partName}</h3>
-            <p className="text-md mt-2 text-slate-500 flex items-center gap-2">Part Number:  
+            <h3 className="mb-6 text-[2rem] font-bold">{part.partName}</h3>
+            <p className="text-md mt-2 flex items-center gap-2 text-slate-500">
+              Part Number:
               <span className="flex items-center gap-2">
-              <span className="px-3 py-2 bg-white border border-primary rounded-md text-sm font-medium text-primary">{part.partNo ?? part.oemNo ?? "On request"}</span>
-              <span className="px-3 py-2 bg-white border border-primary rounded-md text-sm font-medium text-primary">{part.alternatePartNo ?? "09471M12061"}</span>
+                <span className="border-primary text-primary rounded-md border bg-white px-3 py-2 text-sm font-medium">
+                  {part.partNo ?? part.oemNo ?? "On request"}
+                </span>
+                <span className="border-primary text-primary rounded-md border bg-white px-3 py-2 text-sm font-medium">
+                  {part.alternatePartNo ?? "09471M12061"}
+                </span>
               </span>
             </p>
-            <p>{part.partDescription || "Illuminate the road ahead with genuine Head Lamps, Fog lamps and Bulbs. Always insist on buying Maruti Suzuki Genuine Parts"}</p>
+            <p>
+              {part.partDescription ||
+                "Illuminate the road ahead with genuine Head Lamps, Fog lamps and Bulbs. Always insist on buying Maruti Suzuki Genuine Parts"}
+            </p>
 
             <section className="mt-8" aria-label="Part information">
               <nav
                 className="-mb-[2px] mb-8 flex flex-wrap gap-2 border-b border-slate-300"
                 aria-label="Part information tabs"
               >
-                {([
-                  ["specification", "Specification"],
-                  ["description", "Description"],
-                  ["compatibility", "Compatibility"]
-                ] as const).map(([tab, label]) => (
+                {(
+                  [
+                    ["specification", "Specification"],
+                    ["description", "Description"],
+                    ["compatibility", "Compatibility"]
+                  ] as const
+                ).map(([tab, label]) => (
                   <button
                     key={tab}
                     type="button"
@@ -290,18 +306,39 @@ export function VehiclePartDetail({
                   <table className="w-full min-w-[420px] border-collapse text-left text-sm">
                     <tbody className="divide-y divide-slate-200">
                       {[
-                        ["Brand", part.productBrand || part.vehicleBrand || brand],
-                        ["Car Make", part.vehicleBrand || brand],
+                        [
+                          "Brand",
+                          part.vehicleBrand || brand
+                        ],
                         ["Car Model", part.vehicleModel || vehicle],
                         ["Parts Origin", part.makeType || "Aftermarket"],
-                        ["Parts Brand", part.productBrand || "OSRAM, WIX, MAHLE"],
+                        [
+                          "Parts Brand",
+                          part.productBrands?.join(" , ") || "OSRAM, WIX, MAHLE"
+                        ],
                         ["Net Quantity", "1 Pc."],
-                        ["Country Of Origin", "India"],
-                        ["Compatible Part Number", part.alternatePartNo || part.oemNo || "255002B000"],
-                        ["Parts Category", [part.partCategory, part.partSubcategory].filter(Boolean).join(" · ") || "Lighting · Head Light"]
+                        // ["Country Of Origin", "India"],
+                        [
+                          "Compatible Part Number",
+                          // part.alternatePartNo || part.oemNo || "09471M12062",
+                          [part.partNo, part.alternatePartNo]
+                            .filter(Boolean)
+                            .join(" , ") || "09471M12062"
+                        ],
+                        [
+                          "Parts Category",
+                          [part.partCategory, part.partSubcategory]
+                            .filter(Boolean)
+                            .join(" · ") || "Lighting · Head Light"
+                        ]
                       ].map(([label, value]) => (
                         <tr key={label}>
-                          <th scope="row" className="w-2/5 bg-slate-50 px-4 py-3 font-semibold text-slate-700">{label}</th>
+                          <th
+                            scope="row"
+                            className="w-2/5 bg-slate-50 px-4 py-3 font-semibold text-slate-700"
+                          >
+                            {label}
+                          </th>
                           <td className="px-4 py-3 text-slate-600">{value}</td>
                         </tr>
                       ))}
@@ -310,22 +347,46 @@ export function VehiclePartDetail({
                 </div>
               ) : activeDetailTab === "description" ? (
                 <div className="space-y-4 text-sm leading-7 text-slate-600">
-                  <p>The H4 Original Headlight Bulb is designed to provide reliable illumination and clear visibility for vehicle drivers. Its dual-filament design supports both high-beam and low-beam lighting functions.</p>
-                  <p>Manufactured to meet automotive lighting requirements, this bulb offers consistent performance and dependable operation. It is suitable as a replacement component for compatible vehicle applications.</p>
-                  <p>Bajrang Auto Part helps automotive importers, wholesalers, and distributors source H4 headlight bulbs with bulk supply options and international export support. Always verify vehicle compatibility before ordering.</p>
+                  <p>
+                    The H4 Original Headlight Bulb is designed to provide
+                    reliable illumination and clear visibility for vehicle
+                    drivers. Its dual-filament design supports both high-beam
+                    and low-beam lighting functions.
+                  </p>
+                  <p>
+                    Manufactured to meet automotive lighting requirements, this
+                    bulb offers consistent performance and dependable operation.
+                    It is suitable as a replacement component for compatible
+                    vehicle applications.
+                  </p>
+                  <p>
+                    Bajrang Auto Part helps automotive importers, wholesalers,
+                    and distributors source H4 headlight bulbs with bulk supply
+                    options and international export support. Always verify
+                    vehicle compatibility before ordering.
+                  </p>
                   <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
                     <table className="w-full min-w-[420px] border-collapse text-left text-sm">
                       <tbody className="divide-y divide-slate-200">
                         {[
                           ["Product Name", part.partName],
                           ["Part Number", part.partNo || "09471M12060"],
-                          ["Alternate Part Number", part.alternatePartNo || "09471M12061"],
-                          ["OEM No.", part.oemNo || "09471M12060"],
-                         
+                          [
+                            "Alternate Part Number",
+                            part.alternatePartNo || "09471M12061"
+                          ],
+                          ["OEM No.", part.oemNo || "09471M12060"]
                         ].map(([label, value]) => (
                           <tr key={label}>
-                            <th scope="row" className="w-2/5 bg-slate-50 px-4 py-3 font-semibold text-slate-700">{label}</th>
-                            <td className="px-4 py-3 text-slate-600">{value}</td>
+                            <th
+                              scope="row"
+                              className="w-2/5 bg-slate-50 px-4 py-3 font-semibold text-slate-700"
+                            >
+                              {label}
+                            </th>
+                            <td className="px-4 py-3 text-slate-600">
+                              {value}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -337,17 +398,29 @@ export function VehiclePartDetail({
                   <table className="w-full border-collapse text-left text-sm">
                     <thead className="bg-slate-50 text-slate-700">
                       <tr>
-                        {["Model", "Compatibility", "Manufacturer", "Weight", "Dimensions (L×B×H)"].map((label) => (
-                          <th key={label} scope="col" className="border-b border-slate-200 px-4 py-3 font-semibold">{label}</th>
+                        {[
+                          "Model",
+                          "Variant",
+                        ].map((label) => (
+                          <th
+                            key={label}
+                            scope="col"
+                            className="border-b border-slate-200 px-4 py-3 font-semibold"
+                          >
+                            {label}
+                          </th>
                         ))}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-200 text-slate-600">
-                      {[
-                        [part.vehicleModel || vehicle, part.vehicleCompatibility || "Compatible vehicle application", part.manufacturerNo || part.oemNo || "64193", part.partWeight ? `${part.partWeight} kg` : "0.0229 kg", [part.boxLengthCm, part.boxWidthCm, part.boxHeightCm].every(Boolean) ? `${part.boxLengthCm} × ${part.boxWidthCm} × ${part.boxHeightCm} cm` : "4.7 × 4.7 × 7.0 cm"]
-                      ].map((row) => (
-                        <tr key={row[0]}>
-                          {row.map((value, index) => <td key={index} className="whitespace-nowrap px-4 py-3">{value}</td>)}
+                      {part.compatibleModels?.map((model) => (
+                        <tr key={model.id}>
+                          <td className="px-4 py-3 whitespace-nowrap">
+                            {model.name || vehicle}
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap">
+                            {model.variant || "Compatible variant"}
+                          </td>
                         </tr>
                       ))}
                     </tbody>
@@ -355,40 +428,44 @@ export function VehiclePartDetail({
                 </div>
               )}
             </section>
-            <div className="mt-5 flex flex-wrap items-center gap-3 justify-between">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
               <button
-                  type="button"
-                  onClick={addToCart}
-                  className="bg-primary inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-bold text-white hover:bg-blue-800"
-                >
-                  <ShoppingCart className="size-4" />
-                  Add to Quote
+                type="button"
+                onClick={addToCart}
+                className="bg-primary inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-bold text-white hover:bg-blue-800"
+              >
+                <ShoppingCart className="size-4" />
+                Add to Quote
               </button>
-              <div className="flex flex-wrap items-center gap-2" aria-label="Share this part">
+              <div
+                className="flex flex-wrap items-center gap-2"
+                aria-label="Share this part"
+              >
                 <span className="mr-1 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600">
                   <Share2 aria-hidden="true" className="size-4" /> Share
                 </span>
-                {([
-                  ["facebook", "Facebook", FaFacebookF],
-                  ["instagram", "Instagram", FaInstagram],
-                  ["linkedin", "LinkedIn", FaLinkedinIn],
-                  ["email", "Email", Mail],
-                  ["whatsapp", "WhatsApp", FaWhatsapp]
-                ] as const).map(([platform, label, Icon]) => (
+                {(
+                  [
+                    ["facebook", "Facebook", FaFacebookF],
+                    ["instagram", "Instagram", FaInstagram],
+                    ["linkedin", "LinkedIn", FaLinkedinIn],
+                    ["email", "Email", Mail],
+                    ["whatsapp", "WhatsApp", FaWhatsapp]
+                  ] as const
+                ).map(([platform, label, Icon]) => (
                   <button
                     key={platform}
                     type="button"
                     onClick={() => sharePart(platform)}
                     aria-label={`Share on ${label}`}
                     title={label}
-                    className="grid size-10 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 transition hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    className="hover:border-primary hover:text-primary focus-visible:outline-primary grid size-10 place-items-center rounded-full border border-slate-200 bg-white text-slate-600 transition focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
                     <Icon className="size-4" aria-hidden="true" />
                   </button>
                 ))}
               </div>
             </div>
-              
 
             {/* <section className="border-primary min-w-0 overflow-hidden rounded-2xl border bg-white">
               <div className="border-primary bg-primary flex items-center justify-between border-b px-5 py-5 text-white sm:px-7">
@@ -452,12 +529,10 @@ export function VehiclePartDetail({
             <section className="mt-10">
               <div className="mb-4 flex items-end justify-between gap-3">
                 <div>
-                  
                   <h2 className="mt-1 text-xl font-bold text-[#102b4c]">
                     Related products
                   </h2>
                 </div>
-           
               </div>
               {relatedParts.length > 0 ? (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -510,18 +585,20 @@ export function VehiclePartDetail({
               )}
             </section>
 
-              <section className="pt-3">
-                <div className="flex gap-3 items-center">
-                    Tags :
-                    <div className="px-3 py-2 bg-white border border-slate-200 rounded-md text-sm font-medium text-slate-500">H4 Ultra Life Headlight Bulb</div>
-                    <div className="px-3 py-2 bg-white border border-slate-200 rounded-md text-sm font-medium text-slate-500">H4 Night Breaker Laser Headlight Bulb</div>
+            <section className="pt-3">
+              <div className="flex items-center gap-3">
+                Tags :
+                <div className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-500">
+                  H4 Ultra Life Headlight Bulb
                 </div>
-              </section>
-
+                <div className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-500">
+                  H4 Night Breaker Laser Headlight Bulb
+                </div>
+              </div>
+            </section>
           </div>
         </div>
       </div>
-
     </main>
   );
 }
