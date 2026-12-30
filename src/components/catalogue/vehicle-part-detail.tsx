@@ -144,7 +144,6 @@ export function VehiclePartDetail({
 
     window.open(shareUrls[platform], "_blank", "noopener,noreferrer");
   }
-  console.log("part", part);
 
   return (
     <main className="min-h-[70vh] bg-slate-50">
