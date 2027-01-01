@@ -559,28 +559,28 @@ export function PartsSearchResults({
               </div>
             )}
           </section>
-        ) : (
-          <section className="mt-12" aria-labelledby="popular-products-title">
-            <div className="text-center">
-              <h2
-                id="popular-products-title"
-                className="text-2xl font-bold tracking-tight text-slate-950"
-              >
-                Popular Products
-              </h2>
-              <p className="mt-2 text-sm text-slate-600">
-                Explore our most searched automotive spare parts.
-              </p>
-            </div>
-            <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
-              <p className="font-semibold text-slate-800">
-                Popular products are unavailable right now.
-              </p>
-              <p className="mt-2 text-sm text-slate-500">
-                Search the catalogue above to find available parts.
-              </p>
-            </div>
-          </section>
+        ) : (<></>
+          // <section className="mt-12" aria-labelledby="popular-products-title">
+          //   <div className="text-center">
+          //     <h2
+          //       id="popular-products-title"
+          //       className="text-2xl font-bold tracking-tight text-slate-950"
+          //     >
+          //       Popular Products
+          //     </h2>
+          //     <p className="mt-2 text-sm text-slate-600">
+          //       Explore our most searched automotive spare parts.
+          //     </p>
+          //   </div>
+          //   <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
+          //     <p className="font-semibold text-slate-800">
+          //       Popular products are unavailable right now.
+          //     </p>
+          //     <p className="mt-2 text-sm text-slate-500">
+          //       Search the catalogue above to find available parts.
+          //     </p>
+          //   </div>
+          // </section>
         )}
       </div>
     </main>
