@@ -39,6 +39,7 @@ export type ApiCataloguePart = {
   manufacturerNo?: string | null;
   partDescription: string | null;
   partSpecification?: string | null;
+  tags?: string[];
   netWeight?: string | number | null;
   grossWeight?: string | number | null;
   vehicleBrand: string | null;

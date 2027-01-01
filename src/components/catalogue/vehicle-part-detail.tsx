@@ -31,6 +31,7 @@ type Part = {
   manufacturerNo?: string | null;
   partDescription: string | null;
   partSpecification?: string | null;
+  tags?: string[];
   netWeight?: string | number | null;
   grossWeight?: string | number | null;
   vehicleBrand: string | null;
@@ -75,6 +76,7 @@ export function VehiclePartDetail({
   const openCart = useCartStore((state) => state.openCart);
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const images = part.media;
+  const tags = [...new Set((part.tags ?? []).map((tag) => tag.trim()).filter(Boolean))];
   const details = [
     [
       "Vehicle",
@@ -271,10 +273,14 @@ export function VehiclePartDetail({
                 </span>
               </span>
             </p>
-            <p>
-              {part.partDescription ||
-                "Illuminate the road ahead with genuine Head Lamps, Fog lamps and Bulbs. Always insist on buying Maruti Suzuki Genuine Parts"}
-            </p>
+            <div
+              className="product_desc mt-4 text-base leading-7 text-slate-900"
+              dangerouslySetInnerHTML={{
+                __html:
+                  part.partDescription ||
+                  "Illuminate the road ahead with genuine Head Lamps, Fog lamps and Bulbs. Always insist on buying Maruti Suzuki Genuine Parts"
+              }}
+            />
 
             <section className="mt-8" aria-label="Part information">
               <nav
@@ -346,24 +352,12 @@ export function VehiclePartDetail({
                 </div>
               ) : activeDetailTab === "description" ? (
                 <div className="space-y-4 text-sm leading-7 text-slate-600">
-                  <p>
-                    The H4 Original Headlight Bulb is designed to provide
-                    reliable illumination and clear visibility for vehicle
-                    drivers. Its dual-filament design supports both high-beam
-                    and low-beam lighting functions.
-                  </p>
-                  <p>
-                    Manufactured to meet automotive lighting requirements, this
-                    bulb offers consistent performance and dependable operation.
-                    It is suitable as a replacement component for compatible
-                    vehicle applications.
-                  </p>
-                  <p>
-                    Bajrang Auto Part helps automotive importers, wholesalers,
-                    and distributors source H4 headlight bulbs with bulk supply
-                    options and international export support. Always verify
-                    vehicle compatibility before ordering.
-                  </p>
+                  <div
+                    className="product_desc text-base leading-7 text-slate-600"
+                    dangerouslySetInnerHTML={{
+                      __html: part.partSpecification || "No specification available."
+                    }}
+                  />
                   <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
                     <table className="w-full min-w-[420px] border-collapse text-left text-sm">
                       <tbody className="divide-y divide-slate-200">
@@ -585,14 +579,20 @@ export function VehiclePartDetail({
             </section>
 
             <section className="pt-3">
-              <div className="flex items-center gap-3">
-                Tags :
-                <div className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-500">
-                  H4 Ultra Life Headlight Bulb
-                </div>
-                <div className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-500">
-                  H4 Night Breaker Laser Headlight Bulb
-                </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <span>Tags :</span>
+                {tags.length ? (
+                  tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-500"
+                    >
+                      {tag}
+                    </span>
+                  ))
+                ) : (
+                  <span className="text-sm text-slate-400">No tags available</span>
+                )}
               </div>
             </section>
           </div>
